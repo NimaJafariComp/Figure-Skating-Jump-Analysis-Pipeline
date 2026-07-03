@@ -67,6 +67,37 @@ The pipeline uses the **FS-Jump3D** dataset: four skaters (`Skater_A`–`Skater_
 
 The excluded `c3d/` clips come from the published FS-Jump3D dataset and are not required for the recommended JSON workflow.
 
+## Scripts
+
+### Processing (`processing/`)
+
+| Script | Role |
+|---|---|
+| `detect_toe_pick_from_c3d.py` | Core low-level marker loader and toe-pick detector. Despite the name it supports both `.c3d` and `.json`, and provides shared utilities: file iteration, marker loading, stable naming, ground-frame inference, and the QTM JSON multi-part merge logic. |
+| `detect_forward_backward_from_c3d.py` | Computes geometric signals around takeoff to estimate a forward vs backward approach; outputs feed the direction classifier. |
+| `detect_edge_type_from_c3d.py` | Extracts takeoff-edge cues for inside-vs-outside discrimination — critical for separating Flip from Lutz. |
+| `detect_same_foot_from_c3d.py` | Estimates whether takeoff and landing occur on the same or different foot by combining landing-support and transition cues. |
+| `train_toe_pick_model.py` | Trains toe-pick vs non-toe-pick (positives: Flip, Lutz, Toeloop; negatives: Axel, Loop, Salchow). Saves `model.pkl`, dataset snapshots, split manifests, metrics. |
+| `train_forward_backward_model.py` | Trains the takeoff-direction classifier (Axel = forward, other single jumps = backward). |
+| `train_edge_type_model.py` | Trains the edge classifier; main kept task is `flip_lutz` (Flip = inside, Lutz = outside). |
+| `train_same_foot_model.py` | Trains the landing-relation classifier (Loop, Toeloop = same-foot; Axel, Flip, Lutz, Salchow = different-foot). |
+| `run_event_sequence_from_c3d.py` | Main event-sequence runner: loads a clip, runs all four detectors, reconstructs the exact model feature vectors, predicts the four properties, maps to `e1`–`e8`, and orders by clip-specific anchor times. |
+| `run_event_sequence_forced_order_from_c3d.py` | Wrapper that reorders symbols into fixed `e1`→`e8` order (ablation/comparison). |
+| `run_event_sequence_staged_order_from_c3d.py` | Wrapper applying staged ordering (`e1–e4`, then `e5/e6`, then `e7/e8`) — the version used for the main clustering results. |
+| `benchmark_event_sequences.py` | Benchmarks event sequences against biomechanical expectations: exact event-family correctness, per-component and per-jump accuracy, and failure cases. |
+
+### Clustering (`clustering/`)
+
+| Script | Role |
+|---|---|
+| `newAlgV4.py` | Builds per-sequence ordering matrices `M_c` and one consensus matrix `M` for a chosen event subset — the bridge between symbolic sequences and graph-level clustering. |
+| `Alg_Most_Rel_W.py` | Relation-based analysis utility over symbolic event structures. |
+| `find_best_I_order.py` | Searches event orders / candidate subsets to identify useful input orderings for matrix construction. |
+| `search_best_centroid_distinct.py` | Searches for centroid-like representatives / distinct grouping structures among sequence-derived matrices. |
+| `plot_consensus.py` | Visualization helper for consensus-matrix inspection. |
+| `hasse/graphG_hasse.py` | Builds the graph of candidate Hasse-diagram matrices, computes adjacency, and derives the reduced graph used in clustering. |
+| `hasse/hasse clustering.py` | Matches `M_c` matrices to Hasse nodes, evaluates coverage/reachability, and finds small high-coverage combinations of Hasse structures. |
+
 ## End-to-end pipeline
 
 1. **Input clip** — a motion-capture clip from `FS-Jump3D/json`, grouped by skater and jump family.
@@ -106,6 +137,18 @@ Kept artifacts loaded by the event-sequence runner:
 | Same-foot vs different-foot | `aux_fused` | `hist_gb` | 0.938 | 0.798 |
 
 Leave-one-skater-out (LOSO) is treated as the stronger generalization benchmark — a proxy for transfer to unseen athletes. The same-foot model is the most integrative: its `aux_fused` profile fuses auxiliary outputs (toe-pick/edge/direction probabilities) from the other branches.
+
+**What the kept feature profiles mean:**
+
+- **`full` (toe-pick)** — keeps the entire engineered cue set rather than a pruned subset: toe-gap geometry, heel-to-toe behavior, opposite-foot unloading, toe lag relative to pelvis motion, release timing, lingering-contact penalties, same-foot push penalties, and free-leg overswing penalties. Favors broad cue coverage over aggressive pruning.
+- **`takeoff_core` (forward/backward)** — keeps the most causal approach-to-takeoff signals: blade-travel alignment, heel/ankle lead cues, torso/shoulder orientation relative to travel, timing-to-takeoff, and takeoff-foot confidence. Avoids skater-style-specific global diagnostics.
+- **`normalized_full` (edge type)** — keeps the broad edge-feature set but normalizes geometry by body scale, foot/shank/leg length, and pelvis width so raw millimeter values don't overfit to athlete size; adds short-window temporal change features around takeoff.
+- **`aux_fused` (same-foot)** — fuses same-foot detector features with auxiliary model outputs: landing-support asymmetry, post-touchdown persistence, takeoff/landing side consistency, toe-pick side cues, and auxiliary toe-pick/edge/direction probabilities. Models landing as a relational decision supported by the rest of the pipeline.
+
+**Selection strategies:**
+
+- **`train_cv`** — ordinary stratified cross-validation on the training split only, keeping the test split untouched for final evaluation (used by the kept toe-pick model).
+- **`hybrid_cv`** — more conservative; balances clip-level and skater-aware validation during selection (used by the forward/backward, edge, and same-foot models, where robustness to unseen skaters matters more).
 
 ## Results
 
