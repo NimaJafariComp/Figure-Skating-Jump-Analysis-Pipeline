@@ -1,4 +1,4 @@
-# Figure-Skating Jump Analysis Pipeline
+# Vision AI - Figure-Skating Jump Analysis Pipeline
 
 An interpretable pipeline that represents a complex athletic action — a figure-skating jump — not as a single class label, but as a **wiring diagram of biomechanical sub-events**: which events occurred, in what order, and how they relate. The input is 3D motion-capture data; the output is a symbolic event sequence and a structured clustering of jumps by shared event-order structure.
 
