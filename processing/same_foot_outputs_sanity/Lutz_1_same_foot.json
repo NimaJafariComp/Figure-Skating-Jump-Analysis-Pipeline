@@ -1,0 +1,153 @@
+{
+  "input_path": "/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new way/FS-Jump3D/json/Skater_A/Lutz/Lutz_1.json",
+  "source_type": "qtm_json",
+  "fps": 60.0,
+  "ground_plane": {
+    "source": "lab_axes",
+    "origin": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "normal": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "z0_assumption": true
+  },
+  "decision": {
+    "value": "different_foot",
+    "confidence": 0.416183209773032,
+    "same_foot_probability": 0.291908395113484,
+    "different_foot_probability": 0.708091604886516,
+    "jump_takeoff_foot": "L",
+    "jump_takeoff_foot_confidence": 0.8856241395950317,
+    "jump_takeoff_foot_source": "toe_pick_opposite_support",
+    "landing_foot": "R",
+    "landing_foot_confidence": 1.0,
+    "landing_foot_source": "phase_support",
+    "landing_frame": 121,
+    "airborne_end_frame": 114,
+    "takeoff_frame": 82,
+    "takeoff_resolution": {
+      "toe_pick_detected": true,
+      "toe_pick_score": 0.8093735659917196,
+      "toe_pick_foot": "R",
+      "phase_takeoff_foot": "R"
+    },
+    "evidence_source": "toe_pick_vs_landing",
+    "best_features": {
+      "support_margin_mm": 64.61166839599609,
+      "landing_contact_gap_mm": 5.325700378417977,
+      "other_support_gap_mm": 64.61166839599609,
+      "other_ankle_lift_mm": 40.943948364257835,
+      "other_toe_lift_mm": 65.45965118408203,
+      "persistence_frames": 5,
+      "timing_from_landing": 6,
+      "timing_score": 0.4,
+      "landing_score": 0.801847499593099,
+      "entry_foot_separation_mm": 381.4508056640625,
+      "entry_fore_aft_overlap_mm": 315.5367126464844,
+      "entry_lateral_open_mm": 214.33923190636358,
+      "entry_cross_score": 0.0,
+      "entry_open_score": 0.0,
+      "toe_pick_usable": true,
+      "same_evidence": 0.08018474995930991,
+      "different_evidence": 0.6398152500406901
+    }
+  },
+  "top_candidates": [
+    {
+      "frame": 121,
+      "landing_foot": "R",
+      "landing_foot_source": "phase_support",
+      "landing_foot_confidence_used": 1.0,
+      "score": 0.801847499593099,
+      "support_margin_mm": 64.61166839599609,
+      "landing_contact_gap_mm": 5.325700378417977,
+      "other_support_gap_mm": 64.61166839599609,
+      "other_ankle_lift_mm": 40.943948364257835,
+      "other_toe_lift_mm": 65.45965118408203,
+      "persistence_frames": 5,
+      "timing_from_landing": 6,
+      "timing_score": 0.4
+    },
+    {
+      "frame": 120,
+      "landing_foot": "R",
+      "landing_foot_source": "phase_support",
+      "landing_foot_confidence_used": 1.0,
+      "score": 0.796477391052246,
+      "support_margin_mm": 60.999758911132815,
+      "landing_contact_gap_mm": 5.867797851562514,
+      "other_support_gap_mm": 60.999758911132815,
+      "other_ankle_lift_mm": 47.87152709960941,
+      "other_toe_lift_mm": 60.999758911132815,
+      "persistence_frames": 6,
+      "timing_from_landing": 5,
+      "timing_score": 0.5
+    },
+    {
+      "frame": 119,
+      "landing_foot": "R",
+      "landing_foot_source": "phase_support",
+      "landing_foot_confidence_used": 1.0,
+      "score": 0.7918507092793783,
+      "support_margin_mm": 61.18614044189454,
+      "landing_contact_gap_mm": 7.762287902832043,
+      "other_support_gap_mm": 61.18614044189454,
+      "other_ankle_lift_mm": 59.68892517089847,
+      "other_toe_lift_mm": 61.18614044189454,
+      "persistence_frames": 7,
+      "timing_from_landing": 4,
+      "timing_score": 0.6
+    },
+    {
+      "frame": 118,
+      "landing_foot": "R",
+      "landing_foot_source": "phase_support",
+      "landing_foot_confidence_used": 1.0,
+      "score": 0.7778792762756347,
+      "support_margin_mm": 65.93856353759767,
+      "landing_contact_gap_mm": 12.201835632324219,
+      "other_support_gap_mm": 65.93856353759767,
+      "other_ankle_lift_mm": 71.82676086425778,
+      "other_toe_lift_mm": 65.93856353759767,
+      "persistence_frames": 8,
+      "timing_from_landing": 3,
+      "timing_score": 0.7
+    },
+    {
+      "frame": 122,
+      "landing_foot": "R",
+      "landing_foot_source": "phase_support",
+      "landing_foot_confidence_used": 1.0,
+      "score": 0.7687352681477865,
+      "support_margin_mm": 69.82232666015625,
+      "landing_contact_gap_mm": 4.173980712890625,
+      "other_support_gap_mm": 69.82232666015625,
+      "other_ankle_lift_mm": 38.867770385742205,
+      "other_toe_lift_mm": 75.59675598144531,
+      "persistence_frames": 4,
+      "timing_from_landing": 7,
+      "timing_score": 0.30000000000000004
+    }
+  ],
+  "phase_summary": {
+    "takeoff_frame": 82,
+    "landing_frame": 114,
+    "peak_frame": 97,
+    "takeoff_foot": "R",
+    "takeoff_foot_confidence": 1.0,
+    "base_l_mm": 136.28646850585938,
+    "base_r_mm": 120.20559692382812
+  },
+  "notes": [
+    "Same-foot vs different-foot is determined from jump takeoff foot and landing support foot, not jump name.",
+    "For toe jumps, the detector uses the opposite of the toe-pick foot as the true jump takeoff foot.",
+    "For edge jumps, the detector reuses the shared jump-phase support logic used in the other detectors.",
+    "The landing foot is scored just after airborne ends using support asymmetry, contact persistence, and free-foot lift.",
+    "3D mocap coordinates are already view-invariant, so no single camera angle is required for the decision itself."
+  ]
+}

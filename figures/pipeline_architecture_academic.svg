@@ -1,0 +1,219 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="980" viewBox="0 0 1700 980">
+  <defs>
+    <marker id="blueArrow" markerWidth="11" markerHeight="11" refX="9.5" refY="5.5" orient="auto" markerUnits="strokeWidth">
+      <path d="M1,1 L10,5.5 L1,10 Z" fill="#2774bd"/>
+    </marker>
+    <style>
+      .title { font: 700 29px Georgia, "Times New Roman", serif; fill:#111827; }
+      .panel-title { font: 700 22px Georgia, "Times New Roman", serif; fill:#111827; }
+      .box-title { font: 700 19px Georgia, "Times New Roman", serif; fill:#111827; }
+      .text { font: 15px Georgia, "Times New Roman", serif; fill:#1f2937; }
+      .small { font: 13px Georgia, "Times New Roman", serif; fill:#4b5563; }
+      .tiny { font: 11.5px Georgia, "Times New Roman", serif; fill:#4b5563; }
+      .script { font: 11.5px "Courier New", monospace; fill:#6b7280; }
+      .metric { font: 700 18px Georgia, "Times New Roman", serif; fill:#143d68; }
+      .panel { fill:#fbfbf8; stroke:#c6ccd6; stroke-width:2.4; stroke-dasharray:6 7; rx:18; }
+      .blue { fill:#eaf3ff; stroke:#246ba9; stroke-width:2.2; rx:13; }
+      .cream { fill:#fff7ea; stroke:#111827; stroke-width:2.1; rx:13; }
+      .green { fill:#edf8ef; stroke:#2f6b46; stroke-width:2.1; rx:13; }
+      .gray { fill:#f3f4f6; stroke:#111827; stroke-width:2.1; rx:13; }
+      .note { fill:#fff6f6; stroke:#b34242; stroke-width:1.9; stroke-dasharray:6 5; rx:12; }
+      .tokenA { fill:#fff2d9; stroke:#d59b45; stroke-width:1.3; rx:6; }
+      .tokenB { fill:#e4efff; stroke:#6c95c9; stroke-width:1.3; rx:6; }
+      .tokenC { fill:#f7dddd; stroke:#c76868; stroke-width:1.3; rx:6; }
+      .tokenD { fill:#e6f4e9; stroke:#6aa27a; stroke-width:1.3; rx:6; }
+      .arrow { fill:none; stroke:#2774bd; stroke-width:3.1; marker-end:url(#blueArrow); }
+      .thinArrow { fill:none; stroke:#2774bd; stroke-width:2.3; marker-end:url(#blueArrow); }
+      .grayLine { fill:none; stroke:#5a6472; stroke-width:2.2; }
+      .miniLine { stroke:#5a6472; stroke-width:1.5; fill:none; }
+      .matrixCell { fill:#ffffff; stroke:#697386; stroke-width:1.0; }
+      .matrixOne { fill:#d9ebff; stroke:#246ba9; stroke-width:1.0; }
+    </style>
+    <clipPath id="af1"><rect x="88" y="168" width="47" height="67" rx="6"/></clipPath>
+    <clipPath id="af2"><rect x="140" y="168" width="47" height="67" rx="6"/></clipPath>
+    <clipPath id="af3"><rect x="192" y="168" width="47" height="67" rx="6"/></clipPath>
+    <clipPath id="af4"><rect x="244" y="168" width="47" height="67" rx="6"/></clipPath>
+    <clipPath id="af5"><rect x="296" y="168" width="47" height="67" rx="6"/></clipPath>
+  </defs>
+
+  <rect width="1700" height="980" fill="#ffffff"/>
+  <text x="850" y="48" text-anchor="middle" class="title">Explainable Symbolic Pipeline for Figure-Skating Jump Analysis</text>
+
+  <!-- Panel backgrounds -->
+  <rect x="34" y="82" width="1632" height="330" class="panel"/>
+  <text x="58" y="116" class="panel-title">A. Motion Evidence to Symbolic Events</text>
+  <rect x="34" y="438" width="1632" height="290" class="panel"/>
+  <text x="58" y="472" class="panel-title">B. Event-Order Structure and Hasse Clustering</text>
+  <rect x="34" y="755" width="1632" height="155" class="panel"/>
+  <text x="58" y="789" class="panel-title">C. Benchmarked Outputs</text>
+
+  <!-- Panel A: input clip -->
+  <rect x="70" y="140" width="300" height="175" class="blue"/>
+  <text x="220" y="166" text-anchor="middle" class="box-title">Input Motion Clip</text>
+  <image href="jump_frames/frame_01.png" x="88" y="168" width="47" height="67" preserveAspectRatio="xMidYMid slice" clip-path="url(#af1)"/>
+  <image href="jump_frames/frame_02.png" x="140" y="168" width="47" height="67" preserveAspectRatio="xMidYMid slice" clip-path="url(#af2)"/>
+  <image href="jump_frames/frame_03.png" x="192" y="168" width="47" height="67" preserveAspectRatio="xMidYMid slice" clip-path="url(#af3)"/>
+  <image href="jump_frames/frame_04.png" x="244" y="168" width="47" height="67" preserveAspectRatio="xMidYMid slice" clip-path="url(#af4)"/>
+  <image href="jump_frames/frame_05.png" x="296" y="168" width="47" height="67" preserveAspectRatio="xMidYMid slice" clip-path="url(#af5)"/>
+  <rect x="88" y="168" width="47" height="67" rx="6" fill="none" stroke="#d8dee8" stroke-width="1.1"/>
+  <rect x="140" y="168" width="47" height="67" rx="6" fill="none" stroke="#d8dee8" stroke-width="1.1"/>
+  <rect x="192" y="168" width="47" height="67" rx="6" fill="none" stroke="#d8dee8" stroke-width="1.1"/>
+  <rect x="244" y="168" width="47" height="67" rx="6" fill="none" stroke="#d8dee8" stroke-width="1.1"/>
+  <rect x="296" y="168" width="47" height="67" rx="6" fill="none" stroke="#d8dee8" stroke-width="1.1"/>
+  <text x="220" y="260" text-anchor="middle" class="text">QTM marker-frame sequence</text>
+  <text x="220" y="284" text-anchor="middle" class="small">FS-Jump3D/json single jumps</text>
+
+  <!-- preprocessing -->
+  <rect x="430" y="150" width="220" height="155" class="cream"/>
+  <text x="540" y="181" text-anchor="middle" class="box-title">Preprocessing</text>
+  <text x="540" y="212" text-anchor="middle" class="text">marker loading</text>
+  <text x="540" y="235" text-anchor="middle" class="text">QTM Parts merge</text>
+  <text x="540" y="258" text-anchor="middle" class="text">ground + phase estimation</text>
+  <text x="540" y="286" text-anchor="middle" class="script">detect_toe_pick_from_c3d.py</text>
+
+  <!-- feature branches -->
+  <rect x="710" y="118" width="355" height="220" class="gray"/>
+  <text x="887" y="148" text-anchor="middle" class="box-title">Biomechanical Feature Branches</text>
+  <rect x="740" y="173" width="295" height="34" class="cream"/>
+  <text x="758" y="195" class="text">takeoff direction</text>
+  <text x="1018" y="195" text-anchor="end" class="script">forward/back</text>
+  <rect x="740" y="218" width="295" height="34" class="cream"/>
+  <text x="758" y="240" class="text">takeoff edge</text>
+  <text x="1018" y="240" text-anchor="end" class="script">inside/outside</text>
+  <rect x="740" y="263" width="295" height="34" class="cream"/>
+  <text x="758" y="285" class="text">toe-pick use</text>
+  <text x="1018" y="285" text-anchor="end" class="script">yes/no</text>
+  <rect x="740" y="308" width="295" height="34" class="cream"/>
+  <text x="758" y="330" class="text">landing-foot relation</text>
+  <text x="1018" y="330" text-anchor="end" class="script">same/diff</text>
+
+  <!-- models -->
+  <rect x="1125" y="150" width="210" height="155" class="green"/>
+  <text x="1230" y="181" text-anchor="middle" class="box-title">Trained Models</text>
+  <text x="1230" y="213" text-anchor="middle" class="text">four classifiers</text>
+  <text x="1230" y="236" text-anchor="middle" class="text">reuse training features</text>
+  <text x="1230" y="259" text-anchor="middle" class="text">at inference time</text>
+  <text x="1230" y="286" text-anchor="middle" class="script">model.pkl artifacts</text>
+
+  <!-- symbolic event card -->
+  <rect x="1400" y="122" width="220" height="217" class="blue"/>
+  <text x="1510" y="152" text-anchor="middle" class="box-title">Symbolic Events</text>
+  <rect x="1430" y="174" width="55" height="30" class="tokenB"/><text x="1457" y="194" text-anchor="middle" class="text">e1</text>
+  <rect x="1496" y="174" width="55" height="30" class="tokenB"/><text x="1523" y="194" text-anchor="middle" class="text">e2</text>
+  <rect x="1562" y="174" width="35" height="30" class="tokenB"/><text x="1579" y="194" text-anchor="middle" class="text">...</text>
+  <text x="1510" y="224" text-anchor="middle" class="small">one event per property</text>
+  <rect x="1430" y="242" width="145" height="30" class="tokenA"/><text x="1502" y="262" text-anchor="middle" class="small">e1-e4</text>
+  <rect x="1430" y="278" width="70" height="30" class="tokenC"/><text x="1465" y="298" text-anchor="middle" class="small">e5/e6</text>
+  <rect x="1508" y="278" width="70" height="30" class="tokenD"/><text x="1543" y="298" text-anchor="middle" class="small">e7/e8</text>
+  <text x="1510" y="328" text-anchor="middle" class="script">staged event sequence</text>
+
+  <!-- Arrows panel A -->
+  <path d="M370 228 H430" class="arrow"/>
+  <path d="M650 228 H710" class="arrow"/>
+  <path d="M1065 228 H1125" class="arrow"/>
+  <path d="M1335 228 H1400" class="arrow"/>
+
+  <!-- data note -->
+  <rect x="430" y="352" width="725" height="38" class="note"/>
+  <text x="792" y="368" text-anchor="middle" class="small">Data note: final runs use JSON inputs.</text>
+  <text x="792" y="384" text-anchor="middle" class="small">Skater_A C3D Salchow/Toeloop clips are swapped relative to JSON, so C3D outputs are treated as a known data-alignment caveat.</text>
+
+  <!-- Panel B: event table -->
+  <rect x="74" y="505" width="235" height="130" class="blue"/>
+  <text x="191" y="535" text-anchor="middle" class="box-title">Sequence Table</text>
+  <text x="191" y="563" text-anchor="middle" class="text">one symbolic row per clip</text>
+  <text x="191" y="589" text-anchor="middle" class="script">summary.csv</text>
+  <rect x="111" y="604" width="38" height="25" class="tokenA"/><text x="130" y="621" text-anchor="middle" class="tiny">e3</text>
+  <rect x="154" y="604" width="38" height="25" class="tokenB"/><text x="173" y="621" text-anchor="middle" class="tiny">e1</text>
+  <rect x="197" y="604" width="38" height="25" class="tokenC"/><text x="216" y="621" text-anchor="middle" class="tiny">e6</text>
+  <rect x="240" y="604" width="38" height="25" class="tokenD"/><text x="259" y="621" text-anchor="middle" class="tiny">e8</text>
+
+  <!-- M_c matrix -->
+  <rect x="380" y="492" width="255" height="155" class="cream"/>
+  <text x="507" y="522" text-anchor="middle" class="box-title">Ordering Matrix M_c</text>
+  <text x="507" y="548" text-anchor="middle" class="small">strict event-before-event relations</text>
+  <g transform="translate(472,553) scale(0.75)">
+    <rect x="0" y="0" width="24" height="24" class="matrixCell"/>
+    <rect x="24" y="0" width="24" height="24" class="matrixOne"/>
+    <rect x="48" y="0" width="24" height="24" class="matrixOne"/>
+    <rect x="72" y="0" width="24" height="24" class="matrixOne"/>
+    <rect x="0" y="24" width="24" height="24" class="matrixCell"/>
+    <rect x="24" y="24" width="24" height="24" class="matrixCell"/>
+    <rect x="48" y="24" width="24" height="24" class="matrixOne"/>
+    <rect x="72" y="24" width="24" height="24" class="matrixOne"/>
+    <rect x="0" y="48" width="24" height="24" class="matrixCell"/>
+    <rect x="24" y="48" width="24" height="24" class="matrixCell"/>
+    <rect x="48" y="48" width="24" height="24" class="matrixCell"/>
+    <rect x="72" y="48" width="24" height="24" class="matrixOne"/>
+    <rect x="0" y="72" width="24" height="24" class="matrixCell"/>
+    <rect x="24" y="72" width="24" height="24" class="matrixCell"/>
+    <rect x="48" y="72" width="24" height="24" class="matrixCell"/>
+    <rect x="72" y="72" width="24" height="24" class="matrixCell"/>
+  </g>
+  <text x="507" y="638" text-anchor="middle" class="script">newAlgV4.py</text>
+
+  <!-- Hasse mini graph -->
+  <rect x="710" y="492" width="270" height="155" class="gray"/>
+  <text x="845" y="522" text-anchor="middle" class="box-title">Hasse Graph</text>
+  <text x="845" y="548" text-anchor="middle" class="small">catalog of admissible order structures</text>
+  <g transform="translate(786,552) scale(0.78)">
+    <line x1="79" y1="13" x2="36" y2="55" class="miniLine"/>
+    <line x1="79" y1="13" x2="122" y2="55" class="miniLine"/>
+    <line x1="36" y1="55" x2="79" y2="95" class="miniLine"/>
+    <line x1="122" y1="55" x2="79" y2="95" class="miniLine"/>
+    <circle cx="79" cy="13" r="13" fill="#fff7ea" stroke="#111827" stroke-width="1.5"/>
+    <circle cx="36" cy="55" r="13" fill="#eaf3ff" stroke="#246ba9" stroke-width="1.5"/>
+    <circle cx="122" cy="55" r="13" fill="#eaf3ff" stroke="#246ba9" stroke-width="1.5"/>
+    <circle cx="79" cy="95" r="13" fill="#edf8ef" stroke="#2f6b46" stroke-width="1.5"/>
+  </g>
+  <text x="845" y="638" text-anchor="middle" class="script">graphG_hasse.py</text>
+
+  <!-- Matching / coverage -->
+  <rect x="1055" y="492" width="245" height="155" class="cream"/>
+  <text x="1177" y="522" text-anchor="middle" class="box-title">Reachability Coverage</text>
+  <text x="1177" y="553" text-anchor="middle" class="text">match each M_c to</text>
+  <text x="1177" y="576" text-anchor="middle" class="text">Hasse nodes and count</text>
+  <text x="1177" y="599" text-anchor="middle" class="text">covered sequences</text>
+  <text x="1177" y="635" text-anchor="middle" class="script">hasse clustering.py</text>
+
+  <!-- Iterations -->
+  <rect x="1370" y="475" width="250" height="190" class="green"/>
+  <text x="1495" y="505" text-anchor="middle" class="box-title">Iterative Clustering</text>
+  <rect x="1395" y="525" width="200" height="34" class="tokenD"/><text x="1495" y="547" text-anchor="middle" class="small">1. e5,e6,e7,e8: coarse split</text>
+  <rect x="1395" y="571" width="200" height="34" class="tokenB"/><text x="1495" y="593" text-anchor="middle" class="small">2. e1,e2: Axel vs Salchow</text>
+  <rect x="1395" y="617" width="200" height="34" class="tokenA"/><text x="1495" y="639" text-anchor="middle" class="small">3. e3,e4: Flip vs Lutz</text>
+
+  <!-- Arrows panel B -->
+  <path d="M1510 339 V425 H50 V570 H74" class="thinArrow"/>
+  <path d="M309 570 H380" class="arrow"/>
+  <path d="M635 570 H710" class="arrow"/>
+  <path d="M980 570 H1055" class="arrow"/>
+  <path d="M1300 570 H1370" class="arrow"/>
+
+  <!-- Panel C outputs -->
+  <rect x="108" y="825" width="290" height="62" class="blue"/>
+  <text x="253" y="849" text-anchor="middle" class="box-title">Event-Sequence Benchmark</text>
+  <text x="253" y="874" text-anchor="middle" class="metric">229 / 240 = 95.4%</text>
+
+  <rect x="500" y="825" width="290" height="62" class="green"/>
+  <text x="645" y="849" text-anchor="middle" class="box-title">Cluster Quality</text>
+  <text x="645" y="874" text-anchor="middle" class="metric">230 / 240 = 95.8%</text>
+
+  <rect x="892" y="825" width="290" height="62" class="cream"/>
+  <text x="1037" y="849" text-anchor="middle" class="box-title">Error Analysis</text>
+  <text x="1037" y="874" text-anchor="middle" class="text">edge decisions and outliers</text>
+
+  <rect x="1284" y="825" width="290" height="62" class="gray"/>
+  <text x="1429" y="849" text-anchor="middle" class="box-title">Interpretation</text>
+  <text x="1429" y="874" text-anchor="middle" class="text">explainable process structure</text>
+
+  <!-- Clean C connectors routed above boxes -->
+  <path d="M1495 665 V810 H253 V825" class="thinArrow"/>
+  <path d="M1495 665 V810 H645 V825" class="thinArrow"/>
+  <path d="M1495 665 V810 H1037 V825" class="thinArrow"/>
+  <path d="M1495 665 V810 H1429 V825" class="thinArrow"/>
+
+  <text x="850" y="936" text-anchor="middle" class="small">
+    Motion-capture evidence is decomposed into interpretable sub-events, converted to event-order matrices, matched to Hasse structures, and evaluated as both clip-level biomechanics and cluster-level jump taxonomy.
+  </text>
+</svg>

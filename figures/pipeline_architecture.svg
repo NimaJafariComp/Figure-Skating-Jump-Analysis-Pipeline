@@ -1,0 +1,190 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="920" viewBox="0 0 1600 920">
+  <defs>
+    <marker id="arrow-blue" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M2,2 L10,6 L2,10 Z" fill="#2f6fbb"/>
+    </marker>
+    <marker id="arrow-gray" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M2,2 L10,6 L2,10 Z" fill="#5a6472"/>
+    </marker>
+    <marker id="arrow-red" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M2,2 L10,6 L2,10 Z" fill="#b34242"/>
+    </marker>
+    <style>
+      .title { font: 700 28px Georgia, "Times New Roman", serif; fill: #111827; }
+      .panel-title { font: 700 22px Georgia, "Times New Roman", serif; fill: #111827; }
+      .box-title { font: 700 19px Georgia, "Times New Roman", serif; fill: #111827; }
+      .box-text { font: 15px Georgia, "Times New Roman", serif; fill: #1f2937; }
+      .small { font: 13px Georgia, "Times New Roman", serif; fill: #374151; }
+      .script { font: 12px "Courier New", monospace; fill: #4b5563; }
+      .metric { font: 700 17px Georgia, "Times New Roman", serif; fill: #143d68; }
+      .panel { fill: #fbfbf8; stroke: #b8bec8; stroke-width: 2.5; stroke-dasharray: 6 7; rx: 18; }
+      .box { fill: #fff7ea; stroke: #111827; stroke-width: 2.2; rx: 13; }
+      .box-blue { fill: #eaf3ff; stroke: #1f5f99; stroke-width: 2.2; rx: 13; }
+      .box-green { fill: #edf8ef; stroke: #2f6b46; stroke-width: 2.2; rx: 13; }
+      .box-gray { fill: #f3f4f6; stroke: #111827; stroke-width: 2.2; rx: 13; }
+      .box-red { fill: #fff1f1; stroke: #b34242; stroke-width: 2.2; rx: 13; }
+      .branch { fill: #ffffff; stroke: #374151; stroke-width: 1.7; rx: 10; }
+      .arrow { fill: none; stroke: #2f6fbb; stroke-width: 3.0; marker-end: url(#arrow-blue); }
+      .arrow-gray { fill: none; stroke: #5a6472; stroke-width: 2.6; marker-end: url(#arrow-gray); }
+      .arrow-red { fill: none; stroke: #b34242; stroke-width: 2.6; marker-end: url(#arrow-red); }
+      .thin { stroke-width: 2.0; }
+      .dash { stroke-dasharray: 7 6; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1600" height="920" fill="#ffffff"/>
+  <text x="800" y="48" text-anchor="middle" class="title">Explainable Event-Sequence Pipeline for Figure-Skating Jump Analysis</text>
+
+  <!-- Panels -->
+  <rect x="28" y="78" width="1544" height="365" class="panel"/>
+  <text x="50" y="112" class="panel-title">A. Motion-to-Event Translation</text>
+
+  <rect x="28" y="468" width="1544" height="255" class="panel"/>
+  <text x="50" y="502" class="panel-title">B. Symbolic Structure and Iterative Hasse Clustering</text>
+
+  <rect x="28" y="748" width="1544" height="130" class="panel"/>
+  <text x="50" y="782" class="panel-title">C. Outputs, Evaluation, and Interpretation</text>
+
+  <!-- A: input -->
+  <rect x="58" y="150" width="180" height="128" class="box-blue"/>
+  <text x="148" y="181" text-anchor="middle" class="box-title">Input Data</text>
+  <text x="148" y="210" text-anchor="middle" class="box-text">FS-Jump3D/json</text>
+  <text x="148" y="234" text-anchor="middle" class="box-text">single-jump clips</text>
+  <text x="148" y="258" text-anchor="middle" class="small">Axel, Flip, Loop, Lutz,</text>
+  <text x="148" y="276" text-anchor="middle" class="small">Salchow, Toeloop</text>
+
+  <rect x="65" y="314" width="166" height="68" class="box-red"/>
+  <text x="148" y="339" text-anchor="middle" class="box-title">Data Caveat</text>
+  <text x="148" y="361" text-anchor="middle" class="small">Skater_A C3D Salchow/</text>
+  <text x="148" y="378" text-anchor="middle" class="small">Toeloop swap; use JSON</text>
+
+  <!-- loader -->
+  <rect x="290" y="154" width="218" height="126" class="box"/>
+  <text x="399" y="185" text-anchor="middle" class="box-title">Marker Loader</text>
+  <text x="399" y="214" text-anchor="middle" class="box-text">QTM JSON Parts merge</text>
+  <text x="399" y="237" text-anchor="middle" class="box-text">ground-frame inference</text>
+  <text x="399" y="260" text-anchor="middle" class="script">detect_toe_pick_from_c3d.py</text>
+
+  <rect x="570" y="154" width="220" height="126" class="box"/>
+  <text x="680" y="185" text-anchor="middle" class="box-title">Jump Phase</text>
+  <text x="680" y="214" text-anchor="middle" class="box-text">takeoff/landing windows</text>
+  <text x="680" y="237" text-anchor="middle" class="box-text">support-foot estimates</text>
+  <text x="680" y="260" text-anchor="middle" class="small">timing anchors for events</text>
+
+  <!-- model branches -->
+  <rect x="850" y="112" width="330" height="286" class="box-gray"/>
+  <text x="1015" y="143" text-anchor="middle" class="box-title">Biomechanical Feature Branches</text>
+
+  <rect x="875" y="164" width="280" height="42" class="branch"/>
+  <text x="892" y="190" class="box-text">Direction features</text>
+  <text x="1138" y="190" text-anchor="end" class="script">e1/e2</text>
+
+  <rect x="875" y="220" width="280" height="42" class="branch"/>
+  <text x="892" y="246" class="box-text">Edge-type features</text>
+  <text x="1138" y="246" text-anchor="end" class="script">e3/e4</text>
+
+  <rect x="875" y="276" width="280" height="42" class="branch"/>
+  <text x="892" y="302" class="box-text">Toe-pick features</text>
+  <text x="1138" y="302" text-anchor="end" class="script">e5/e6</text>
+
+  <rect x="875" y="332" width="280" height="42" class="branch"/>
+  <text x="892" y="358" class="box-text">Landing-relation features</text>
+  <text x="1138" y="358" text-anchor="end" class="script">e7/e8</text>
+
+  <!-- trained models -->
+  <rect x="1238" y="130" width="260" height="206" class="box-green"/>
+  <text x="1368" y="161" text-anchor="middle" class="box-title">Saved Trained Models</text>
+  <text x="1368" y="191" text-anchor="middle" class="box-text">toe-pick model</text>
+  <text x="1368" y="214" text-anchor="middle" class="box-text">forward/back model</text>
+  <text x="1368" y="237" text-anchor="middle" class="box-text">Flip/Lutz edge model</text>
+  <text x="1368" y="260" text-anchor="middle" class="box-text">same-foot model</text>
+  <text x="1368" y="296" text-anchor="middle" class="script">model.pkl artifacts</text>
+  <text x="1368" y="316" text-anchor="middle" class="small">trained on FS-Jump3D/json</text>
+
+  <rect x="1238" y="360" width="260" height="62" class="box-blue"/>
+  <text x="1368" y="386" text-anchor="middle" class="box-title">Staged Event Sequence</text>
+  <text x="1368" y="410" text-anchor="middle" class="box-text">e1-e4, then e5/e6, then e7/e8</text>
+
+  <!-- arrows A -->
+  <path d="M238 214 H290" class="arrow"/>
+  <path d="M508 214 H570" class="arrow"/>
+  <path d="M790 214 H850" class="arrow"/>
+  <path d="M1180 253 H1238" class="arrow"/>
+  <path d="M1368 336 V360" class="arrow"/>
+  <path d="M148 314 V290 C148 288 148 286 148 278" class="arrow-red dash"/>
+
+  <!-- B: event sequence to matrices -->
+  <rect x="70" y="545" width="220" height="104" class="box-blue"/>
+  <text x="180" y="576" text-anchor="middle" class="box-title">Summary CSV</text>
+  <text x="180" y="604" text-anchor="middle" class="box-text">one symbolic sequence</text>
+  <text x="180" y="627" text-anchor="middle" class="box-text">per clip</text>
+  <text x="180" y="647" text-anchor="middle" class="script">summary.csv</text>
+
+  <rect x="360" y="528" width="260" height="138" class="box"/>
+  <text x="490" y="559" text-anchor="middle" class="box-title">Ordering Matrix Builder</text>
+  <text x="490" y="590" text-anchor="middle" class="box-text">strict event-before-event</text>
+  <text x="490" y="613" text-anchor="middle" class="box-text">relations per sequence</text>
+  <text x="490" y="640" text-anchor="middle" class="script">newAlgV4.py</text>
+
+  <rect x="688" y="528" width="238" height="138" class="box-gray"/>
+  <text x="807" y="559" text-anchor="middle" class="box-title">Matrix Outputs</text>
+  <text x="807" y="590" text-anchor="middle" class="box-text">per-clip matrices M_c</text>
+  <text x="807" y="613" text-anchor="middle" class="box-text">consensus matrix M</text>
+  <text x="807" y="640" text-anchor="middle" class="script">M_c_matrices_*.json</text>
+
+  <rect x="990" y="516" width="250" height="164" class="box"/>
+  <text x="1115" y="547" text-anchor="middle" class="box-title">Hasse Graph Matching</text>
+  <text x="1115" y="578" text-anchor="middle" class="box-text">match M_c to admissible</text>
+  <text x="1115" y="601" text-anchor="middle" class="box-text">Hasse-diagram matrices</text>
+  <text x="1115" y="628" text-anchor="middle" class="script">graphG_hasse.py</text>
+  <text x="1115" y="650" text-anchor="middle" class="script">hasse clustering.py</text>
+
+  <rect x="1300" y="500" width="230" height="198" class="box-green"/>
+  <text x="1415" y="531" text-anchor="middle" class="box-title">Iterative Clustering</text>
+  <text x="1415" y="562" text-anchor="middle" class="box-text">1. e5,e6,e7,e8</text>
+  <text x="1415" y="585" text-anchor="middle" class="small">coarse toe/landing split</text>
+  <text x="1415" y="615" text-anchor="middle" class="box-text">2. e1,e2</text>
+  <text x="1415" y="638" text-anchor="middle" class="small">Axel vs Salchow</text>
+  <text x="1415" y="668" text-anchor="middle" class="box-text">3. e3,e4</text>
+  <text x="1415" y="691" text-anchor="middle" class="small">Flip vs Lutz</text>
+
+  <!-- arrows B -->
+  <path d="M1368 422 V455 H40 V597 H70" class="arrow-gray"/>
+  <path d="M290 597 H360" class="arrow"/>
+  <path d="M620 597 H688" class="arrow"/>
+  <path d="M926 597 H990" class="arrow"/>
+  <path d="M1240 597 H1300" class="arrow"/>
+
+  <!-- C outputs -->
+  <rect x="88" y="806" width="330" height="54" class="box-blue"/>
+  <text x="253" y="829" text-anchor="middle" class="box-title">Event-Sequence Benchmark</text>
+  <text x="253" y="852" text-anchor="middle" class="metric">229 / 240 = 95.4%</text>
+
+  <rect x="485" y="806" width="330" height="54" class="box-green"/>
+  <text x="650" y="829" text-anchor="middle" class="box-title">Final Cluster Quality</text>
+  <text x="650" y="852" text-anchor="middle" class="metric">230 / 240 = 95.8%</text>
+
+  <rect x="882" y="806" width="330" height="54" class="box"/>
+  <text x="1047" y="829" text-anchor="middle" class="box-title">Primary Error Analysis</text>
+  <text x="1047" y="852" text-anchor="middle" class="box-text">edge decisions and structural outliers</text>
+
+  <rect x="1278" y="806" width="252" height="54" class="box-gray"/>
+  <text x="1404" y="829" text-anchor="middle" class="box-title">Interpretation</text>
+  <text x="1404" y="852" text-anchor="middle" class="box-text">explainable process structure</text>
+
+  <!-- arrows C -->
+  <path d="M1415 698 V754 C1415 784 650 776 650 806" class="arrow-gray"/>
+  <path d="M1368 422 C1510 500 1500 750 1404 806" class="arrow-gray thin"/>
+
+  <!-- Legend -->
+  <rect x="1055" y="382" width="176" height="50" fill="#ffffff" stroke="#b8bec8" stroke-width="1.7" stroke-dasharray="5 5" rx="8"/>
+  <line x1="1070" y1="398" x2="1110" y2="398" class="arrow thin"/>
+  <text x="1122" y="403" class="small">main flow</text>
+  <line x1="1070" y1="418" x2="1110" y2="418" class="arrow-red dash thin"/>
+  <text x="1122" y="423" class="small">data caveat</text>
+
+  <!-- Footer -->
+  <text x="800" y="902" text-anchor="middle" class="small">
+    Figure concept: raw motion-capture data -> interpretable sub-events -> staged symbolic sequence -> ordering matrices -> iterative Hasse clustering -> benchmarked jump-family structure.
+  </text>
+</svg>

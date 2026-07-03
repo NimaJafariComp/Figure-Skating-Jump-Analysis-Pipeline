@@ -1,0 +1,242 @@
+[
+  {
+    "input": "FS-Jump3D/json/Skater_A/Axel/Axel_1.json",
+    "toe_pick": false,
+    "confidence": 0.0,
+    "foot": "L",
+    "frame": 124,
+    "takeoff_frame": 132
+  },
+  {
+    "input": "FS-Jump3D/json/Skater_A/Axel/Axel_10.json",
+    "toe_pick": null,
+    "confidence": 0.5242067013822814,
+    "foot": "L",
+    "frame": 1,
+    "takeoff_frame": 1
+  },
+  {
+    "input": "FS-Jump3D/json/Skater_A/Axel/Axel_2.json",
+    "toe_pick": false,
+    "confidence": 0.3863433934847514,
+    "foot": "L",
+    "frame": 140,
+    "takeoff_frame": 142
+  },
+  {
+    "input": "FS-Jump3D/json/Skater_A/Axel/Axel_3.json",
+    "toe_pick": null,
+    "confidence": 0.5459996922810875,
+    "foot": "L",
+    "frame": 159,
+    "takeoff_frame": 161
+  },
+  {
+    "input": "FS-Jump3D/json/Skater_A/Axel/Axel_4.json",
+    "toe_pick": null,
+    "confidence": 0.47302658822801397,
+    "foot": "L",
+    "frame": 141,
+    "takeoff_frame": 143
+  },
+  {
+    "input": "FS-Jump3D/json/Skater_A/Axel/Axel_5.json",
+    "toe_pick": null,
+    "confidence": 0.5829731191288341,
+    "foot": "L",
+    "frame": 146,
+    "takeoff_frame": 149
+  },
+  {
+    "input": "FS-Jump3D/json/Skater_A/Axel/Axel_6.json",
+    "toe_pick": null,
+    "confidence": 0.4791948266824088,
+    "foot": "L",
+    "frame": 134,
+    "takeoff_frame": 136
+  },
+  {
+    "input": "FS-Jump3D/json/Skater_A/Axel/Axel_7.json",
+    "toe_pick": false,
+    "confidence": 0.41851590612801653,
+    "foot": "L",
+    "frame": 127,
+    "takeoff_frame": 130
+  },
+  {
+    "input": "FS-Jump3D/json/Skater_A/Axel/Axel_8.json",
+    "toe_pick": null,
+    "confidence": 0.46254136355717984,
+    "foot": "L",
+    "frame": 131,
+    "takeoff_frame": 133
+  },
+  {
+    "input": "FS-Jump3D/json/Skater_A/Axel/Axel_9.json",
+    "toe_pick": true,
+    "confidence": 0.622824449119568,
+    "foot": "L",
+    "frame": 170,
+    "takeoff_frame": 172
+  },
+  {
+    "input": "FS-Jump3D/json/Skater_A/Flip/Flip_1.json",
+    "toe_pick": true,
+    "confidence": 0.7936124928792319,
+    "foot": "R",
+    "frame": 96,
+    "takeoff_frame": 100
+  },
+  {
+    "input": "FS-Jump3D/json/Skater_A/Flip/Flip_10.json",
+    "toe_pick": true,
+    "confidence": 0.6254575833407315,
+    "foot": "R",
+    "frame": 152,
+    "takeoff_frame": 156
+  },
+  {
+    "input": "FS-Jump3D/json/Skater_A/Flip/Flip_2.json",
+    "toe_pick": null,
+    "confidence": 0.5910209311242683,
+    "foot": "R",
+    "frame": 98,
+    "takeoff_frame": 100
+  },
+  {
+    "input": "FS-Jump3D/json/Skater_A/Flip/Flip_3.json",
+    "toe_pick": null,
+    "confidence": 0.6057425876602982,
+    "foot": "R",
+    "frame": 106,
+    "takeoff_frame": 110
+  },
+  {
+    "input": "FS-Jump3D/json/Skater_A/Flip/Flip_4.json",
+    "toe_pick": true,
+    "confidence": 0.6620311091740927,
+    "foot": "R",
+    "frame": 92,
+    "takeoff_frame": 96
+  },
+  {
+    "input": "FS-Jump3D/json/Skater_A/Flip/Flip_5.json",
+    "toe_pick": true,
+    "confidence": 0.7062351249059042,
+    "foot": "R",
+    "frame": 95,
+    "takeoff_frame": 98
+  },
+  {
+    "input": "FS-Jump3D/json/Skater_A/Flip/Flip_6.json",
+    "toe_pick": null,
+    "confidence": 0.5778629275163015,
+    "foot": "R",
+    "frame": 119,
+    "takeoff_frame": 123
+  },
+  {
+    "input": "FS-Jump3D/json/Skater_A/Flip/Flip_7.json",
+    "toe_pick": true,
+    "confidence": 0.622520546913147,
+    "foot": "R",
+    "frame": 142,
+    "takeoff_frame": 146
+  },
+  {
+    "input": "FS-Jump3D/json/Skater_A/Flip/Flip_8.json",
+    "toe_pick": true,
+    "confidence": 0.6436593043009441,
+    "foot": "R",
+    "frame": 109,
+    "takeoff_frame": 112
+  },
+  {
+    "input": "FS-Jump3D/json/Skater_A/Flip/Flip_9.json",
+    "toe_pick": true,
+    "confidence": 0.8126868974494514,
+    "foot": "R",
+    "frame": 105,
+    "takeoff_frame": 109
+  },
+  {
+    "input": "FS-Jump3D/json/Skater_A/Salchow/Salchow_1.json",
+    "toe_pick": null,
+    "confidence": 0.5725958224902441,
+    "foot": "L",
+    "frame": 122,
+    "takeoff_frame": 126
+  },
+  {
+    "input": "FS-Jump3D/json/Skater_A/Salchow/Salchow_10.json",
+    "toe_pick": null,
+    "confidence": 0.5057416373963791,
+    "foot": "L",
+    "frame": 136,
+    "takeoff_frame": 139
+  },
+  {
+    "input": "FS-Jump3D/json/Skater_A/Salchow/Salchow_2.json",
+    "toe_pick": false,
+    "confidence": 0.3606042799098611,
+    "foot": "L",
+    "frame": 149,
+    "takeoff_frame": 153
+  },
+  {
+    "input": "FS-Jump3D/json/Skater_A/Salchow/Salchow_3.json",
+    "toe_pick": null,
+    "confidence": 0.5670703207290534,
+    "foot": "L",
+    "frame": 118,
+    "takeoff_frame": 120
+  },
+  {
+    "input": "FS-Jump3D/json/Skater_A/Salchow/Salchow_4.json",
+    "toe_pick": null,
+    "confidence": 0.5505240826751248,
+    "foot": "L",
+    "frame": 111,
+    "takeoff_frame": 114
+  },
+  {
+    "input": "FS-Jump3D/json/Skater_A/Salchow/Salchow_5.json",
+    "toe_pick": null,
+    "confidence": 0.5947727269541835,
+    "foot": "L",
+    "frame": 95,
+    "takeoff_frame": 97
+  },
+  {
+    "input": "FS-Jump3D/json/Skater_A/Salchow/Salchow_6.json",
+    "toe_pick": false,
+    "confidence": 0.4023291773643291,
+    "foot": "L",
+    "frame": 123,
+    "takeoff_frame": 125
+  },
+  {
+    "input": "FS-Jump3D/json/Skater_A/Salchow/Salchow_7.json",
+    "toe_pick": false,
+    "confidence": 0.3266701124441712,
+    "foot": "L",
+    "frame": 148,
+    "takeoff_frame": 151
+  },
+  {
+    "input": "FS-Jump3D/json/Skater_A/Salchow/Salchow_8.json",
+    "toe_pick": true,
+    "confidence": 0.6915132587967497,
+    "foot": "L",
+    "frame": 115,
+    "takeoff_frame": 117
+  },
+  {
+    "input": "FS-Jump3D/json/Skater_A/Salchow/Salchow_9.json",
+    "toe_pick": null,
+    "confidence": 0.5731789968013764,
+    "foot": "L",
+    "frame": 118,
+    "takeoff_frame": 119
+  }
+]

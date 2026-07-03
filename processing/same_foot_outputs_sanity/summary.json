@@ -1,0 +1,62 @@
+[
+  {
+    "input": "FS-Jump3D/json/Skater_A/Axel/Axel_1.json",
+    "same_foot_type": "different_foot",
+    "confidence": 0.5127361050762166,
+    "same_foot_probability": 0.2436319474618917,
+    "jump_takeoff_foot": "L",
+    "landing_foot": "R",
+    "landing_frame": 167,
+    "takeoff_frame": 132
+  },
+  {
+    "input": "FS-Jump3D/json/Skater_A/Loop/Loop_1.json",
+    "same_foot_type": "same_foot",
+    "confidence": 0.5807798399999999,
+    "same_foot_probability": 0.79038992,
+    "jump_takeoff_foot": "R",
+    "landing_foot": "R",
+    "landing_frame": 125,
+    "takeoff_frame": 94
+  },
+  {
+    "input": "FS-Jump3D/json/Skater_A/Lutz/Lutz_1.json",
+    "same_foot_type": "different_foot",
+    "confidence": 0.416183209773032,
+    "same_foot_probability": 0.291908395113484,
+    "jump_takeoff_foot": "L",
+    "landing_foot": "R",
+    "landing_frame": 121,
+    "takeoff_frame": 82
+  },
+  {
+    "input": "FS-Jump3D/json/Skater_A/Salchow/Salchow_1.json",
+    "same_foot_type": "different_foot",
+    "confidence": 0.6646922824837461,
+    "same_foot_probability": 0.16765385875812694,
+    "jump_takeoff_foot": "L",
+    "landing_foot": "R",
+    "landing_frame": 161,
+    "takeoff_frame": 126
+  },
+  {
+    "input": "FS-Jump3D/json/Skater_A/Toeloop/Toeloop_1.json",
+    "same_foot_type": "same_foot",
+    "confidence": 0.4372398986028756,
+    "same_foot_probability": 0.7186199493014378,
+    "jump_takeoff_foot": "R",
+    "landing_foot": "R",
+    "landing_frame": 138,
+    "takeoff_frame": 97
+  },
+  {
+    "input": "FS-Jump3D/json/Skater_A/Flip/Flip_1.json",
+    "same_foot_type": "different_foot",
+    "confidence": 0.42687658079816226,
+    "same_foot_probability": 0.28656170960091887,
+    "jump_takeoff_foot": "L",
+    "landing_foot": "R",
+    "landing_frame": 137,
+    "takeoff_frame": 100
+  }
+]

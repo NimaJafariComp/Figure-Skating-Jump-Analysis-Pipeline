@@ -1,0 +1,38 @@
+[
+  {
+    "input": "FS-Jump3D/json/Skater_A/Axel/Axel_1.json",
+    "direction": "forward",
+    "confidence": 0.2224817140035158,
+    "forward_probability": 0.6112408570017579,
+    "takeoff_foot": "L",
+    "frame": 132,
+    "takeoff_frame": 132
+  },
+  {
+    "input": "FS-Jump3D/json/Skater_A/Lutz/Lutz_1.json",
+    "direction": "backward",
+    "confidence": 0.9824653729735144,
+    "forward_probability": 0.008767313513242805,
+    "takeoff_foot": "R",
+    "frame": 82,
+    "takeoff_frame": 82
+  },
+  {
+    "input": "FS-Jump3D/json/Skater_A/Flip/Flip_1.json",
+    "direction": "backward",
+    "confidence": 0.9893588579001726,
+    "forward_probability": 0.005320571049913686,
+    "takeoff_foot": "R",
+    "frame": 100,
+    "takeoff_frame": 100
+  },
+  {
+    "input": "FS-Jump3D/json/Skater_A/Loop/Loop_1.json",
+    "direction": "backward",
+    "confidence": 0.9859843504697466,
+    "forward_probability": 0.007007824765126698,
+    "takeoff_foot": "R",
+    "frame": 94,
+    "takeoff_frame": 94
+  }
+]

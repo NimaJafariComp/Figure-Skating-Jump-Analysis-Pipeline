@@ -1,0 +1,14 @@
+% Include this in repository_report.tex after converting the SVG to PDF or PNG.
+% Recommended vector route:
+%   inkscape figures/pipeline_architecture.svg --export-type=pdf --export-filename=figures/pipeline_architecture.pdf
+%
+% Then add this package in the preamble:
+%   \usepackage{graphicx}
+%
+% And place the figure near the Introduction or Pipeline section:
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/pipeline_architecture.pdf}
+  \caption{Overview of the explainable event-sequence pipeline. Motion-capture clips are converted into biomechanical sub-events, mapped to symbolic event IDs, organized into staged sequences, transformed into ordering matrices, and clustered through iterative Hasse-graph analysis.}
+  \label{fig:pipeline-architecture}
+\end{figure}

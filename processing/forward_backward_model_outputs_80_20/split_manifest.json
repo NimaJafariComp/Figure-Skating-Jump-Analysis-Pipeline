@@ -1,0 +1,516 @@
+{
+  "seed": 20260423,
+  "train_fraction": 0.8,
+  "positive_jumps": [
+    "Axel"
+  ],
+  "negative_jumps": [
+    "Flip",
+    "Loop",
+    "Lutz",
+    "Salchow",
+    "Toeloop"
+  ],
+  "ignored_jumps": [
+    "Comb"
+  ],
+  "buckets": [
+    {
+      "skater": "Skater_A",
+      "jump_type": "Axel",
+      "train_count": 7,
+      "test_count": 2,
+      "train_clips": [
+        "FS-Jump3D/json/Skater_A/Axel/Axel_1.json",
+        "FS-Jump3D/json/Skater_A/Axel/Axel_2.json",
+        "FS-Jump3D/json/Skater_A/Axel/Axel_3.json",
+        "FS-Jump3D/json/Skater_A/Axel/Axel_4.json",
+        "FS-Jump3D/json/Skater_A/Axel/Axel_5.json",
+        "FS-Jump3D/json/Skater_A/Axel/Axel_6.json",
+        "FS-Jump3D/json/Skater_A/Axel/Axel_9.json"
+      ],
+      "test_clips": [
+        "FS-Jump3D/json/Skater_A/Axel/Axel_7.json",
+        "FS-Jump3D/json/Skater_A/Axel/Axel_8.json"
+      ]
+    },
+    {
+      "skater": "Skater_A",
+      "jump_type": "Flip",
+      "train_count": 8,
+      "test_count": 2,
+      "train_clips": [
+        "FS-Jump3D/json/Skater_A/Flip/Flip_1.json",
+        "FS-Jump3D/json/Skater_A/Flip/Flip_2.json",
+        "FS-Jump3D/json/Skater_A/Flip/Flip_4.json",
+        "FS-Jump3D/json/Skater_A/Flip/Flip_5.json",
+        "FS-Jump3D/json/Skater_A/Flip/Flip_6.json",
+        "FS-Jump3D/json/Skater_A/Flip/Flip_7.json",
+        "FS-Jump3D/json/Skater_A/Flip/Flip_8.json",
+        "FS-Jump3D/json/Skater_A/Flip/Flip_9.json"
+      ],
+      "test_clips": [
+        "FS-Jump3D/json/Skater_A/Flip/Flip_10.json",
+        "FS-Jump3D/json/Skater_A/Flip/Flip_3.json"
+      ]
+    },
+    {
+      "skater": "Skater_A",
+      "jump_type": "Loop",
+      "train_count": 8,
+      "test_count": 2,
+      "train_clips": [
+        "FS-Jump3D/json/Skater_A/Loop/Loop_10.json",
+        "FS-Jump3D/json/Skater_A/Loop/Loop_2.json",
+        "FS-Jump3D/json/Skater_A/Loop/Loop_3.json",
+        "FS-Jump3D/json/Skater_A/Loop/Loop_4.json",
+        "FS-Jump3D/json/Skater_A/Loop/Loop_5.json",
+        "FS-Jump3D/json/Skater_A/Loop/Loop_6.json",
+        "FS-Jump3D/json/Skater_A/Loop/Loop_7.json",
+        "FS-Jump3D/json/Skater_A/Loop/Loop_8.json"
+      ],
+      "test_clips": [
+        "FS-Jump3D/json/Skater_A/Loop/Loop_1.json",
+        "FS-Jump3D/json/Skater_A/Loop/Loop_9.json"
+      ]
+    },
+    {
+      "skater": "Skater_A",
+      "jump_type": "Lutz",
+      "train_count": 8,
+      "test_count": 2,
+      "train_clips": [
+        "FS-Jump3D/json/Skater_A/Lutz/Lutz_1.json",
+        "FS-Jump3D/json/Skater_A/Lutz/Lutz_2.json",
+        "FS-Jump3D/json/Skater_A/Lutz/Lutz_3.json",
+        "FS-Jump3D/json/Skater_A/Lutz/Lutz_5.json",
+        "FS-Jump3D/json/Skater_A/Lutz/Lutz_6.json",
+        "FS-Jump3D/json/Skater_A/Lutz/Lutz_7.json",
+        "FS-Jump3D/json/Skater_A/Lutz/Lutz_8.json",
+        "FS-Jump3D/json/Skater_A/Lutz/Lutz_9.json"
+      ],
+      "test_clips": [
+        "FS-Jump3D/json/Skater_A/Lutz/Lutz_10.json",
+        "FS-Jump3D/json/Skater_A/Lutz/Lutz_4.json"
+      ]
+    },
+    {
+      "skater": "Skater_A",
+      "jump_type": "Salchow",
+      "train_count": 8,
+      "test_count": 2,
+      "train_clips": [
+        "FS-Jump3D/json/Skater_A/Salchow/Salchow_10.json",
+        "FS-Jump3D/json/Skater_A/Salchow/Salchow_2.json",
+        "FS-Jump3D/json/Skater_A/Salchow/Salchow_3.json",
+        "FS-Jump3D/json/Skater_A/Salchow/Salchow_4.json",
+        "FS-Jump3D/json/Skater_A/Salchow/Salchow_5.json",
+        "FS-Jump3D/json/Skater_A/Salchow/Salchow_6.json",
+        "FS-Jump3D/json/Skater_A/Salchow/Salchow_7.json",
+        "FS-Jump3D/json/Skater_A/Salchow/Salchow_9.json"
+      ],
+      "test_clips": [
+        "FS-Jump3D/json/Skater_A/Salchow/Salchow_1.json",
+        "FS-Jump3D/json/Skater_A/Salchow/Salchow_8.json"
+      ]
+    },
+    {
+      "skater": "Skater_A",
+      "jump_type": "Toeloop",
+      "train_count": 8,
+      "test_count": 2,
+      "train_clips": [
+        "FS-Jump3D/json/Skater_A/Toeloop/Toeloop_1.json",
+        "FS-Jump3D/json/Skater_A/Toeloop/Toeloop_10.json",
+        "FS-Jump3D/json/Skater_A/Toeloop/Toeloop_2.json",
+        "FS-Jump3D/json/Skater_A/Toeloop/Toeloop_3.json",
+        "FS-Jump3D/json/Skater_A/Toeloop/Toeloop_4.json",
+        "FS-Jump3D/json/Skater_A/Toeloop/Toeloop_5.json",
+        "FS-Jump3D/json/Skater_A/Toeloop/Toeloop_8.json",
+        "FS-Jump3D/json/Skater_A/Toeloop/Toeloop_9.json"
+      ],
+      "test_clips": [
+        "FS-Jump3D/json/Skater_A/Toeloop/Toeloop_6.json",
+        "FS-Jump3D/json/Skater_A/Toeloop/Toeloop_7.json"
+      ]
+    },
+    {
+      "skater": "Skater_B",
+      "jump_type": "Axel",
+      "train_count": 8,
+      "test_count": 2,
+      "train_clips": [
+        "FS-Jump3D/json/Skater_B/Axel/Axel_1.json",
+        "FS-Jump3D/json/Skater_B/Axel/Axel_10.json",
+        "FS-Jump3D/json/Skater_B/Axel/Axel_2.json",
+        "FS-Jump3D/json/Skater_B/Axel/Axel_3.json",
+        "FS-Jump3D/json/Skater_B/Axel/Axel_4.json",
+        "FS-Jump3D/json/Skater_B/Axel/Axel_6.json",
+        "FS-Jump3D/json/Skater_B/Axel/Axel_8.json",
+        "FS-Jump3D/json/Skater_B/Axel/Axel_9.json"
+      ],
+      "test_clips": [
+        "FS-Jump3D/json/Skater_B/Axel/Axel_5.json",
+        "FS-Jump3D/json/Skater_B/Axel/Axel_7.json"
+      ]
+    },
+    {
+      "skater": "Skater_B",
+      "jump_type": "Flip",
+      "train_count": 8,
+      "test_count": 2,
+      "train_clips": [
+        "FS-Jump3D/json/Skater_B/Flip/Flip_1.json",
+        "FS-Jump3D/json/Skater_B/Flip/Flip_10.json",
+        "FS-Jump3D/json/Skater_B/Flip/Flip_3.json",
+        "FS-Jump3D/json/Skater_B/Flip/Flip_4.json",
+        "FS-Jump3D/json/Skater_B/Flip/Flip_5.json",
+        "FS-Jump3D/json/Skater_B/Flip/Flip_7.json",
+        "FS-Jump3D/json/Skater_B/Flip/Flip_8.json",
+        "FS-Jump3D/json/Skater_B/Flip/Flip_9.json"
+      ],
+      "test_clips": [
+        "FS-Jump3D/json/Skater_B/Flip/Flip_2.json",
+        "FS-Jump3D/json/Skater_B/Flip/Flip_6.json"
+      ]
+    },
+    {
+      "skater": "Skater_B",
+      "jump_type": "Loop",
+      "train_count": 8,
+      "test_count": 2,
+      "train_clips": [
+        "FS-Jump3D/json/Skater_B/Loop/Loop_1.json",
+        "FS-Jump3D/json/Skater_B/Loop/Loop_2.json",
+        "FS-Jump3D/json/Skater_B/Loop/Loop_3.json",
+        "FS-Jump3D/json/Skater_B/Loop/Loop_4.json",
+        "FS-Jump3D/json/Skater_B/Loop/Loop_6.json",
+        "FS-Jump3D/json/Skater_B/Loop/Loop_7.json",
+        "FS-Jump3D/json/Skater_B/Loop/Loop_8.json",
+        "FS-Jump3D/json/Skater_B/Loop/Loop_9.json"
+      ],
+      "test_clips": [
+        "FS-Jump3D/json/Skater_B/Loop/Loop_10.json",
+        "FS-Jump3D/json/Skater_B/Loop/Loop_5.json"
+      ]
+    },
+    {
+      "skater": "Skater_B",
+      "jump_type": "Lutz",
+      "train_count": 8,
+      "test_count": 2,
+      "train_clips": [
+        "FS-Jump3D/json/Skater_B/Lutz/Lutz_10.json",
+        "FS-Jump3D/json/Skater_B/Lutz/Lutz_2.json",
+        "FS-Jump3D/json/Skater_B/Lutz/Lutz_3.json",
+        "FS-Jump3D/json/Skater_B/Lutz/Lutz_4.json",
+        "FS-Jump3D/json/Skater_B/Lutz/Lutz_5.json",
+        "FS-Jump3D/json/Skater_B/Lutz/Lutz_7.json",
+        "FS-Jump3D/json/Skater_B/Lutz/Lutz_8.json",
+        "FS-Jump3D/json/Skater_B/Lutz/Lutz_9.json"
+      ],
+      "test_clips": [
+        "FS-Jump3D/json/Skater_B/Lutz/Lutz_1.json",
+        "FS-Jump3D/json/Skater_B/Lutz/Lutz_6.json"
+      ]
+    },
+    {
+      "skater": "Skater_B",
+      "jump_type": "Salchow",
+      "train_count": 8,
+      "test_count": 2,
+      "train_clips": [
+        "FS-Jump3D/json/Skater_B/Salchow/Salchow_1.json",
+        "FS-Jump3D/json/Skater_B/Salchow/Salchow_10.json",
+        "FS-Jump3D/json/Skater_B/Salchow/Salchow_2.json",
+        "FS-Jump3D/json/Skater_B/Salchow/Salchow_4.json",
+        "FS-Jump3D/json/Skater_B/Salchow/Salchow_5.json",
+        "FS-Jump3D/json/Skater_B/Salchow/Salchow_7.json",
+        "FS-Jump3D/json/Skater_B/Salchow/Salchow_8.json",
+        "FS-Jump3D/json/Skater_B/Salchow/Salchow_9.json"
+      ],
+      "test_clips": [
+        "FS-Jump3D/json/Skater_B/Salchow/Salchow_3.json",
+        "FS-Jump3D/json/Skater_B/Salchow/Salchow_6.json"
+      ]
+    },
+    {
+      "skater": "Skater_B",
+      "jump_type": "Toeloop",
+      "train_count": 8,
+      "test_count": 2,
+      "train_clips": [
+        "FS-Jump3D/json/Skater_B/Toeloop/Toeloop_1.json",
+        "FS-Jump3D/json/Skater_B/Toeloop/Toeloop_10.json",
+        "FS-Jump3D/json/Skater_B/Toeloop/Toeloop_3.json",
+        "FS-Jump3D/json/Skater_B/Toeloop/Toeloop_4.json",
+        "FS-Jump3D/json/Skater_B/Toeloop/Toeloop_5.json",
+        "FS-Jump3D/json/Skater_B/Toeloop/Toeloop_6.json",
+        "FS-Jump3D/json/Skater_B/Toeloop/Toeloop_7.json",
+        "FS-Jump3D/json/Skater_B/Toeloop/Toeloop_8.json"
+      ],
+      "test_clips": [
+        "FS-Jump3D/json/Skater_B/Toeloop/Toeloop_2.json",
+        "FS-Jump3D/json/Skater_B/Toeloop/Toeloop_9.json"
+      ]
+    },
+    {
+      "skater": "Skater_C",
+      "jump_type": "Axel",
+      "train_count": 8,
+      "test_count": 2,
+      "train_clips": [
+        "FS-Jump3D/json/Skater_C/Axel/Axel_1.json",
+        "FS-Jump3D/json/Skater_C/Axel/Axel_10.json",
+        "FS-Jump3D/json/Skater_C/Axel/Axel_2.json",
+        "FS-Jump3D/json/Skater_C/Axel/Axel_3.json",
+        "FS-Jump3D/json/Skater_C/Axel/Axel_4.json",
+        "FS-Jump3D/json/Skater_C/Axel/Axel_5.json",
+        "FS-Jump3D/json/Skater_C/Axel/Axel_7.json",
+        "FS-Jump3D/json/Skater_C/Axel/Axel_8.json"
+      ],
+      "test_clips": [
+        "FS-Jump3D/json/Skater_C/Axel/Axel_6.json",
+        "FS-Jump3D/json/Skater_C/Axel/Axel_9.json"
+      ]
+    },
+    {
+      "skater": "Skater_C",
+      "jump_type": "Flip",
+      "train_count": 8,
+      "test_count": 2,
+      "train_clips": [
+        "FS-Jump3D/json/Skater_C/Flip/Flip_1.json",
+        "FS-Jump3D/json/Skater_C/Flip/Flip_2.json",
+        "FS-Jump3D/json/Skater_C/Flip/Flip_3.json",
+        "FS-Jump3D/json/Skater_C/Flip/Flip_4.json",
+        "FS-Jump3D/json/Skater_C/Flip/Flip_6.json",
+        "FS-Jump3D/json/Skater_C/Flip/Flip_7.json",
+        "FS-Jump3D/json/Skater_C/Flip/Flip_8.json",
+        "FS-Jump3D/json/Skater_C/Flip/Flip_9.json"
+      ],
+      "test_clips": [
+        "FS-Jump3D/json/Skater_C/Flip/Flip_10.json",
+        "FS-Jump3D/json/Skater_C/Flip/Flip_5.json"
+      ]
+    },
+    {
+      "skater": "Skater_C",
+      "jump_type": "Loop",
+      "train_count": 8,
+      "test_count": 2,
+      "train_clips": [
+        "FS-Jump3D/json/Skater_C/Loop/Loop_10.json",
+        "FS-Jump3D/json/Skater_C/Loop/Loop_2.json",
+        "FS-Jump3D/json/Skater_C/Loop/Loop_3.json",
+        "FS-Jump3D/json/Skater_C/Loop/Loop_4.json",
+        "FS-Jump3D/json/Skater_C/Loop/Loop_5.json",
+        "FS-Jump3D/json/Skater_C/Loop/Loop_6.json",
+        "FS-Jump3D/json/Skater_C/Loop/Loop_7.json",
+        "FS-Jump3D/json/Skater_C/Loop/Loop_9.json"
+      ],
+      "test_clips": [
+        "FS-Jump3D/json/Skater_C/Loop/Loop_1.json",
+        "FS-Jump3D/json/Skater_C/Loop/Loop_8.json"
+      ]
+    },
+    {
+      "skater": "Skater_C",
+      "jump_type": "Lutz",
+      "train_count": 8,
+      "test_count": 2,
+      "train_clips": [
+        "FS-Jump3D/json/Skater_C/Lutz/Lutz_1.json",
+        "FS-Jump3D/json/Skater_C/Lutz/Lutz_10.json",
+        "FS-Jump3D/json/Skater_C/Lutz/Lutz_2.json",
+        "FS-Jump3D/json/Skater_C/Lutz/Lutz_4.json",
+        "FS-Jump3D/json/Skater_C/Lutz/Lutz_5.json",
+        "FS-Jump3D/json/Skater_C/Lutz/Lutz_6.json",
+        "FS-Jump3D/json/Skater_C/Lutz/Lutz_8.json",
+        "FS-Jump3D/json/Skater_C/Lutz/Lutz_9.json"
+      ],
+      "test_clips": [
+        "FS-Jump3D/json/Skater_C/Lutz/Lutz_3.json",
+        "FS-Jump3D/json/Skater_C/Lutz/Lutz_7.json"
+      ]
+    },
+    {
+      "skater": "Skater_C",
+      "jump_type": "Salchow",
+      "train_count": 8,
+      "test_count": 2,
+      "train_clips": [
+        "FS-Jump3D/json/Skater_C/Salchow/Salchow_1.json",
+        "FS-Jump3D/json/Skater_C/Salchow/Salchow_10.json",
+        "FS-Jump3D/json/Skater_C/Salchow/Salchow_3.json",
+        "FS-Jump3D/json/Skater_C/Salchow/Salchow_4.json",
+        "FS-Jump3D/json/Skater_C/Salchow/Salchow_5.json",
+        "FS-Jump3D/json/Skater_C/Salchow/Salchow_6.json",
+        "FS-Jump3D/json/Skater_C/Salchow/Salchow_8.json",
+        "FS-Jump3D/json/Skater_C/Salchow/Salchow_9.json"
+      ],
+      "test_clips": [
+        "FS-Jump3D/json/Skater_C/Salchow/Salchow_2.json",
+        "FS-Jump3D/json/Skater_C/Salchow/Salchow_7.json"
+      ]
+    },
+    {
+      "skater": "Skater_C",
+      "jump_type": "Toeloop",
+      "train_count": 8,
+      "test_count": 2,
+      "train_clips": [
+        "FS-Jump3D/json/Skater_C/Toeloop/Toeloop_10.json",
+        "FS-Jump3D/json/Skater_C/Toeloop/Toeloop_2.json",
+        "FS-Jump3D/json/Skater_C/Toeloop/Toeloop_3.json",
+        "FS-Jump3D/json/Skater_C/Toeloop/Toeloop_5.json",
+        "FS-Jump3D/json/Skater_C/Toeloop/Toeloop_6.json",
+        "FS-Jump3D/json/Skater_C/Toeloop/Toeloop_7.json",
+        "FS-Jump3D/json/Skater_C/Toeloop/Toeloop_8.json",
+        "FS-Jump3D/json/Skater_C/Toeloop/Toeloop_9.json"
+      ],
+      "test_clips": [
+        "FS-Jump3D/json/Skater_C/Toeloop/Toeloop_1.json",
+        "FS-Jump3D/json/Skater_C/Toeloop/Toeloop_4.json"
+      ]
+    },
+    {
+      "skater": "Skater_D",
+      "jump_type": "Axel",
+      "train_count": 8,
+      "test_count": 2,
+      "train_clips": [
+        "FS-Jump3D/json/Skater_D/Axel/Axel_1.json",
+        "FS-Jump3D/json/Skater_D/Axel/Axel_10.json",
+        "FS-Jump3D/json/Skater_D/Axel/Axel_2.json",
+        "FS-Jump3D/json/Skater_D/Axel/Axel_4.json",
+        "FS-Jump3D/json/Skater_D/Axel/Axel_5.json",
+        "FS-Jump3D/json/Skater_D/Axel/Axel_6.json",
+        "FS-Jump3D/json/Skater_D/Axel/Axel_8.json",
+        "FS-Jump3D/json/Skater_D/Axel/Axel_9.json"
+      ],
+      "test_clips": [
+        "FS-Jump3D/json/Skater_D/Axel/Axel_3.json",
+        "FS-Jump3D/json/Skater_D/Axel/Axel_7.json"
+      ]
+    },
+    {
+      "skater": "Skater_D",
+      "jump_type": "Flip",
+      "train_count": 7,
+      "test_count": 2,
+      "train_clips": [
+        "FS-Jump3D/json/Skater_D/Flip/Flip_1.json",
+        "FS-Jump3D/json/Skater_D/Flip/Flip_2.json",
+        "FS-Jump3D/json/Skater_D/Flip/Flip_3.json",
+        "FS-Jump3D/json/Skater_D/Flip/Flip_4.json",
+        "FS-Jump3D/json/Skater_D/Flip/Flip_6.json",
+        "FS-Jump3D/json/Skater_D/Flip/Flip_7.json",
+        "FS-Jump3D/json/Skater_D/Flip/Flip_8.json"
+      ],
+      "test_clips": [
+        "FS-Jump3D/json/Skater_D/Flip/Flip_5.json",
+        "FS-Jump3D/json/Skater_D/Flip/Flip_9.json"
+      ]
+    },
+    {
+      "skater": "Skater_D",
+      "jump_type": "Loop",
+      "train_count": 8,
+      "test_count": 2,
+      "train_clips": [
+        "FS-Jump3D/json/Skater_D/Loop/Loop_1.json",
+        "FS-Jump3D/json/Skater_D/Loop/Loop_10.json",
+        "FS-Jump3D/json/Skater_D/Loop/Loop_2.json",
+        "FS-Jump3D/json/Skater_D/Loop/Loop_3.json",
+        "FS-Jump3D/json/Skater_D/Loop/Loop_4.json",
+        "FS-Jump3D/json/Skater_D/Loop/Loop_5.json",
+        "FS-Jump3D/json/Skater_D/Loop/Loop_8.json",
+        "FS-Jump3D/json/Skater_D/Loop/Loop_9.json"
+      ],
+      "test_clips": [
+        "FS-Jump3D/json/Skater_D/Loop/Loop_6.json",
+        "FS-Jump3D/json/Skater_D/Loop/Loop_7.json"
+      ]
+    },
+    {
+      "skater": "Skater_D",
+      "jump_type": "Lutz",
+      "train_count": 8,
+      "test_count": 2,
+      "train_clips": [
+        "FS-Jump3D/json/Skater_D/Lutz/Lutz_1.json",
+        "FS-Jump3D/json/Skater_D/Lutz/Lutz_3.json",
+        "FS-Jump3D/json/Skater_D/Lutz/Lutz_4.json",
+        "FS-Jump3D/json/Skater_D/Lutz/Lutz_5.json",
+        "FS-Jump3D/json/Skater_D/Lutz/Lutz_6.json",
+        "FS-Jump3D/json/Skater_D/Lutz/Lutz_7.json",
+        "FS-Jump3D/json/Skater_D/Lutz/Lutz_8.json",
+        "FS-Jump3D/json/Skater_D/Lutz/Lutz_9.json"
+      ],
+      "test_clips": [
+        "FS-Jump3D/json/Skater_D/Lutz/Lutz_10.json",
+        "FS-Jump3D/json/Skater_D/Lutz/Lutz_2.json"
+      ]
+    },
+    {
+      "skater": "Skater_D",
+      "jump_type": "Salchow",
+      "train_count": 8,
+      "test_count": 2,
+      "train_clips": [
+        "FS-Jump3D/json/Skater_D/Salchow/Salchow_1.json",
+        "FS-Jump3D/json/Skater_D/Salchow/Salchow_10.json",
+        "FS-Jump3D/json/Skater_D/Salchow/Salchow_2.json",
+        "FS-Jump3D/json/Skater_D/Salchow/Salchow_4.json",
+        "FS-Jump3D/json/Skater_D/Salchow/Salchow_5.json",
+        "FS-Jump3D/json/Skater_D/Salchow/Salchow_6.json",
+        "FS-Jump3D/json/Skater_D/Salchow/Salchow_8.json",
+        "FS-Jump3D/json/Skater_D/Salchow/Salchow_9.json"
+      ],
+      "test_clips": [
+        "FS-Jump3D/json/Skater_D/Salchow/Salchow_3.json",
+        "FS-Jump3D/json/Skater_D/Salchow/Salchow_7.json"
+      ]
+    },
+    {
+      "skater": "Skater_D",
+      "jump_type": "Toeloop",
+      "train_count": 8,
+      "test_count": 2,
+      "train_clips": [
+        "FS-Jump3D/json/Skater_D/Toeloop/Toeloop_2.json",
+        "FS-Jump3D/json/Skater_D/Toeloop/Toeloop_3.json",
+        "FS-Jump3D/json/Skater_D/Toeloop/Toeloop_4.json",
+        "FS-Jump3D/json/Skater_D/Toeloop/Toeloop_5.json",
+        "FS-Jump3D/json/Skater_D/Toeloop/Toeloop_6.json",
+        "FS-Jump3D/json/Skater_D/Toeloop/Toeloop_7.json",
+        "FS-Jump3D/json/Skater_D/Toeloop/Toeloop_8.json",
+        "FS-Jump3D/json/Skater_D/Toeloop/Toeloop_9.json"
+      ],
+      "test_clips": [
+        "FS-Jump3D/json/Skater_D/Toeloop/Toeloop_1.json",
+        "FS-Jump3D/json/Skater_D/Toeloop/Toeloop_10.json"
+      ]
+    }
+  ],
+  "dataset_counts": {
+    "total": 238,
+    "train": 190,
+    "test": 48
+  },
+  "skipped_clips": [
+    {
+      "clip_path": "FS-Jump3D/json/Skater_A/Axel/Axel_10.json",
+      "jump_type": "Axel",
+      "skater": "Skater_A",
+      "error": "ValueError: Not enough projected frames around takeoff to estimate direction."
+    },
+    {
+      "clip_path": "FS-Jump3D/json/Skater_D/Flip/Flip_10.json",
+      "jump_type": "Flip",
+      "skater": "Skater_D",
+      "error": "ValueError: Not enough projected frames around takeoff to estimate direction."
+    }
+  ]
+}

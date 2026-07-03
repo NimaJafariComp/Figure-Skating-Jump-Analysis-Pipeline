@@ -1,0 +1,1935 @@
+{
+  "inputs": [
+    "processing/event_sequence_outputs_all_c3d/summary.json"
+  ],
+  "expected_by_jump": {
+    "Toeloop": {
+      "toe_pick": "e5",
+      "direction": "e2",
+      "edge": "e3",
+      "landing": "e7"
+    },
+    "Flip": {
+      "toe_pick": "e5",
+      "direction": "e2",
+      "edge": "e4",
+      "landing": "e8"
+    },
+    "Lutz": {
+      "toe_pick": "e5",
+      "direction": "e2",
+      "edge": "e3",
+      "landing": "e8"
+    },
+    "Salchow": {
+      "toe_pick": "e6",
+      "direction": "e2",
+      "edge": "e4",
+      "landing": "e8"
+    },
+    "Loop": {
+      "toe_pick": "e6",
+      "direction": "e2",
+      "edge": "e3",
+      "landing": "e7"
+    },
+    "Axel": {
+      "toe_pick": "e6",
+      "direction": "e1",
+      "edge": "e3",
+      "landing": "e8"
+    }
+  },
+  "benchmark_options": {
+    "edge_only_for_flip_lutz": true
+  },
+  "results": {
+    "clip_count": 240,
+    "biomechanically_correct_count": 209,
+    "biomechanically_correct_accuracy": 0.8708333333333333,
+    "incorrect_or_missing_count": 31,
+    "component_accuracy": {
+      "toe_pick": 0.8958333333333334,
+      "direction": 0.9958333333333333,
+      "edge": 0.6,
+      "landing": 0.8958333333333334
+    },
+    "by_jump_type": {
+      "Axel": {
+        "count": 40,
+        "biomechanically_correct_count": 40,
+        "biomechanically_correct_accuracy": 1.0,
+        "component_accuracy": {
+          "toe_pick": 1.0,
+          "direction": 1.0,
+          "edge": 0.45,
+          "landing": 1.0
+        },
+        "edge_scored": false
+      },
+      "Flip": {
+        "count": 40,
+        "biomechanically_correct_count": 38,
+        "biomechanically_correct_accuracy": 0.95,
+        "component_accuracy": {
+          "toe_pick": 0.975,
+          "direction": 1.0,
+          "edge": 1.0,
+          "landing": 0.975
+        },
+        "edge_scored": true
+      },
+      "Loop": {
+        "count": 40,
+        "biomechanically_correct_count": 37,
+        "biomechanically_correct_accuracy": 0.925,
+        "component_accuracy": {
+          "toe_pick": 0.925,
+          "direction": 1.0,
+          "edge": 0.425,
+          "landing": 0.975
+        },
+        "edge_scored": false
+      },
+      "Lutz": {
+        "count": 40,
+        "biomechanically_correct_count": 35,
+        "biomechanically_correct_accuracy": 0.875,
+        "component_accuracy": {
+          "toe_pick": 0.975,
+          "direction": 0.975,
+          "edge": 0.95,
+          "landing": 0.95
+        },
+        "edge_scored": true
+      },
+      "Salchow": {
+        "count": 40,
+        "biomechanically_correct_count": 30,
+        "biomechanically_correct_accuracy": 0.75,
+        "component_accuracy": {
+          "toe_pick": 0.75,
+          "direction": 1.0,
+          "edge": 0.325,
+          "landing": 0.75
+        },
+        "edge_scored": false
+      },
+      "Toeloop": {
+        "count": 40,
+        "biomechanically_correct_count": 29,
+        "biomechanically_correct_accuracy": 0.725,
+        "component_accuracy": {
+          "toe_pick": 0.75,
+          "direction": 1.0,
+          "edge": 0.45,
+          "landing": 0.725
+        },
+        "edge_scored": false
+      }
+    },
+    "failures": [
+      {
+        "input": "FS-Jump3D/c3d/Skater_A/Flip/Flip_3.c3d",
+        "jump_type": "Flip",
+        "ordered_event_ids": [
+          "e5",
+          "e4",
+          "e2",
+          "e7"
+        ],
+        "ordered_event_labels": [
+          "toe_pick yes",
+          "edge inside",
+          "backward jump",
+          "land same"
+        ],
+        "expected": {
+          "toe_pick": "e5",
+          "direction": "e2",
+          "edge": "e4",
+          "landing": "e8"
+        },
+        "predicted": {
+          "toe_pick": "e5",
+          "direction": "e2",
+          "edge": "e4",
+          "landing": "e7"
+        },
+        "component_matches": {
+          "toe_pick": true,
+          "direction": true,
+          "edge": true,
+          "landing": false
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "edge",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e4",
+          "e5",
+          "e8"
+        ],
+        "predicted_event_ids": [
+          "e2",
+          "e4",
+          "e5",
+          "e7"
+        ],
+        "missing_expected_event_ids": [
+          "e8"
+        ],
+        "unexpected_event_ids": [
+          "e7"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "FS-Jump3D/c3d/Skater_A/Salchow/Salchow_1.c3d",
+        "jump_type": "Salchow",
+        "ordered_event_ids": [
+          "e5",
+          "e3",
+          "e2",
+          "e7"
+        ],
+        "ordered_event_labels": [
+          "toe_pick yes",
+          "takeoff edge out",
+          "backward jump",
+          "land same"
+        ],
+        "expected": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e4",
+          "landing": "e8"
+        },
+        "predicted": {
+          "toe_pick": "e5",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e7"
+        },
+        "component_matches": {
+          "toe_pick": false,
+          "direction": true,
+          "edge": false,
+          "landing": false
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e6",
+          "e8"
+        ],
+        "predicted_event_ids": [
+          "e2",
+          "e5",
+          "e7"
+        ],
+        "missing_expected_event_ids": [
+          "e6",
+          "e8"
+        ],
+        "unexpected_event_ids": [
+          "e5",
+          "e7"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "FS-Jump3D/c3d/Skater_A/Salchow/Salchow_10.c3d",
+        "jump_type": "Salchow",
+        "ordered_event_ids": [
+          "e3",
+          "e5",
+          "e2",
+          "e7"
+        ],
+        "ordered_event_labels": [
+          "takeoff edge out",
+          "toe_pick yes",
+          "backward jump",
+          "land same"
+        ],
+        "expected": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e4",
+          "landing": "e8"
+        },
+        "predicted": {
+          "toe_pick": "e5",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e7"
+        },
+        "component_matches": {
+          "toe_pick": false,
+          "direction": true,
+          "edge": false,
+          "landing": false
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e6",
+          "e8"
+        ],
+        "predicted_event_ids": [
+          "e2",
+          "e5",
+          "e7"
+        ],
+        "missing_expected_event_ids": [
+          "e6",
+          "e8"
+        ],
+        "unexpected_event_ids": [
+          "e5",
+          "e7"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "FS-Jump3D/c3d/Skater_A/Salchow/Salchow_2.c3d",
+        "jump_type": "Salchow",
+        "ordered_event_ids": [
+          "e5",
+          "e3",
+          "e2",
+          "e7"
+        ],
+        "ordered_event_labels": [
+          "toe_pick yes",
+          "takeoff edge out",
+          "backward jump",
+          "land same"
+        ],
+        "expected": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e4",
+          "landing": "e8"
+        },
+        "predicted": {
+          "toe_pick": "e5",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e7"
+        },
+        "component_matches": {
+          "toe_pick": false,
+          "direction": true,
+          "edge": false,
+          "landing": false
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e6",
+          "e8"
+        ],
+        "predicted_event_ids": [
+          "e2",
+          "e5",
+          "e7"
+        ],
+        "missing_expected_event_ids": [
+          "e6",
+          "e8"
+        ],
+        "unexpected_event_ids": [
+          "e5",
+          "e7"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "FS-Jump3D/c3d/Skater_A/Salchow/Salchow_3.c3d",
+        "jump_type": "Salchow",
+        "ordered_event_ids": [
+          "e5",
+          "e4",
+          "e2",
+          "e7"
+        ],
+        "ordered_event_labels": [
+          "toe_pick yes",
+          "edge inside",
+          "backward jump",
+          "land same"
+        ],
+        "expected": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e4",
+          "landing": "e8"
+        },
+        "predicted": {
+          "toe_pick": "e5",
+          "direction": "e2",
+          "edge": "e4",
+          "landing": "e7"
+        },
+        "component_matches": {
+          "toe_pick": false,
+          "direction": true,
+          "edge": true,
+          "landing": false
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e6",
+          "e8"
+        ],
+        "predicted_event_ids": [
+          "e2",
+          "e5",
+          "e7"
+        ],
+        "missing_expected_event_ids": [
+          "e6",
+          "e8"
+        ],
+        "unexpected_event_ids": [
+          "e5",
+          "e7"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "FS-Jump3D/c3d/Skater_A/Salchow/Salchow_4.c3d",
+        "jump_type": "Salchow",
+        "ordered_event_ids": [
+          "e5",
+          "e3",
+          "e2",
+          "e7"
+        ],
+        "ordered_event_labels": [
+          "toe_pick yes",
+          "takeoff edge out",
+          "backward jump",
+          "land same"
+        ],
+        "expected": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e4",
+          "landing": "e8"
+        },
+        "predicted": {
+          "toe_pick": "e5",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e7"
+        },
+        "component_matches": {
+          "toe_pick": false,
+          "direction": true,
+          "edge": false,
+          "landing": false
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e6",
+          "e8"
+        ],
+        "predicted_event_ids": [
+          "e2",
+          "e5",
+          "e7"
+        ],
+        "missing_expected_event_ids": [
+          "e6",
+          "e8"
+        ],
+        "unexpected_event_ids": [
+          "e5",
+          "e7"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "FS-Jump3D/c3d/Skater_A/Salchow/Salchow_5.c3d",
+        "jump_type": "Salchow",
+        "ordered_event_ids": [
+          "e3",
+          "e5",
+          "e2",
+          "e7"
+        ],
+        "ordered_event_labels": [
+          "takeoff edge out",
+          "toe_pick yes",
+          "backward jump",
+          "land same"
+        ],
+        "expected": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e4",
+          "landing": "e8"
+        },
+        "predicted": {
+          "toe_pick": "e5",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e7"
+        },
+        "component_matches": {
+          "toe_pick": false,
+          "direction": true,
+          "edge": false,
+          "landing": false
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e6",
+          "e8"
+        ],
+        "predicted_event_ids": [
+          "e2",
+          "e5",
+          "e7"
+        ],
+        "missing_expected_event_ids": [
+          "e6",
+          "e8"
+        ],
+        "unexpected_event_ids": [
+          "e5",
+          "e7"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "FS-Jump3D/c3d/Skater_A/Salchow/Salchow_6.c3d",
+        "jump_type": "Salchow",
+        "ordered_event_ids": [
+          "e3",
+          "e5",
+          "e2",
+          "e7"
+        ],
+        "ordered_event_labels": [
+          "takeoff edge out",
+          "toe_pick yes",
+          "backward jump",
+          "land same"
+        ],
+        "expected": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e4",
+          "landing": "e8"
+        },
+        "predicted": {
+          "toe_pick": "e5",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e7"
+        },
+        "component_matches": {
+          "toe_pick": false,
+          "direction": true,
+          "edge": false,
+          "landing": false
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e6",
+          "e8"
+        ],
+        "predicted_event_ids": [
+          "e2",
+          "e5",
+          "e7"
+        ],
+        "missing_expected_event_ids": [
+          "e6",
+          "e8"
+        ],
+        "unexpected_event_ids": [
+          "e5",
+          "e7"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "FS-Jump3D/c3d/Skater_A/Salchow/Salchow_7.c3d",
+        "jump_type": "Salchow",
+        "ordered_event_ids": [
+          "e3",
+          "e5",
+          "e2",
+          "e7"
+        ],
+        "ordered_event_labels": [
+          "takeoff edge out",
+          "toe_pick yes",
+          "backward jump",
+          "land same"
+        ],
+        "expected": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e4",
+          "landing": "e8"
+        },
+        "predicted": {
+          "toe_pick": "e5",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e7"
+        },
+        "component_matches": {
+          "toe_pick": false,
+          "direction": true,
+          "edge": false,
+          "landing": false
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e6",
+          "e8"
+        ],
+        "predicted_event_ids": [
+          "e2",
+          "e5",
+          "e7"
+        ],
+        "missing_expected_event_ids": [
+          "e6",
+          "e8"
+        ],
+        "unexpected_event_ids": [
+          "e5",
+          "e7"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "FS-Jump3D/c3d/Skater_A/Salchow/Salchow_8.c3d",
+        "jump_type": "Salchow",
+        "ordered_event_ids": [
+          "e3",
+          "e5",
+          "e2",
+          "e7"
+        ],
+        "ordered_event_labels": [
+          "takeoff edge out",
+          "toe_pick yes",
+          "backward jump",
+          "land same"
+        ],
+        "expected": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e4",
+          "landing": "e8"
+        },
+        "predicted": {
+          "toe_pick": "e5",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e7"
+        },
+        "component_matches": {
+          "toe_pick": false,
+          "direction": true,
+          "edge": false,
+          "landing": false
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e6",
+          "e8"
+        ],
+        "predicted_event_ids": [
+          "e2",
+          "e5",
+          "e7"
+        ],
+        "missing_expected_event_ids": [
+          "e6",
+          "e8"
+        ],
+        "unexpected_event_ids": [
+          "e5",
+          "e7"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "FS-Jump3D/c3d/Skater_A/Salchow/Salchow_9.c3d",
+        "jump_type": "Salchow",
+        "ordered_event_ids": [
+          "e3",
+          "e5",
+          "e2",
+          "e7"
+        ],
+        "ordered_event_labels": [
+          "takeoff edge out",
+          "toe_pick yes",
+          "backward jump",
+          "land same"
+        ],
+        "expected": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e4",
+          "landing": "e8"
+        },
+        "predicted": {
+          "toe_pick": "e5",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e7"
+        },
+        "component_matches": {
+          "toe_pick": false,
+          "direction": true,
+          "edge": false,
+          "landing": false
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e6",
+          "e8"
+        ],
+        "predicted_event_ids": [
+          "e2",
+          "e5",
+          "e7"
+        ],
+        "missing_expected_event_ids": [
+          "e6",
+          "e8"
+        ],
+        "unexpected_event_ids": [
+          "e5",
+          "e7"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "FS-Jump3D/c3d/Skater_A/Toeloop/Toeloop_1.c3d",
+        "jump_type": "Toeloop",
+        "ordered_event_ids": [
+          "e6",
+          "e2",
+          "e3",
+          "e8"
+        ],
+        "ordered_event_labels": [
+          "toe_pick no",
+          "backward jump",
+          "takeoff edge out",
+          "land diff"
+        ],
+        "expected": {
+          "toe_pick": "e5",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e7"
+        },
+        "predicted": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e8"
+        },
+        "component_matches": {
+          "toe_pick": false,
+          "direction": true,
+          "edge": true,
+          "landing": false
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e5",
+          "e7"
+        ],
+        "predicted_event_ids": [
+          "e2",
+          "e6",
+          "e8"
+        ],
+        "missing_expected_event_ids": [
+          "e5",
+          "e7"
+        ],
+        "unexpected_event_ids": [
+          "e6",
+          "e8"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "FS-Jump3D/c3d/Skater_A/Toeloop/Toeloop_10.c3d",
+        "jump_type": "Toeloop",
+        "ordered_event_ids": [
+          "e6",
+          "e2",
+          "e3",
+          "e8"
+        ],
+        "ordered_event_labels": [
+          "toe_pick no",
+          "backward jump",
+          "takeoff edge out",
+          "land diff"
+        ],
+        "expected": {
+          "toe_pick": "e5",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e7"
+        },
+        "predicted": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e8"
+        },
+        "component_matches": {
+          "toe_pick": false,
+          "direction": true,
+          "edge": true,
+          "landing": false
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e5",
+          "e7"
+        ],
+        "predicted_event_ids": [
+          "e2",
+          "e6",
+          "e8"
+        ],
+        "missing_expected_event_ids": [
+          "e5",
+          "e7"
+        ],
+        "unexpected_event_ids": [
+          "e6",
+          "e8"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "FS-Jump3D/c3d/Skater_A/Toeloop/Toeloop_2.c3d",
+        "jump_type": "Toeloop",
+        "ordered_event_ids": [
+          "e6",
+          "e3",
+          "e2",
+          "e8"
+        ],
+        "ordered_event_labels": [
+          "toe_pick no",
+          "takeoff edge out",
+          "backward jump",
+          "land diff"
+        ],
+        "expected": {
+          "toe_pick": "e5",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e7"
+        },
+        "predicted": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e8"
+        },
+        "component_matches": {
+          "toe_pick": false,
+          "direction": true,
+          "edge": true,
+          "landing": false
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e5",
+          "e7"
+        ],
+        "predicted_event_ids": [
+          "e2",
+          "e6",
+          "e8"
+        ],
+        "missing_expected_event_ids": [
+          "e5",
+          "e7"
+        ],
+        "unexpected_event_ids": [
+          "e6",
+          "e8"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "FS-Jump3D/c3d/Skater_A/Toeloop/Toeloop_3.c3d",
+        "jump_type": "Toeloop",
+        "ordered_event_ids": [
+          "e4",
+          "e6",
+          "e2",
+          "e8"
+        ],
+        "ordered_event_labels": [
+          "edge inside",
+          "toe_pick no",
+          "backward jump",
+          "land diff"
+        ],
+        "expected": {
+          "toe_pick": "e5",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e7"
+        },
+        "predicted": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e4",
+          "landing": "e8"
+        },
+        "component_matches": {
+          "toe_pick": false,
+          "direction": true,
+          "edge": false,
+          "landing": false
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e5",
+          "e7"
+        ],
+        "predicted_event_ids": [
+          "e2",
+          "e6",
+          "e8"
+        ],
+        "missing_expected_event_ids": [
+          "e5",
+          "e7"
+        ],
+        "unexpected_event_ids": [
+          "e6",
+          "e8"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "FS-Jump3D/c3d/Skater_A/Toeloop/Toeloop_4.c3d",
+        "jump_type": "Toeloop",
+        "ordered_event_ids": [
+          "e6",
+          "e2",
+          "e4",
+          "e8"
+        ],
+        "ordered_event_labels": [
+          "toe_pick no",
+          "backward jump",
+          "edge inside",
+          "land diff"
+        ],
+        "expected": {
+          "toe_pick": "e5",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e7"
+        },
+        "predicted": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e4",
+          "landing": "e8"
+        },
+        "component_matches": {
+          "toe_pick": false,
+          "direction": true,
+          "edge": false,
+          "landing": false
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e5",
+          "e7"
+        ],
+        "predicted_event_ids": [
+          "e2",
+          "e6",
+          "e8"
+        ],
+        "missing_expected_event_ids": [
+          "e5",
+          "e7"
+        ],
+        "unexpected_event_ids": [
+          "e6",
+          "e8"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "FS-Jump3D/c3d/Skater_A/Toeloop/Toeloop_5.c3d",
+        "jump_type": "Toeloop",
+        "ordered_event_ids": [
+          "e4",
+          "e6",
+          "e2",
+          "e8"
+        ],
+        "ordered_event_labels": [
+          "edge inside",
+          "toe_pick no",
+          "backward jump",
+          "land diff"
+        ],
+        "expected": {
+          "toe_pick": "e5",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e7"
+        },
+        "predicted": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e4",
+          "landing": "e8"
+        },
+        "component_matches": {
+          "toe_pick": false,
+          "direction": true,
+          "edge": false,
+          "landing": false
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e5",
+          "e7"
+        ],
+        "predicted_event_ids": [
+          "e2",
+          "e6",
+          "e8"
+        ],
+        "missing_expected_event_ids": [
+          "e5",
+          "e7"
+        ],
+        "unexpected_event_ids": [
+          "e6",
+          "e8"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "FS-Jump3D/c3d/Skater_A/Toeloop/Toeloop_6.c3d",
+        "jump_type": "Toeloop",
+        "ordered_event_ids": [
+          "e6",
+          "e2",
+          "e3",
+          "e8"
+        ],
+        "ordered_event_labels": [
+          "toe_pick no",
+          "backward jump",
+          "takeoff edge out",
+          "land diff"
+        ],
+        "expected": {
+          "toe_pick": "e5",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e7"
+        },
+        "predicted": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e8"
+        },
+        "component_matches": {
+          "toe_pick": false,
+          "direction": true,
+          "edge": true,
+          "landing": false
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e5",
+          "e7"
+        ],
+        "predicted_event_ids": [
+          "e2",
+          "e6",
+          "e8"
+        ],
+        "missing_expected_event_ids": [
+          "e5",
+          "e7"
+        ],
+        "unexpected_event_ids": [
+          "e6",
+          "e8"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "FS-Jump3D/c3d/Skater_A/Toeloop/Toeloop_7.c3d",
+        "jump_type": "Toeloop",
+        "ordered_event_ids": [
+          "e3",
+          "e6",
+          "e2",
+          "e8"
+        ],
+        "ordered_event_labels": [
+          "takeoff edge out",
+          "toe_pick no",
+          "backward jump",
+          "land diff"
+        ],
+        "expected": {
+          "toe_pick": "e5",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e7"
+        },
+        "predicted": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e8"
+        },
+        "component_matches": {
+          "toe_pick": false,
+          "direction": true,
+          "edge": true,
+          "landing": false
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e5",
+          "e7"
+        ],
+        "predicted_event_ids": [
+          "e2",
+          "e6",
+          "e8"
+        ],
+        "missing_expected_event_ids": [
+          "e5",
+          "e7"
+        ],
+        "unexpected_event_ids": [
+          "e6",
+          "e8"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "FS-Jump3D/c3d/Skater_A/Toeloop/Toeloop_8.c3d",
+        "jump_type": "Toeloop",
+        "ordered_event_ids": [
+          "e4",
+          "e6",
+          "e2",
+          "e8"
+        ],
+        "ordered_event_labels": [
+          "edge inside",
+          "toe_pick no",
+          "backward jump",
+          "land diff"
+        ],
+        "expected": {
+          "toe_pick": "e5",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e7"
+        },
+        "predicted": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e4",
+          "landing": "e8"
+        },
+        "component_matches": {
+          "toe_pick": false,
+          "direction": true,
+          "edge": false,
+          "landing": false
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e5",
+          "e7"
+        ],
+        "predicted_event_ids": [
+          "e2",
+          "e6",
+          "e8"
+        ],
+        "missing_expected_event_ids": [
+          "e5",
+          "e7"
+        ],
+        "unexpected_event_ids": [
+          "e6",
+          "e8"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "FS-Jump3D/c3d/Skater_A/Toeloop/Toeloop_9.c3d",
+        "jump_type": "Toeloop",
+        "ordered_event_ids": [
+          "e6",
+          "e2",
+          "e3",
+          "e8"
+        ],
+        "ordered_event_labels": [
+          "toe_pick no",
+          "backward jump",
+          "takeoff edge out",
+          "land diff"
+        ],
+        "expected": {
+          "toe_pick": "e5",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e7"
+        },
+        "predicted": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e8"
+        },
+        "component_matches": {
+          "toe_pick": false,
+          "direction": true,
+          "edge": true,
+          "landing": false
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e5",
+          "e7"
+        ],
+        "predicted_event_ids": [
+          "e2",
+          "e6",
+          "e8"
+        ],
+        "missing_expected_event_ids": [
+          "e5",
+          "e7"
+        ],
+        "unexpected_event_ids": [
+          "e6",
+          "e8"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "FS-Jump3D/c3d/Skater_B/Flip/Flip_6.c3d",
+        "jump_type": "Flip",
+        "ordered_event_ids": [
+          "e6",
+          "e2",
+          "e4",
+          "e8"
+        ],
+        "ordered_event_labels": [
+          "toe_pick no",
+          "backward jump",
+          "edge inside",
+          "land diff"
+        ],
+        "expected": {
+          "toe_pick": "e5",
+          "direction": "e2",
+          "edge": "e4",
+          "landing": "e8"
+        },
+        "predicted": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e4",
+          "landing": "e8"
+        },
+        "component_matches": {
+          "toe_pick": false,
+          "direction": true,
+          "edge": true,
+          "landing": true
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "edge",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e4",
+          "e5",
+          "e8"
+        ],
+        "predicted_event_ids": [
+          "e2",
+          "e4",
+          "e6",
+          "e8"
+        ],
+        "missing_expected_event_ids": [
+          "e5"
+        ],
+        "unexpected_event_ids": [
+          "e6"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "FS-Jump3D/c3d/Skater_B/Loop/Loop_6.c3d",
+        "jump_type": "Loop",
+        "ordered_event_ids": [
+          "e5",
+          "e3",
+          "e2",
+          "e7"
+        ],
+        "ordered_event_labels": [
+          "toe_pick yes",
+          "takeoff edge out",
+          "backward jump",
+          "land same"
+        ],
+        "expected": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e7"
+        },
+        "predicted": {
+          "toe_pick": "e5",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e7"
+        },
+        "component_matches": {
+          "toe_pick": false,
+          "direction": true,
+          "edge": true,
+          "landing": true
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e6",
+          "e7"
+        ],
+        "predicted_event_ids": [
+          "e2",
+          "e5",
+          "e7"
+        ],
+        "missing_expected_event_ids": [
+          "e6"
+        ],
+        "unexpected_event_ids": [
+          "e5"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "FS-Jump3D/c3d/Skater_B/Lutz/Lutz_1.c3d",
+        "jump_type": "Lutz",
+        "ordered_event_ids": [
+          "e6",
+          "e2",
+          "e4",
+          "e8"
+        ],
+        "ordered_event_labels": [
+          "toe_pick no",
+          "backward jump",
+          "edge inside",
+          "land diff"
+        ],
+        "expected": {
+          "toe_pick": "e5",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e8"
+        },
+        "predicted": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e4",
+          "landing": "e8"
+        },
+        "component_matches": {
+          "toe_pick": false,
+          "direction": true,
+          "edge": false,
+          "landing": true
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "edge",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e3",
+          "e5",
+          "e8"
+        ],
+        "predicted_event_ids": [
+          "e2",
+          "e4",
+          "e6",
+          "e8"
+        ],
+        "missing_expected_event_ids": [
+          "e3",
+          "e5"
+        ],
+        "unexpected_event_ids": [
+          "e4",
+          "e6"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "FS-Jump3D/c3d/Skater_B/Lutz/Lutz_6.c3d",
+        "jump_type": "Lutz",
+        "ordered_event_ids": [
+          "e5",
+          "e1",
+          "e3",
+          "e8"
+        ],
+        "ordered_event_labels": [
+          "toe_pick yes",
+          "forward jump",
+          "takeoff edge out",
+          "land diff"
+        ],
+        "expected": {
+          "toe_pick": "e5",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e8"
+        },
+        "predicted": {
+          "toe_pick": "e5",
+          "direction": "e1",
+          "edge": "e3",
+          "landing": "e8"
+        },
+        "component_matches": {
+          "toe_pick": true,
+          "direction": false,
+          "edge": true,
+          "landing": true
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "edge",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e3",
+          "e5",
+          "e8"
+        ],
+        "predicted_event_ids": [
+          "e1",
+          "e3",
+          "e5",
+          "e8"
+        ],
+        "missing_expected_event_ids": [
+          "e2"
+        ],
+        "unexpected_event_ids": [
+          "e1"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "FS-Jump3D/c3d/Skater_B/Toeloop/Toeloop_8.c3d",
+        "jump_type": "Toeloop",
+        "ordered_event_ids": [
+          "e5",
+          "e2",
+          "e3",
+          "e8"
+        ],
+        "ordered_event_labels": [
+          "toe_pick yes",
+          "backward jump",
+          "takeoff edge out",
+          "land diff"
+        ],
+        "expected": {
+          "toe_pick": "e5",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e7"
+        },
+        "predicted": {
+          "toe_pick": "e5",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e8"
+        },
+        "component_matches": {
+          "toe_pick": true,
+          "direction": true,
+          "edge": true,
+          "landing": false
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e5",
+          "e7"
+        ],
+        "predicted_event_ids": [
+          "e2",
+          "e5",
+          "e8"
+        ],
+        "missing_expected_event_ids": [
+          "e7"
+        ],
+        "unexpected_event_ids": [
+          "e8"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "FS-Jump3D/c3d/Skater_C/Loop/Loop_6.c3d",
+        "jump_type": "Loop",
+        "ordered_event_ids": [
+          "e5",
+          "e2",
+          "e3",
+          "e7"
+        ],
+        "ordered_event_labels": [
+          "toe_pick yes",
+          "backward jump",
+          "takeoff edge out",
+          "land same"
+        ],
+        "expected": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e7"
+        },
+        "predicted": {
+          "toe_pick": "e5",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e7"
+        },
+        "component_matches": {
+          "toe_pick": false,
+          "direction": true,
+          "edge": true,
+          "landing": true
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e6",
+          "e7"
+        ],
+        "predicted_event_ids": [
+          "e2",
+          "e5",
+          "e7"
+        ],
+        "missing_expected_event_ids": [
+          "e6"
+        ],
+        "unexpected_event_ids": [
+          "e5"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "FS-Jump3D/c3d/Skater_C/Loop/Loop_8.c3d",
+        "jump_type": "Loop",
+        "ordered_event_ids": [
+          "e5",
+          "e2",
+          "e3",
+          "e8"
+        ],
+        "ordered_event_labels": [
+          "toe_pick yes",
+          "backward jump",
+          "takeoff edge out",
+          "land diff"
+        ],
+        "expected": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e7"
+        },
+        "predicted": {
+          "toe_pick": "e5",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e8"
+        },
+        "component_matches": {
+          "toe_pick": false,
+          "direction": true,
+          "edge": true,
+          "landing": false
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e6",
+          "e7"
+        ],
+        "predicted_event_ids": [
+          "e2",
+          "e5",
+          "e8"
+        ],
+        "missing_expected_event_ids": [
+          "e6",
+          "e7"
+        ],
+        "unexpected_event_ids": [
+          "e5",
+          "e8"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "FS-Jump3D/c3d/Skater_C/Lutz/Lutz_9.c3d",
+        "jump_type": "Lutz",
+        "ordered_event_ids": [
+          "e5",
+          "e4",
+          "e2",
+          "e8"
+        ],
+        "ordered_event_labels": [
+          "toe_pick yes",
+          "edge inside",
+          "backward jump",
+          "land diff"
+        ],
+        "expected": {
+          "toe_pick": "e5",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e8"
+        },
+        "predicted": {
+          "toe_pick": "e5",
+          "direction": "e2",
+          "edge": "e4",
+          "landing": "e8"
+        },
+        "component_matches": {
+          "toe_pick": true,
+          "direction": true,
+          "edge": false,
+          "landing": true
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "edge",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e3",
+          "e5",
+          "e8"
+        ],
+        "predicted_event_ids": [
+          "e2",
+          "e4",
+          "e5",
+          "e8"
+        ],
+        "missing_expected_event_ids": [
+          "e3"
+        ],
+        "unexpected_event_ids": [
+          "e4"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "FS-Jump3D/c3d/Skater_D/Lutz/Lutz_1.c3d",
+        "jump_type": "Lutz",
+        "ordered_event_ids": [
+          "e3",
+          "e5",
+          "e2",
+          "e7"
+        ],
+        "ordered_event_labels": [
+          "takeoff edge out",
+          "toe_pick yes",
+          "backward jump",
+          "land same"
+        ],
+        "expected": {
+          "toe_pick": "e5",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e8"
+        },
+        "predicted": {
+          "toe_pick": "e5",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e7"
+        },
+        "component_matches": {
+          "toe_pick": true,
+          "direction": true,
+          "edge": true,
+          "landing": false
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "edge",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e3",
+          "e5",
+          "e8"
+        ],
+        "predicted_event_ids": [
+          "e2",
+          "e3",
+          "e5",
+          "e7"
+        ],
+        "missing_expected_event_ids": [
+          "e8"
+        ],
+        "unexpected_event_ids": [
+          "e7"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "FS-Jump3D/c3d/Skater_D/Lutz/Lutz_2.c3d",
+        "jump_type": "Lutz",
+        "ordered_event_ids": [
+          "e5",
+          "e3",
+          "e2",
+          "e7"
+        ],
+        "ordered_event_labels": [
+          "toe_pick yes",
+          "takeoff edge out",
+          "backward jump",
+          "land same"
+        ],
+        "expected": {
+          "toe_pick": "e5",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e8"
+        },
+        "predicted": {
+          "toe_pick": "e5",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e7"
+        },
+        "component_matches": {
+          "toe_pick": true,
+          "direction": true,
+          "edge": true,
+          "landing": false
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "edge",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e3",
+          "e5",
+          "e8"
+        ],
+        "predicted_event_ids": [
+          "e2",
+          "e3",
+          "e5",
+          "e7"
+        ],
+        "missing_expected_event_ids": [
+          "e8"
+        ],
+        "unexpected_event_ids": [
+          "e7"
+        ],
+        "biomechanical_match": false
+      }
+    ]
+  }
+}

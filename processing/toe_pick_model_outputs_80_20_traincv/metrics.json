@@ -1,0 +1,570 @@
+{
+  "data_root": "FS-Jump3D/json",
+  "out_dir": "processing/toe_pick_model_outputs_80_20_traincv",
+  "seed": 20260416,
+  "train_fraction": 0.8,
+  "clip_count": 240,
+  "train_count": 192,
+  "test_count": 48,
+  "label_distribution": {
+    "train": {
+      "edge_jump": 96,
+      "toe_jump": 96
+    },
+    "test": {
+      "edge_jump": 24,
+      "toe_jump": 24
+    }
+  },
+  "selected_feature_profile": "full",
+  "available_feature_profiles": {
+    "causal_takeoff": [
+      "toe_gap_mm",
+      "release_score",
+      "toe_lag_score",
+      "contact_duration_frames",
+      "post_contact_frames",
+      "co_motion_penalty",
+      "same_foot_push_penalty",
+      "free_leg_overswing_penalty",
+      "lingering_contact_penalty",
+      "no_release_penalty"
+    ],
+    "full": [
+      "airborne_duration_frames",
+      "ankle_minus_toe_mm",
+      "assist_pattern_score",
+      "base_l_mm",
+      "base_r_mm",
+      "blade_unit_motion_penalty",
+      "candidate_behind_body_penalty",
+      "candidate_forward_offset_mm",
+      "candidate_matches_takeoff_foot",
+      "co_motion_penalty",
+      "contact_duration_frames",
+      "foot_axis_pivot_score",
+      "foot_axis_turn_post_deg",
+      "foot_axis_turn_pre_deg",
+      "free_leg_overswing_penalty",
+      "heel_minus_toe_mm",
+      "heel_post_speed_mm_per_frame",
+      "heel_pre_speed_mm_per_frame",
+      "heel_toe_speed_ratio",
+      "hip_pre_speed_mm_per_frame",
+      "is_assist_side",
+      "jerk_score",
+      "lingering_contact_penalty",
+      "no_release_penalty",
+      "opposite_assist_bonus",
+      "other_ankle_lift_mm",
+      "other_support_rise_mm",
+      "other_toe_lift_mm",
+      "peak_to_takeoff_frames",
+      "post_contact_frames",
+      "release_score",
+      "same_foot_push_penalty",
+      "takeoff_foot_confidence",
+      "takeoff_foot_known",
+      "timing_to_takeoff",
+      "toe_gap_mm",
+      "toe_lag_score",
+      "toe_post_speed_mm_per_frame",
+      "toe_pre_speed_mm_per_frame",
+      "torso_ahead_of_pick_mm",
+      "torso_ahead_penalty"
+    ],
+    "no_style_ablation": [
+      "ankle_minus_toe_mm",
+      "assist_pattern_score",
+      "base_l_mm",
+      "base_r_mm",
+      "blade_unit_motion_penalty",
+      "candidate_behind_body_penalty",
+      "candidate_matches_takeoff_foot",
+      "co_motion_penalty",
+      "contact_duration_frames",
+      "foot_axis_pivot_score",
+      "foot_axis_turn_post_deg",
+      "foot_axis_turn_pre_deg",
+      "free_leg_overswing_penalty",
+      "heel_minus_toe_mm",
+      "heel_post_speed_mm_per_frame",
+      "heel_pre_speed_mm_per_frame",
+      "heel_toe_speed_ratio",
+      "hip_pre_speed_mm_per_frame",
+      "is_assist_side",
+      "jerk_score",
+      "lingering_contact_penalty",
+      "no_release_penalty",
+      "opposite_assist_bonus",
+      "other_ankle_lift_mm",
+      "other_support_rise_mm",
+      "other_toe_lift_mm",
+      "peak_to_takeoff_frames",
+      "post_contact_frames",
+      "release_score",
+      "same_foot_push_penalty",
+      "takeoff_foot_confidence",
+      "takeoff_foot_known",
+      "timing_to_takeoff",
+      "toe_gap_mm",
+      "toe_lag_score",
+      "toe_post_speed_mm_per_frame",
+      "toe_pre_speed_mm_per_frame",
+      "torso_ahead_penalty"
+    ]
+  },
+  "requested_feature_profiles": [
+    "full"
+  ],
+  "profile_comparison": {
+    "full": {
+      "feature_count": 41,
+      "selected_model": "hist_gb",
+      "selection_score": {
+        "balanced_accuracy_mean": 0.9268421052631579,
+        "roc_auc_mean": 0.9781994459833794,
+        "f1_mean": 0.9253678313430633
+      },
+      "test_metrics": {
+        "accuracy": 0.9583333333333334,
+        "balanced_accuracy": 0.9583333333333334,
+        "f1": 0.9583333333333334,
+        "roc_auc": 0.986111111111111
+      },
+      "leave_one_skater_out_metrics": {
+        "accuracy": 0.8791666666666667,
+        "balanced_accuracy": 0.8791666666666667,
+        "f1": 0.8776371308016878,
+        "roc_auc": 0.9484027777777778
+      }
+    }
+  },
+  "feature_profile": "full",
+  "feature_count": 41,
+  "selected_model": "hist_gb",
+  "selection_strategy": "train_cv",
+  "cv_results": {
+    "logreg": {
+      "accuracy": {
+        "mean": 0.9008097165991902,
+        "std": 0.045661124469220035
+      },
+      "balanced_accuracy": {
+        "mean": 0.9007894736842104,
+        "std": 0.04565315461516092
+      },
+      "f1": {
+        "mean": 0.8970306800602051,
+        "std": 0.05660954554109034
+      },
+      "roc_auc": {
+        "mean": 0.96005540166205,
+        "std": 0.017002444240944766
+      }
+    },
+    "logreg_l1": {
+      "accuracy": {
+        "mean": 0.8746288798920379,
+        "std": 0.05650058307504294
+      },
+      "balanced_accuracy": {
+        "mean": 0.8744736842105263,
+        "std": 0.05649994484345112
+      },
+      "f1": {
+        "mean": 0.8740685728226316,
+        "std": 0.06330435390443241
+      },
+      "roc_auc": {
+        "mean": 0.9508864265927979,
+        "std": 0.014942948776668078
+      }
+    },
+    "hist_gb": {
+      "accuracy": {
+        "mean": 0.9271255060728745,
+        "std": 0.025362504638776772
+      },
+      "balanced_accuracy": {
+        "mean": 0.9268421052631579,
+        "std": 0.0251532697796811
+      },
+      "f1": {
+        "mean": 0.9253678313430633,
+        "std": 0.03036121429142925
+      },
+      "roc_auc": {
+        "mean": 0.9781994459833794,
+        "std": 0.019519869733580254
+      }
+    }
+  },
+  "group_cv_results": {
+    "logreg": {
+      "accuracy": {
+        "mean": 0.8385416666666667,
+        "std": 0.034153325647406266
+      },
+      "balanced_accuracy": {
+        "mean": 0.8385416666666666,
+        "std": 0.03415332564740622
+      },
+      "f1": {
+        "mean": 0.8248824024085348,
+        "std": 0.05276256184209865
+      },
+      "roc_auc": {
+        "mean": 0.9205729166666667,
+        "std": 0.02048224863541131
+      }
+    },
+    "logreg_l1": {
+      "accuracy": {
+        "mean": 0.8645833333333334,
+        "std": 0.03125
+      },
+      "balanced_accuracy": {
+        "mean": 0.8645833333333334,
+        "std": 0.03125
+      },
+      "f1": {
+        "mean": 0.8674884095052162,
+        "std": 0.03461377827733706
+      },
+      "roc_auc": {
+        "mean": 0.921875,
+        "std": 0.024887623588249048
+      }
+    },
+    "hist_gb": {
+      "accuracy": {
+        "mean": 0.859375,
+        "std": 0.06968275083468567
+      },
+      "balanced_accuracy": {
+        "mean": 0.859375,
+        "std": 0.06968275083468572
+      },
+      "f1": {
+        "mean": 0.8535030597604896,
+        "std": 0.08280376859902366
+      },
+      "roc_auc": {
+        "mean": 0.9275173611111112,
+        "std": 0.05931271861422068
+      }
+    }
+  },
+  "test_metrics": {
+    "accuracy": 0.9583333333333334,
+    "balanced_accuracy": 0.9583333333333334,
+    "precision": 0.9583333333333334,
+    "recall": 0.9583333333333334,
+    "f1": 0.9583333333333334,
+    "roc_auc": 0.986111111111111,
+    "confusion_matrix": [
+      [
+        23,
+        1
+      ],
+      [
+        1,
+        23
+      ]
+    ],
+    "classification_report": {
+      "edge_jump": {
+        "precision": 0.9583333333333334,
+        "recall": 0.9583333333333334,
+        "f1-score": 0.9583333333333334,
+        "support": 24.0
+      },
+      "toe_jump": {
+        "precision": 0.9583333333333334,
+        "recall": 0.9583333333333334,
+        "f1-score": 0.9583333333333334,
+        "support": 24.0
+      },
+      "accuracy": 0.9583333333333334,
+      "macro avg": {
+        "precision": 0.9583333333333334,
+        "recall": 0.9583333333333334,
+        "f1-score": 0.9583333333333334,
+        "support": 48.0
+      },
+      "weighted avg": {
+        "precision": 0.9583333333333334,
+        "recall": 0.9583333333333334,
+        "f1-score": 0.9583333333333334,
+        "support": 48.0
+      }
+    },
+    "by_jump_type": {
+      "Axel": {
+        "count": 8,
+        "accuracy": 1.0,
+        "avg_predicted_toe_probability": 0.0006031068942863656,
+        "true_positive_rate": 0.0,
+        "predicted_positive_rate": 0.0
+      },
+      "Flip": {
+        "count": 8,
+        "accuracy": 0.875,
+        "avg_predicted_toe_probability": 0.8642829246749506,
+        "true_positive_rate": 1.0,
+        "predicted_positive_rate": 0.875
+      },
+      "Loop": {
+        "count": 8,
+        "accuracy": 0.875,
+        "avg_predicted_toe_probability": 0.12130471617190465,
+        "true_positive_rate": 0.0,
+        "predicted_positive_rate": 0.125
+      },
+      "Lutz": {
+        "count": 8,
+        "accuracy": 1.0,
+        "avg_predicted_toe_probability": 0.9944623167975948,
+        "true_positive_rate": 1.0,
+        "predicted_positive_rate": 1.0
+      },
+      "Salchow": {
+        "count": 8,
+        "accuracy": 1.0,
+        "avg_predicted_toe_probability": 0.0004501450841616837,
+        "true_positive_rate": 0.0,
+        "predicted_positive_rate": 0.0
+      },
+      "Toeloop": {
+        "count": 8,
+        "accuracy": 1.0,
+        "avg_predicted_toe_probability": 0.9736388681163078,
+        "true_positive_rate": 1.0,
+        "predicted_positive_rate": 1.0
+      }
+    },
+    "by_skater": {
+      "Skater_A": {
+        "count": 12,
+        "accuracy": 1.0,
+        "avg_predicted_toe_probability": 0.498987871268431,
+        "true_positive_rate": 0.5,
+        "predicted_positive_rate": 0.5
+      },
+      "Skater_B": {
+        "count": 12,
+        "accuracy": 0.9166666666666666,
+        "avg_predicted_toe_probability": 0.3985156380499572,
+        "true_positive_rate": 0.5,
+        "predicted_positive_rate": 0.4166666666666667
+      },
+      "Skater_C": {
+        "count": 12,
+        "accuracy": 0.9166666666666666,
+        "avg_predicted_toe_probability": 0.5724341575913633,
+        "true_positive_rate": 0.5,
+        "predicted_positive_rate": 0.5833333333333334
+      },
+      "Skater_D": {
+        "count": 12,
+        "accuracy": 1.0,
+        "avg_predicted_toe_probability": 0.4998903849163859,
+        "true_positive_rate": 0.5,
+        "predicted_positive_rate": 0.5
+      }
+    }
+  },
+  "leave_one_skater_out_metrics": {
+    "accuracy": 0.8791666666666667,
+    "balanced_accuracy": 0.8791666666666667,
+    "precision": 0.8888888888888888,
+    "recall": 0.8666666666666667,
+    "f1": 0.8776371308016878,
+    "roc_auc": 0.9484027777777778,
+    "confusion_matrix": [
+      [
+        107,
+        13
+      ],
+      [
+        16,
+        104
+      ]
+    ],
+    "classification_report": {
+      "edge_jump": {
+        "precision": 0.8699186991869918,
+        "recall": 0.8916666666666667,
+        "f1-score": 0.8806584362139918,
+        "support": 120.0
+      },
+      "toe_jump": {
+        "precision": 0.8888888888888888,
+        "recall": 0.8666666666666667,
+        "f1-score": 0.8776371308016878,
+        "support": 120.0
+      },
+      "accuracy": 0.8791666666666667,
+      "macro avg": {
+        "precision": 0.8794037940379403,
+        "recall": 0.8791666666666667,
+        "f1-score": 0.8791477835078398,
+        "support": 240.0
+      },
+      "weighted avg": {
+        "precision": 0.8794037940379404,
+        "recall": 0.8791666666666667,
+        "f1-score": 0.8791477835078398,
+        "support": 240.0
+      }
+    },
+    "by_jump_type": {
+      "Axel": {
+        "count": 40,
+        "accuracy": 0.95,
+        "avg_predicted_toe_probability": 0.04712848987356529,
+        "true_positive_rate": 0.0,
+        "predicted_positive_rate": 0.05
+      },
+      "Flip": {
+        "count": 40,
+        "accuracy": 0.8,
+        "avg_predicted_toe_probability": 0.7907481297046656,
+        "true_positive_rate": 1.0,
+        "predicted_positive_rate": 0.8
+      },
+      "Loop": {
+        "count": 40,
+        "accuracy": 0.75,
+        "avg_predicted_toe_probability": 0.2623892912643841,
+        "true_positive_rate": 0.0,
+        "predicted_positive_rate": 0.25
+      },
+      "Lutz": {
+        "count": 40,
+        "accuracy": 0.825,
+        "avg_predicted_toe_probability": 0.799447690267327,
+        "true_positive_rate": 1.0,
+        "predicted_positive_rate": 0.825
+      },
+      "Salchow": {
+        "count": 40,
+        "accuracy": 0.975,
+        "avg_predicted_toe_probability": 0.06013031678383971,
+        "true_positive_rate": 0.0,
+        "predicted_positive_rate": 0.025
+      },
+      "Toeloop": {
+        "count": 40,
+        "accuracy": 0.975,
+        "avg_predicted_toe_probability": 0.9713731429693155,
+        "true_positive_rate": 1.0,
+        "predicted_positive_rate": 0.975
+      }
+    },
+    "by_skater": {
+      "Skater_A": {
+        "count": 60,
+        "accuracy": 0.8166666666666667,
+        "avg_predicted_toe_probability": 0.390399698044075,
+        "true_positive_rate": 0.5,
+        "predicted_positive_rate": 0.4166666666666667
+      },
+      "Skater_B": {
+        "count": 60,
+        "accuracy": 0.8333333333333334,
+        "avg_predicted_toe_probability": 0.4654078961017386,
+        "true_positive_rate": 0.5,
+        "predicted_positive_rate": 0.4666666666666667
+      },
+      "Skater_C": {
+        "count": 60,
+        "accuracy": 0.9333333333333333,
+        "avg_predicted_toe_probability": 0.5509549148010134,
+        "true_positive_rate": 0.5,
+        "predicted_positive_rate": 0.5333333333333333
+      },
+      "Skater_D": {
+        "count": 60,
+        "accuracy": 0.9333333333333333,
+        "avg_predicted_toe_probability": 0.547382198295238,
+        "true_positive_rate": 0.5,
+        "predicted_positive_rate": 0.5333333333333333
+      }
+    },
+    "by_held_out_skater": {
+      "Skater_A": {
+        "count": 60,
+        "accuracy": 0.8166666666666667,
+        "balanced_accuracy": 0.8166666666666667,
+        "f1": 0.8,
+        "roc_auc": 0.9177777777777778
+      },
+      "Skater_B": {
+        "count": 60,
+        "accuracy": 0.8333333333333334,
+        "balanced_accuracy": 0.8333333333333334,
+        "f1": 0.8275862068965517,
+        "roc_auc": 0.9500000000000001
+      },
+      "Skater_C": {
+        "count": 60,
+        "accuracy": 0.9333333333333333,
+        "balanced_accuracy": 0.9333333333333333,
+        "f1": 0.9354838709677419,
+        "roc_auc": 0.9633333333333334
+      },
+      "Skater_D": {
+        "count": 60,
+        "accuracy": 0.9333333333333333,
+        "balanced_accuracy": 0.9333333333333333,
+        "f1": 0.9354838709677419,
+        "roc_auc": 0.99
+      }
+    }
+  },
+  "feature_names": [
+    "airborne_duration_frames",
+    "ankle_minus_toe_mm",
+    "assist_pattern_score",
+    "base_l_mm",
+    "base_r_mm",
+    "blade_unit_motion_penalty",
+    "candidate_behind_body_penalty",
+    "candidate_forward_offset_mm",
+    "candidate_matches_takeoff_foot",
+    "co_motion_penalty",
+    "contact_duration_frames",
+    "foot_axis_pivot_score",
+    "foot_axis_turn_post_deg",
+    "foot_axis_turn_pre_deg",
+    "free_leg_overswing_penalty",
+    "heel_minus_toe_mm",
+    "heel_post_speed_mm_per_frame",
+    "heel_pre_speed_mm_per_frame",
+    "heel_toe_speed_ratio",
+    "hip_pre_speed_mm_per_frame",
+    "is_assist_side",
+    "jerk_score",
+    "lingering_contact_penalty",
+    "no_release_penalty",
+    "opposite_assist_bonus",
+    "other_ankle_lift_mm",
+    "other_support_rise_mm",
+    "other_toe_lift_mm",
+    "peak_to_takeoff_frames",
+    "post_contact_frames",
+    "release_score",
+    "same_foot_push_penalty",
+    "takeoff_foot_confidence",
+    "takeoff_foot_known",
+    "timing_to_takeoff",
+    "toe_gap_mm",
+    "toe_lag_score",
+    "toe_post_speed_mm_per_frame",
+    "toe_pre_speed_mm_per_frame",
+    "torso_ahead_of_pick_mm",
+    "torso_ahead_penalty"
+  ]
+}

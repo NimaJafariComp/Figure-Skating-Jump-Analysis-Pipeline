@@ -1,0 +1,23 @@
+{
+  "aux_fused": {
+    "feature_count": 134,
+    "selected_model": "hist_gb",
+    "selection_score": {
+      "balanced_accuracy_mean": 0.8419663965570718,
+      "roc_auc_mean": 0.9108992529983457,
+      "f1_mean": 0.7934626098761031
+    },
+    "test_metrics": {
+      "accuracy": 0.9375,
+      "balanced_accuracy": 0.9375,
+      "f1": 0.9090909090909091,
+      "roc_auc": 0.9765625
+    },
+    "leave_one_skater_out_metrics": {
+      "accuracy": 0.7983193277310925,
+      "balanced_accuracy": 0.7925632911392405,
+      "f1": 0.7209302325581395,
+      "roc_auc": 0.8748417721518988
+    }
+  }
+}

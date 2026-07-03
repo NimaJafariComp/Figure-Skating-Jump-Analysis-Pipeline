@@ -1,0 +1,17 @@
+clip_path,skater,jump_type,clip_name,true_label,predicted_label,predicted_inside_probability
+FS-Jump3D/json/Skater_A/Flip/Flip_8.json,Skater_A,Flip,Flip_8,inside_edge,inside_edge,0.7700740428236797
+FS-Jump3D/json/Skater_A/Flip/Flip_9.json,Skater_A,Flip,Flip_9,inside_edge,inside_edge,0.8864463637868618
+FS-Jump3D/json/Skater_A/Lutz/Lutz_8.json,Skater_A,Lutz,Lutz_8,outside_edge,outside_edge,0.3957542956775034
+FS-Jump3D/json/Skater_A/Lutz/Lutz_9.json,Skater_A,Lutz,Lutz_9,outside_edge,outside_edge,0.08890909162953423
+FS-Jump3D/json/Skater_B/Flip/Flip_1.json,Skater_B,Flip,Flip_1,inside_edge,inside_edge,0.7054742720390612
+FS-Jump3D/json/Skater_B/Flip/Flip_4.json,Skater_B,Flip,Flip_4,inside_edge,inside_edge,0.631019914241275
+FS-Jump3D/json/Skater_B/Lutz/Lutz_4.json,Skater_B,Lutz,Lutz_4,outside_edge,outside_edge,0.2667404270930233
+FS-Jump3D/json/Skater_B/Lutz/Lutz_8.json,Skater_B,Lutz,Lutz_8,outside_edge,outside_edge,0.3188501288001708
+FS-Jump3D/json/Skater_C/Flip/Flip_3.json,Skater_C,Flip,Flip_3,inside_edge,inside_edge,0.783549373771685
+FS-Jump3D/json/Skater_C/Flip/Flip_7.json,Skater_C,Flip,Flip_7,inside_edge,inside_edge,0.6153207415405941
+FS-Jump3D/json/Skater_C/Lutz/Lutz_2.json,Skater_C,Lutz,Lutz_2,outside_edge,outside_edge,0.2681008354879139
+FS-Jump3D/json/Skater_C/Lutz/Lutz_3.json,Skater_C,Lutz,Lutz_3,outside_edge,outside_edge,0.09224285568804924
+FS-Jump3D/json/Skater_D/Flip/Flip_3.json,Skater_D,Flip,Flip_3,inside_edge,inside_edge,0.8610655231675497
+FS-Jump3D/json/Skater_D/Flip/Flip_4.json,Skater_D,Flip,Flip_4,inside_edge,inside_edge,0.8708796135498433
+FS-Jump3D/json/Skater_D/Lutz/Lutz_4.json,Skater_D,Lutz,Lutz_4,outside_edge,inside_edge,0.5888107610928667
+FS-Jump3D/json/Skater_D/Lutz/Lutz_8.json,Skater_D,Lutz,Lutz_8,outside_edge,outside_edge,0.49188383539230235

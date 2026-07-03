@@ -1,0 +1,19 @@
+# OS / editor
+.DS_Store
+.vscode/
+.claude/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+.venv/
+venv/
+repository_report.tex
+repository_report.pdf
+
+# Raw c3d modality excluded to keep the repo lean.
+# The recommended pipeline input is the JSON modality (FS-Jump3D/json),
+# which is tracked. See README "Data" section to obtain the c3d clips.
+FS-Jump3D/c3d/

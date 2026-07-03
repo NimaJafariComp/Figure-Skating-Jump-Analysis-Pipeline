@@ -1,0 +1,509 @@
+{
+  "feature_profile": "normalized_core_temporal",
+  "feature_count": 33,
+  "selected_model": "logreg_c01",
+  "selection_strategy": "hybrid_cv",
+  "cv_results": {
+    "logreg": {
+      "accuracy": {
+        "mean": 0.9192307692307692,
+        "std": 0.05279810328711281
+      },
+      "balanced_accuracy": {
+        "mean": 0.919047619047619,
+        "std": 0.052919311359268764
+      },
+      "f1": {
+        "mean": 0.9224775224775226,
+        "std": 0.045734610517059265
+      },
+      "roc_auc": {
+        "mean": 0.9793650793650794,
+        "std": 0.025396825396825414
+      }
+    },
+    "logreg_c03": {
+      "accuracy": {
+        "mean": 0.8897435897435898,
+        "std": 0.03566776344421425
+      },
+      "balanced_accuracy": {
+        "mean": 0.8904761904761905,
+        "std": 0.037191665123365046
+      },
+      "f1": {
+        "mean": 0.891941391941392,
+        "std": 0.038869284673647815
+      },
+      "roc_auc": {
+        "mean": 0.9547619047619047,
+        "std": 0.03719166512336505
+      }
+    },
+    "logreg_c01": {
+      "accuracy": {
+        "mean": 0.7935897435897435,
+        "std": 0.08391317011258241
+      },
+      "balanced_accuracy": {
+        "mean": 0.7952380952380953,
+        "std": 0.08329931278350429
+      },
+      "f1": {
+        "mean": 0.7837362637362637,
+        "std": 0.10861324104777495
+      },
+      "roc_auc": {
+        "mean": 0.9150793650793652,
+        "std": 0.061660078093825524
+      }
+    },
+    "logreg_l1": {
+      "accuracy": {
+        "mean": 0.8115384615384615,
+        "std": 0.11334377489897611
+      },
+      "balanced_accuracy": {
+        "mean": 0.8142857142857143,
+        "std": 0.10978230365141434
+      },
+      "f1": {
+        "mean": 0.8161771561771562,
+        "std": 0.11039402599621125
+      },
+      "roc_auc": {
+        "mean": 0.9404761904761905,
+        "std": 0.06780955353426613
+      }
+    },
+    "logreg_l1_c01": {
+      "accuracy": {
+        "mean": 0.7474358974358974,
+        "std": 0.11070273407652773
+      },
+      "balanced_accuracy": {
+        "mean": 0.75,
+        "std": 0.10910894511799622
+      },
+      "f1": {
+        "mean": 0.7373959373959373,
+        "std": 0.12729185026651973
+      },
+      "roc_auc": {
+        "mean": 0.9301587301587302,
+        "std": 0.06376923627492276
+      }
+    },
+    "logreg_elastic": {
+      "accuracy": {
+        "mean": 0.8256410256410256,
+        "std": 0.060051479121181355
+      },
+      "balanced_accuracy": {
+        "mean": 0.8261904761904763,
+        "std": 0.05957140953903242
+      },
+      "f1": {
+        "mean": 0.8153446553446555,
+        "std": 0.06851561083253627
+      },
+      "roc_auc": {
+        "mean": 0.9380952380952381,
+        "std": 0.04692617618760154
+      }
+    },
+    "hist_gb": {
+      "accuracy": {
+        "mean": 0.8730769230769232,
+        "std": 0.07886439230374202
+      },
+      "balanced_accuracy": {
+        "mean": 0.8761904761904763,
+        "std": 0.07700457918474396
+      },
+      "f1": {
+        "mean": 0.8785214785214785,
+        "std": 0.07556463631529507
+      },
+      "roc_auc": {
+        "mean": 0.9412698412698413,
+        "std": 0.067595569364659
+      }
+    }
+  },
+  "group_cv_results": {
+    "logreg": {
+      "accuracy": {
+        "mean": 0.6645833333333333,
+        "std": 0.12711748175080667
+      },
+      "balanced_accuracy": {
+        "mean": 0.671875,
+        "std": 0.120017902310447
+      },
+      "f1": {
+        "mean": 0.6138888888888888,
+        "std": 0.18515509014717202
+      },
+      "roc_auc": {
+        "mean": 0.94921875,
+        "std": 0.08795570507185704
+      }
+    },
+    "logreg_c03": {
+      "accuracy": {
+        "mean": 0.74375,
+        "std": 0.09742785792574936
+      },
+      "balanced_accuracy": {
+        "mean": 0.75,
+        "std": 0.08838834764831845
+      },
+      "f1": {
+        "mean": 0.7424603174603175,
+        "std": 0.08628831156958545
+      },
+      "roc_auc": {
+        "mean": 0.94921875,
+        "std": 0.08795570507185704
+      }
+    },
+    "logreg_c01": {
+      "accuracy": {
+        "mean": 0.85625,
+        "std": 0.05484352742120075
+      },
+      "balanced_accuracy": {
+        "mean": 0.859375,
+        "std": 0.05182226234930312
+      },
+      "f1": {
+        "mean": 0.8554621848739496,
+        "std": 0.053491867101981665
+      },
+      "roc_auc": {
+        "mean": 0.9375,
+        "std": 0.09110862335695782
+      }
+    },
+    "logreg_l1": {
+      "accuracy": {
+        "mean": 0.5864583333333333,
+        "std": 0.09697575405739313
+      },
+      "balanced_accuracy": {
+        "mean": 0.59375,
+        "std": 0.09375
+      },
+      "f1": {
+        "mean": 0.42222222222222217,
+        "std": 0.3243226559850316
+      },
+      "roc_auc": {
+        "mean": 0.98828125,
+        "std": 0.02029747040119778
+      }
+    },
+    "logreg_l1_c01": {
+      "accuracy": {
+        "mean": 0.6166666666666667,
+        "std": 0.22173557826083454
+      },
+      "balanced_accuracy": {
+        "mean": 0.625,
+        "std": 0.21650635094610965
+      },
+      "f1": {
+        "mean": 0.5757575757575757,
+        "std": 0.3617374662519188
+      },
+      "roc_auc": {
+        "mean": 1.0,
+        "std": 0.0
+      }
+    },
+    "logreg_elastic": {
+      "accuracy": {
+        "mean": 0.6489583333333333,
+        "std": 0.13464120917584382
+      },
+      "balanced_accuracy": {
+        "mean": 0.65625,
+        "std": 0.1288470508005519
+      },
+      "f1": {
+        "mean": 0.5444444444444444,
+        "std": 0.2541021472450949
+      },
+      "roc_auc": {
+        "mean": 0.97265625,
+        "std": 0.04736076426946149
+      }
+    },
+    "hist_gb": {
+      "accuracy": {
+        "mean": 0.6010416666666667,
+        "std": 0.13560483721091957
+      },
+      "balanced_accuracy": {
+        "mean": 0.609375,
+        "std": 0.12789613706050704
+      },
+      "f1": {
+        "mean": 0.4590909090909091,
+        "std": 0.30079096830119456
+      },
+      "roc_auc": {
+        "mean": 0.6875,
+        "std": 0.1887975933374152
+      }
+    }
+  },
+  "test_metrics": {
+    "accuracy": 0.9375,
+    "balanced_accuracy": 0.9375,
+    "precision": 0.8888888888888888,
+    "recall": 1.0,
+    "f1": 0.9411764705882353,
+    "roc_auc": 1.0,
+    "confusion_matrix": [
+      [
+        7,
+        1
+      ],
+      [
+        0,
+        8
+      ]
+    ],
+    "classification_report": {
+      "outside_edge": {
+        "precision": 1.0,
+        "recall": 0.875,
+        "f1-score": 0.9333333333333333,
+        "support": 8.0
+      },
+      "inside_edge": {
+        "precision": 0.8888888888888888,
+        "recall": 1.0,
+        "f1-score": 0.9411764705882353,
+        "support": 8.0
+      },
+      "accuracy": 0.9375,
+      "macro avg": {
+        "precision": 0.9444444444444444,
+        "recall": 0.9375,
+        "f1-score": 0.9372549019607843,
+        "support": 16.0
+      },
+      "weighted avg": {
+        "precision": 0.9444444444444444,
+        "recall": 0.9375,
+        "f1-score": 0.9372549019607843,
+        "support": 16.0
+      }
+    },
+    "by_jump_type": {
+      "Flip": {
+        "count": 8,
+        "accuracy": 1.0,
+        "avg_predicted_inside_probability": 0.7654787306150688,
+        "true_positive_rate": 1.0,
+        "predicted_positive_rate": 1.0
+      },
+      "Lutz": {
+        "count": 8,
+        "accuracy": 0.875,
+        "avg_predicted_inside_probability": 0.3139115288576705,
+        "true_positive_rate": 0.0,
+        "predicted_positive_rate": 0.125
+      }
+    },
+    "by_skater": {
+      "Skater_A": {
+        "count": 4,
+        "accuracy": 1.0,
+        "avg_predicted_inside_probability": 0.5352959484793949,
+        "true_positive_rate": 0.5,
+        "predicted_positive_rate": 0.5
+      },
+      "Skater_B": {
+        "count": 4,
+        "accuracy": 1.0,
+        "avg_predicted_inside_probability": 0.4805211855433826,
+        "true_positive_rate": 0.5,
+        "predicted_positive_rate": 0.5
+      },
+      "Skater_C": {
+        "count": 4,
+        "accuracy": 1.0,
+        "avg_predicted_inside_probability": 0.4398034516220606,
+        "true_positive_rate": 0.5,
+        "predicted_positive_rate": 0.5
+      },
+      "Skater_D": {
+        "count": 4,
+        "accuracy": 0.75,
+        "avg_predicted_inside_probability": 0.7031599333006405,
+        "true_positive_rate": 0.5,
+        "predicted_positive_rate": 0.75
+      }
+    }
+  },
+  "leave_one_skater_out_metrics": {
+    "accuracy": 0.810126582278481,
+    "balanced_accuracy": 0.8102564102564103,
+    "precision": 0.8,
+    "recall": 0.8205128205128205,
+    "f1": 0.810126582278481,
+    "roc_auc": 0.8935897435897435,
+    "confusion_matrix": [
+      [
+        32,
+        8
+      ],
+      [
+        7,
+        32
+      ]
+    ],
+    "classification_report": {
+      "outside_edge": {
+        "precision": 0.8205128205128205,
+        "recall": 0.8,
+        "f1-score": 0.810126582278481,
+        "support": 40.0
+      },
+      "inside_edge": {
+        "precision": 0.8,
+        "recall": 0.8205128205128205,
+        "f1-score": 0.810126582278481,
+        "support": 39.0
+      },
+      "accuracy": 0.810126582278481,
+      "macro avg": {
+        "precision": 0.8102564102564103,
+        "recall": 0.8102564102564103,
+        "f1-score": 0.810126582278481,
+        "support": 79.0
+      },
+      "weighted avg": {
+        "precision": 0.8103862382343395,
+        "recall": 0.810126582278481,
+        "f1-score": 0.810126582278481,
+        "support": 79.0
+      }
+    },
+    "by_jump_type": {
+      "Flip": {
+        "count": 39,
+        "accuracy": 0.8205128205128205,
+        "avg_predicted_inside_probability": 0.691116414860742,
+        "true_positive_rate": 1.0,
+        "predicted_positive_rate": 0.8205128205128205
+      },
+      "Lutz": {
+        "count": 40,
+        "accuracy": 0.8,
+        "avg_predicted_inside_probability": 0.333005798558248,
+        "true_positive_rate": 0.0,
+        "predicted_positive_rate": 0.2
+      }
+    },
+    "by_skater": {
+      "Skater_A": {
+        "count": 20,
+        "accuracy": 0.75,
+        "avg_predicted_inside_probability": 0.30539974496249517,
+        "true_positive_rate": 0.5,
+        "predicted_positive_rate": 0.25
+      },
+      "Skater_B": {
+        "count": 20,
+        "accuracy": 0.8,
+        "avg_predicted_inside_probability": 0.5560895936631967,
+        "true_positive_rate": 0.5,
+        "predicted_positive_rate": 0.6
+      },
+      "Skater_C": {
+        "count": 20,
+        "accuracy": 0.9,
+        "avg_predicted_inside_probability": 0.4854412303711353,
+        "true_positive_rate": 0.5,
+        "predicted_positive_rate": 0.5
+      },
+      "Skater_D": {
+        "count": 19,
+        "accuracy": 0.7894736842105263,
+        "avg_predicted_inside_probability": 0.7018505653664378,
+        "true_positive_rate": 0.47368421052631576,
+        "predicted_positive_rate": 0.6842105263157895
+      }
+    },
+    "by_held_out_skater": {
+      "Skater_A": {
+        "count": 20,
+        "accuracy": 0.75,
+        "balanced_accuracy": 0.75,
+        "f1": 0.6666666666666666,
+        "roc_auc": 0.99
+      },
+      "Skater_B": {
+        "count": 20,
+        "accuracy": 0.8,
+        "balanced_accuracy": 0.8,
+        "f1": 0.8181818181818182,
+        "roc_auc": 0.97
+      },
+      "Skater_C": {
+        "count": 20,
+        "accuracy": 0.9,
+        "balanced_accuracy": 0.9,
+        "f1": 0.9,
+        "roc_auc": 0.8400000000000001
+      },
+      "Skater_D": {
+        "count": 19,
+        "accuracy": 0.7894736842105263,
+        "balanced_accuracy": 0.8,
+        "f1": 0.8181818181818182,
+        "roc_auc": 1.0
+      }
+    }
+  },
+  "feature_names": [
+    "foot_roll_deg",
+    "ankle_inversion_deg",
+    "curve_sign",
+    "curve_free_leg_alignment",
+    "curve_to_free_leg_inside_cue",
+    "curve_to_free_leg_outside_cue",
+    "inside_probability_raw",
+    "inside_probability",
+    "outside_probability",
+    "takeoff_foot_confidence",
+    "foot_length_mm",
+    "shank_length_mm",
+    "leg_length_mm",
+    "pelvis_width_mm",
+    "body_scale_mm",
+    "ankle_blade_lat_body",
+    "knee_blade_lat_body",
+    "knee_minus_ankle_lat_shank",
+    "hip_blade_lat_body",
+    "hip_minus_ankle_lat_body",
+    "hip_travel_lat_body",
+    "free_blade_lat_body",
+    "free_travel_lat_body",
+    "ankle_blade_lat_foot",
+    "knee_blade_lat_foot",
+    "hip_travel_lat_foot",
+    "win_inside_prob_delta",
+    "win_knee_shank_delta_shank",
+    "win_knee_shank_delta_shank_range",
+    "win_hip_travel_delta_body",
+    "win_free_travel_delta_body",
+    "win_curve_alignment_mean",
+    "win_curve_alignment_flip_count"
+  ]
+}
