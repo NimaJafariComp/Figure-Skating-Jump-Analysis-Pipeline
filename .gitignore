@@ -12,6 +12,8 @@ __pycache__/
 venv/
 repository_report.tex
 repository_report.pdf
+*.tex
+*.pdf
 
 # Raw c3d modality excluded to keep the repo lean.
 # The recommended pipeline input is the JSON modality (FS-Jump3D/json),
