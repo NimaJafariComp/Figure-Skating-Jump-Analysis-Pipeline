@@ -377,14 +377,13 @@ def _same_foot_event(payload: Dict[str, Any], model_artifact: Dict[str, Any], pa
     )
 
 
-def _sort_key(event: Dict[str, Any]) -> tuple[int, int, int, str]:
+def _sort_key(event: Dict[str, Any]) -> tuple[int, int, int, int]:
     duration = int(event["window_end"]) - int(event["window_start"])
     return (
         int(TIEBREAK_PRIORITY.get(str(event["model"]), 2)),
         int(event["anchor_frame"]),
         int(event["window_start"]),
         duration,
-        str(event["model"]),
     )
 
 
@@ -449,7 +448,7 @@ def _run_clip(path: Path) -> Dict[str, Any]:
             "Forward/backward is represented as a range over the approach-to-takeoff window.",
             "The same-foot event is treated as a landing outcome, so its time is the landing frame.",
             "Ordering uses anchor time for all four event types; start/end are kept as supporting model-window metadata.",
-            "If two events share the same anchor frame, ties are broken by window start, duration, and model name.",
+            "If two events share the same anchor frame, ties are broken by window start and duration; exact residual ties retain stable input order.",
         ],
     }
 

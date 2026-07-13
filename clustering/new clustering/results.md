@@ -1,5 +1,26 @@
 # Hasse Clustering Results — Figure Skating
 
+## Input Ordering: StagedV2
+
+These direct sequence-to-DAG results use the V2 staged event ordering from
+`processing/event_sequence_outputs_stagedV2`.
+
+StagedV2 keeps the biomechanical stage structure:
+
+1. `e1–e4`: direction and takeoff edge
+2. `e5/e6`: toe-pick state
+3. `e7/e8`: landing relation
+
+Within each stage, events are ordered by:
+
+```text
+anchor_frame → window_start → duration
+```
+
+No model name is used as a tie-breaker. This makes the `e1–e4` portion
+natural-timing-like while keeping toe-pick and landing in stable downstream
+stages. Exact residual ties retain stable input order.
+
 ## Run 1: Initial Clustering
 
 **Parameters:** r=5, t=95%
@@ -22,17 +43,22 @@
 
 **Input:** C3 members (76 rows)
 **Parameters:** r=2, t=100%
-**Features used:** e1, e2, e3, e4, e5, e6, e7, e8 (all)
+**Features used:** e2, e3, e4, e5, e8 (effective events in the Flip/Lutz pool)
 **Why include e3/e4 here:** C3 is the flip/lutz suspect pool. e3 and e4 are the discriminating signal between these two jump types — exactly the right context to activate them.
 
 **Result:** 2 sub-clusters
 
 | Cluster | n  | % of C3 | DAG edges              | Jump type |
 |---------|----|---------|------------------------|-----------|
-| C3.1    | 37 | 48.7%   | e2->e5, e3->e2, e5->e8 | Lutz      |
-| C3.2    | 39 | 51.3%   | e2->e5, e4->e2, e5->e8 | Flip      |
+| C3.1    | 37 | 48.7%   | e2->e5, e3->e5, e5->e8 | Lutz      |
+| C3.2    | 39 | 51.3%   | e2->e5, e4->e5, e5->e8 | Flip      |
 
 Key: e3 = outside edge -> Lutz (C3.1), e4 = inside edge -> Flip (C3.2).
+The final graphs are non-linear: direction and edge are separate parents of
+the toe-pick event, which then leads to the landing outcome. Individual rows
+may contain either local order between direction and edge, but the cluster
+graph retains their shared causal/ordering relation into `e5` rather than
+forcing a direction-to-edge chain.
 
 ---
 

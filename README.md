@@ -87,7 +87,8 @@ The excluded `c3d/` clips come from the published FS-Jump3D dataset and are not 
 | `train_same_foot_model.py` | Trains the landing-relation classifier (Loop, Toeloop = same-foot; Axel, Flip, Lutz, Salchow = different-foot). |
 | `run_event_sequence_from_c3d.py` | Main event-sequence runner: loads a clip, runs all four detectors, reconstructs the exact model feature vectors, predicts the four properties, maps to `e1`–`e8`, and orders by clip-specific anchor times. |
 | `run_event_sequence_forced_order_from_c3d.py` | Wrapper that reorders symbols into fixed `e1`→`e8` order (ablation/comparison). |
-| `run_event_sequence_staged_order_from_c3d.py` | Wrapper applying staged ordering (`e1–e4`, then `e5/e6`, then `e7/e8`), the version used for the main clustering results. |
+| `run_event_sequence_staged_order_from_c3d.py` | Original staged-order wrapper (`e1–e4`, then `e5/e6`, then `e7/e8`). |
+| `run_event_sequence_stagedV2_order_from_c3d.py` | V2 staged-order wrapper used for the direct Hasse clustering results: within each stage, `anchor_frame → window_start → duration`, with no model-name tie-breaker. |
 | `benchmark_event_sequences.py` | Benchmarks event sequences against biomechanical expectations: exact event-family correctness, per-component and per-jump accuracy, and failure cases. |
 
 ### Legacy clustering (`clustering/legacy/`)
@@ -118,7 +119,7 @@ The excluded `c3d/` clips come from the published FS-Jump3D dataset and are not 
 2. **Detector pass**, four detectors (toe-pick, forward/backward, edge-type, same-foot) act as a **biomechanical feature extractor**, producing engineered numerical features, timing windows, anchor frames, and confidence cues (not the final labels).
 3. **Feature-based model inference**, the event-sequence runner reconstructs the exact feature vectors used in training and applies the kept `model.pkl` artifacts, keeping training and inference distributions aligned.
 4. **Symbolic event construction**, the four property predictions map to event IDs `e1`–`e8`.
-5. **Event ordering**, natural (by anchor times), forced (`e1`→`e8`), or **staged** (`e1–e4`, then `e5/e6`, then `e7/e8`). Staged ordering is used for downstream clustering: it preserves biomechanical structure while reducing local timing ambiguity.
+5. **Event ordering**, natural (by anchor times), forced (`e1`→`e8`), or **stagedV2** (`e1–e4`, then `e5/e6`, then `e7/e8`). StagedV2 orders within each stage by `anchor_frame → window_start → duration`, preserving natural-like timing for `e1–e4` while stabilizing the later biomechanical stages.
 6. **Benchmarking**, the symbolic sequence is compared against expected per-family signatures.
 7. **Legacy clustering**, the staged `summary.csv` feeds `newAlgV4.py`, which builds ordering matrices for matching against a precomputed Hasse catalog.
 8. **New clustering**, the direct engine consumes JSON or CSV sequences, constructs Hasse DAG candidates, and supports targeted re-clustering of a mixed cluster.
@@ -190,10 +191,10 @@ The JSON-only result improved on the earlier c3d-based **210/240 = 87.5%**, driv
 
 ### New clustering results
 
-The new direct sequence-to-DAG engine processed 239 sequences in two stages. Its recorded results are in [`clustering/new clustering/results.md`](<clustering/new clustering/results.md>):
+The new direct sequence-to-DAG engine used the stagedV2 event sequences and processed 239 valid sequences in two stages. Its recorded results are in [`clustering/new clustering/results.md`](<clustering/new clustering/results.md>):
 
 1. Initial run (`r=5`, `t=95%`, `{e1,e2,e5,e6,e7,e8}`) produced five clusters: Axel 40, Toeloop 44, Flip/Lutz mixed 76, Loop 37, and Salchow 42.
-2. Refining the 76-row Flip/Lutz cluster (`r=2`, `t=100%`, all events) produced Lutz 37 and Flip 39.
+2. Refining the 76-row Flip/Lutz cluster (`r=2`, `t=100%`, effective events `{e2,e3,e4,e5,e8}`) produced Lutz 37 and Flip 39. The final Hasse graphs are non-linear: `e2` and the edge event (`e3` for Lutz, `e4` for Flip) both point to `e5`, followed by `e8`.
 
 The final map contains six clusters: Axel 40, Toeloop 44, Lutz 37, Flip 39, Loop 37, and Salchow 42.
 

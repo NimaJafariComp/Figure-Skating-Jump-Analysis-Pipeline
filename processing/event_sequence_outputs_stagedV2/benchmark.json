@@ -1,0 +1,5979 @@
+{
+  "inputs": [
+    "processing/event_sequence_outputs_stagedV2/summary.json"
+  ],
+  "expected_by_jump": {
+    "Toeloop": {
+      "toe_pick": "e5",
+      "direction": "e2",
+      "edge": "e3",
+      "landing": "e7"
+    },
+    "Flip": {
+      "toe_pick": "e5",
+      "direction": "e2",
+      "edge": "e4",
+      "landing": "e8"
+    },
+    "Lutz": {
+      "toe_pick": "e5",
+      "direction": "e2",
+      "edge": "e3",
+      "landing": "e8"
+    },
+    "Salchow": {
+      "toe_pick": "e6",
+      "direction": "e2",
+      "edge": "e4",
+      "landing": "e8"
+    },
+    "Loop": {
+      "toe_pick": "e6",
+      "direction": "e2",
+      "edge": "e3",
+      "landing": "e7"
+    },
+    "Axel": {
+      "toe_pick": "e6",
+      "direction": "e1",
+      "edge": "e3",
+      "landing": "e8"
+    }
+  },
+  "benchmark_options": {
+    "edge_only_for_flip_lutz": false
+  },
+  "results": {
+    "clip_count": 240,
+    "biomechanically_correct_count": 141,
+    "biomechanically_correct_accuracy": 0.5875,
+    "incorrect_or_missing_count": 99,
+    "component_accuracy": {
+      "toe_pick": 0.9791666666666666,
+      "direction": 0.9958333333333333,
+      "edge": 0.625,
+      "landing": 0.9791666666666666
+    },
+    "by_jump_type": {
+      "Axel": {
+        "count": 40,
+        "biomechanically_correct_count": 18,
+        "biomechanically_correct_accuracy": 0.45,
+        "component_accuracy": {
+          "toe_pick": 1.0,
+          "direction": 1.0,
+          "edge": 0.45,
+          "landing": 1.0
+        },
+        "edge_scored": true
+      },
+      "Flip": {
+        "count": 40,
+        "biomechanically_correct_count": 38,
+        "biomechanically_correct_accuracy": 0.95,
+        "component_accuracy": {
+          "toe_pick": 0.975,
+          "direction": 1.0,
+          "edge": 1.0,
+          "landing": 0.975
+        },
+        "edge_scored": true
+      },
+      "Loop": {
+        "count": 40,
+        "biomechanically_correct_count": 14,
+        "biomechanically_correct_accuracy": 0.35,
+        "component_accuracy": {
+          "toe_pick": 0.925,
+          "direction": 1.0,
+          "edge": 0.425,
+          "landing": 0.975
+        },
+        "edge_scored": true
+      },
+      "Lutz": {
+        "count": 40,
+        "biomechanically_correct_count": 35,
+        "biomechanically_correct_accuracy": 0.875,
+        "component_accuracy": {
+          "toe_pick": 0.975,
+          "direction": 0.975,
+          "edge": 0.95,
+          "landing": 0.95
+        },
+        "edge_scored": true
+      },
+      "Salchow": {
+        "count": 40,
+        "biomechanically_correct_count": 16,
+        "biomechanically_correct_accuracy": 0.4,
+        "component_accuracy": {
+          "toe_pick": 1.0,
+          "direction": 1.0,
+          "edge": 0.4,
+          "landing": 1.0
+        },
+        "edge_scored": true
+      },
+      "Toeloop": {
+        "count": 40,
+        "biomechanically_correct_count": 20,
+        "biomechanically_correct_accuracy": 0.5,
+        "component_accuracy": {
+          "toe_pick": 1.0,
+          "direction": 1.0,
+          "edge": 0.525,
+          "landing": 0.975
+        },
+        "edge_scored": true
+      }
+    },
+    "failures": [
+      {
+        "input": "/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new way/FS-Jump3D/json/Skater_A/Flip/Flip_3.json",
+        "jump_type": "Flip",
+        "ordered_event_ids": [
+          "e4",
+          "e2",
+          "e5",
+          "e7"
+        ],
+        "ordered_event_labels": [
+          "edge inside",
+          "backward jump",
+          "toe_pick yes",
+          "land same"
+        ],
+        "expected": {
+          "toe_pick": "e5",
+          "direction": "e2",
+          "edge": "e4",
+          "landing": "e8"
+        },
+        "predicted": {
+          "toe_pick": "e5",
+          "direction": "e2",
+          "edge": "e4",
+          "landing": "e7"
+        },
+        "component_matches": {
+          "toe_pick": true,
+          "direction": true,
+          "edge": true,
+          "landing": false
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "edge",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e4",
+          "e5",
+          "e8"
+        ],
+        "predicted_event_ids": [
+          "e2",
+          "e4",
+          "e5",
+          "e7"
+        ],
+        "missing_expected_event_ids": [
+          "e8"
+        ],
+        "unexpected_event_ids": [
+          "e7"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new way/FS-Jump3D/json/Skater_A/Loop/Loop_10.json",
+        "jump_type": "Loop",
+        "ordered_event_ids": [
+          "e4",
+          "e2",
+          "e6",
+          "e7"
+        ],
+        "ordered_event_labels": [
+          "edge inside",
+          "backward jump",
+          "toe_pick no",
+          "land same"
+        ],
+        "expected": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e7"
+        },
+        "predicted": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e4",
+          "landing": "e7"
+        },
+        "component_matches": {
+          "toe_pick": true,
+          "direction": true,
+          "edge": false,
+          "landing": true
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "edge",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e3",
+          "e6",
+          "e7"
+        ],
+        "predicted_event_ids": [
+          "e2",
+          "e4",
+          "e6",
+          "e7"
+        ],
+        "missing_expected_event_ids": [
+          "e3"
+        ],
+        "unexpected_event_ids": [
+          "e4"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new way/FS-Jump3D/json/Skater_A/Loop/Loop_1.json",
+        "jump_type": "Loop",
+        "ordered_event_ids": [
+          "e4",
+          "e2",
+          "e6",
+          "e7"
+        ],
+        "ordered_event_labels": [
+          "edge inside",
+          "backward jump",
+          "toe_pick no",
+          "land same"
+        ],
+        "expected": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e7"
+        },
+        "predicted": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e4",
+          "landing": "e7"
+        },
+        "component_matches": {
+          "toe_pick": true,
+          "direction": true,
+          "edge": false,
+          "landing": true
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "edge",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e3",
+          "e6",
+          "e7"
+        ],
+        "predicted_event_ids": [
+          "e2",
+          "e4",
+          "e6",
+          "e7"
+        ],
+        "missing_expected_event_ids": [
+          "e3"
+        ],
+        "unexpected_event_ids": [
+          "e4"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new way/FS-Jump3D/json/Skater_A/Loop/Loop_2.json",
+        "jump_type": "Loop",
+        "ordered_event_ids": [
+          "e2",
+          "e4",
+          "e6",
+          "e7"
+        ],
+        "ordered_event_labels": [
+          "backward jump",
+          "edge inside",
+          "toe_pick no",
+          "land same"
+        ],
+        "expected": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e7"
+        },
+        "predicted": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e4",
+          "landing": "e7"
+        },
+        "component_matches": {
+          "toe_pick": true,
+          "direction": true,
+          "edge": false,
+          "landing": true
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "edge",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e3",
+          "e6",
+          "e7"
+        ],
+        "predicted_event_ids": [
+          "e2",
+          "e4",
+          "e6",
+          "e7"
+        ],
+        "missing_expected_event_ids": [
+          "e3"
+        ],
+        "unexpected_event_ids": [
+          "e4"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new way/FS-Jump3D/json/Skater_A/Loop/Loop_3.json",
+        "jump_type": "Loop",
+        "ordered_event_ids": [
+          "e2",
+          "e4",
+          "e6",
+          "e7"
+        ],
+        "ordered_event_labels": [
+          "backward jump",
+          "edge inside",
+          "toe_pick no",
+          "land same"
+        ],
+        "expected": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e7"
+        },
+        "predicted": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e4",
+          "landing": "e7"
+        },
+        "component_matches": {
+          "toe_pick": true,
+          "direction": true,
+          "edge": false,
+          "landing": true
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "edge",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e3",
+          "e6",
+          "e7"
+        ],
+        "predicted_event_ids": [
+          "e2",
+          "e4",
+          "e6",
+          "e7"
+        ],
+        "missing_expected_event_ids": [
+          "e3"
+        ],
+        "unexpected_event_ids": [
+          "e4"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new way/FS-Jump3D/json/Skater_A/Loop/Loop_4.json",
+        "jump_type": "Loop",
+        "ordered_event_ids": [
+          "e2",
+          "e4",
+          "e6",
+          "e7"
+        ],
+        "ordered_event_labels": [
+          "backward jump",
+          "edge inside",
+          "toe_pick no",
+          "land same"
+        ],
+        "expected": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e7"
+        },
+        "predicted": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e4",
+          "landing": "e7"
+        },
+        "component_matches": {
+          "toe_pick": true,
+          "direction": true,
+          "edge": false,
+          "landing": true
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "edge",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e3",
+          "e6",
+          "e7"
+        ],
+        "predicted_event_ids": [
+          "e2",
+          "e4",
+          "e6",
+          "e7"
+        ],
+        "missing_expected_event_ids": [
+          "e3"
+        ],
+        "unexpected_event_ids": [
+          "e4"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new way/FS-Jump3D/json/Skater_A/Loop/Loop_5.json",
+        "jump_type": "Loop",
+        "ordered_event_ids": [
+          "e2",
+          "e4",
+          "e6",
+          "e7"
+        ],
+        "ordered_event_labels": [
+          "backward jump",
+          "edge inside",
+          "toe_pick no",
+          "land same"
+        ],
+        "expected": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e7"
+        },
+        "predicted": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e4",
+          "landing": "e7"
+        },
+        "component_matches": {
+          "toe_pick": true,
+          "direction": true,
+          "edge": false,
+          "landing": true
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "edge",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e3",
+          "e6",
+          "e7"
+        ],
+        "predicted_event_ids": [
+          "e2",
+          "e4",
+          "e6",
+          "e7"
+        ],
+        "missing_expected_event_ids": [
+          "e3"
+        ],
+        "unexpected_event_ids": [
+          "e4"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new way/FS-Jump3D/json/Skater_A/Loop/Loop_6.json",
+        "jump_type": "Loop",
+        "ordered_event_ids": [
+          "e4",
+          "e2",
+          "e6",
+          "e7"
+        ],
+        "ordered_event_labels": [
+          "edge inside",
+          "backward jump",
+          "toe_pick no",
+          "land same"
+        ],
+        "expected": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e7"
+        },
+        "predicted": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e4",
+          "landing": "e7"
+        },
+        "component_matches": {
+          "toe_pick": true,
+          "direction": true,
+          "edge": false,
+          "landing": true
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "edge",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e3",
+          "e6",
+          "e7"
+        ],
+        "predicted_event_ids": [
+          "e2",
+          "e4",
+          "e6",
+          "e7"
+        ],
+        "missing_expected_event_ids": [
+          "e3"
+        ],
+        "unexpected_event_ids": [
+          "e4"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new way/FS-Jump3D/json/Skater_A/Loop/Loop_7.json",
+        "jump_type": "Loop",
+        "ordered_event_ids": [
+          "e2",
+          "e4",
+          "e6",
+          "e7"
+        ],
+        "ordered_event_labels": [
+          "backward jump",
+          "edge inside",
+          "toe_pick no",
+          "land same"
+        ],
+        "expected": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e7"
+        },
+        "predicted": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e4",
+          "landing": "e7"
+        },
+        "component_matches": {
+          "toe_pick": true,
+          "direction": true,
+          "edge": false,
+          "landing": true
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "edge",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e3",
+          "e6",
+          "e7"
+        ],
+        "predicted_event_ids": [
+          "e2",
+          "e4",
+          "e6",
+          "e7"
+        ],
+        "missing_expected_event_ids": [
+          "e3"
+        ],
+        "unexpected_event_ids": [
+          "e4"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new way/FS-Jump3D/json/Skater_A/Loop/Loop_8.json",
+        "jump_type": "Loop",
+        "ordered_event_ids": [
+          "e2",
+          "e4",
+          "e6",
+          "e7"
+        ],
+        "ordered_event_labels": [
+          "backward jump",
+          "edge inside",
+          "toe_pick no",
+          "land same"
+        ],
+        "expected": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e7"
+        },
+        "predicted": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e4",
+          "landing": "e7"
+        },
+        "component_matches": {
+          "toe_pick": true,
+          "direction": true,
+          "edge": false,
+          "landing": true
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "edge",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e3",
+          "e6",
+          "e7"
+        ],
+        "predicted_event_ids": [
+          "e2",
+          "e4",
+          "e6",
+          "e7"
+        ],
+        "missing_expected_event_ids": [
+          "e3"
+        ],
+        "unexpected_event_ids": [
+          "e4"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new way/FS-Jump3D/json/Skater_A/Loop/Loop_9.json",
+        "jump_type": "Loop",
+        "ordered_event_ids": [
+          "e4",
+          "e2",
+          "e6",
+          "e7"
+        ],
+        "ordered_event_labels": [
+          "edge inside",
+          "backward jump",
+          "toe_pick no",
+          "land same"
+        ],
+        "expected": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e7"
+        },
+        "predicted": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e4",
+          "landing": "e7"
+        },
+        "component_matches": {
+          "toe_pick": true,
+          "direction": true,
+          "edge": false,
+          "landing": true
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "edge",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e3",
+          "e6",
+          "e7"
+        ],
+        "predicted_event_ids": [
+          "e2",
+          "e4",
+          "e6",
+          "e7"
+        ],
+        "missing_expected_event_ids": [
+          "e3"
+        ],
+        "unexpected_event_ids": [
+          "e4"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new way/FS-Jump3D/json/Skater_A/Salchow/Salchow_10.json",
+        "jump_type": "Salchow",
+        "ordered_event_ids": [
+          "e2",
+          "e3",
+          "e6",
+          "e8"
+        ],
+        "ordered_event_labels": [
+          "backward jump",
+          "takeoff edge out",
+          "toe_pick no",
+          "land diff"
+        ],
+        "expected": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e4",
+          "landing": "e8"
+        },
+        "predicted": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e8"
+        },
+        "component_matches": {
+          "toe_pick": true,
+          "direction": true,
+          "edge": false,
+          "landing": true
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "edge",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e4",
+          "e6",
+          "e8"
+        ],
+        "predicted_event_ids": [
+          "e2",
+          "e3",
+          "e6",
+          "e8"
+        ],
+        "missing_expected_event_ids": [
+          "e4"
+        ],
+        "unexpected_event_ids": [
+          "e3"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new way/FS-Jump3D/json/Skater_A/Salchow/Salchow_1.json",
+        "jump_type": "Salchow",
+        "ordered_event_ids": [
+          "e2",
+          "e3",
+          "e6",
+          "e8"
+        ],
+        "ordered_event_labels": [
+          "backward jump",
+          "takeoff edge out",
+          "toe_pick no",
+          "land diff"
+        ],
+        "expected": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e4",
+          "landing": "e8"
+        },
+        "predicted": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e8"
+        },
+        "component_matches": {
+          "toe_pick": true,
+          "direction": true,
+          "edge": false,
+          "landing": true
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "edge",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e4",
+          "e6",
+          "e8"
+        ],
+        "predicted_event_ids": [
+          "e2",
+          "e3",
+          "e6",
+          "e8"
+        ],
+        "missing_expected_event_ids": [
+          "e4"
+        ],
+        "unexpected_event_ids": [
+          "e3"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new way/FS-Jump3D/json/Skater_A/Salchow/Salchow_2.json",
+        "jump_type": "Salchow",
+        "ordered_event_ids": [
+          "e3",
+          "e2",
+          "e6",
+          "e8"
+        ],
+        "ordered_event_labels": [
+          "takeoff edge out",
+          "backward jump",
+          "toe_pick no",
+          "land diff"
+        ],
+        "expected": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e4",
+          "landing": "e8"
+        },
+        "predicted": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e8"
+        },
+        "component_matches": {
+          "toe_pick": true,
+          "direction": true,
+          "edge": false,
+          "landing": true
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "edge",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e4",
+          "e6",
+          "e8"
+        ],
+        "predicted_event_ids": [
+          "e2",
+          "e3",
+          "e6",
+          "e8"
+        ],
+        "missing_expected_event_ids": [
+          "e4"
+        ],
+        "unexpected_event_ids": [
+          "e3"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new way/FS-Jump3D/json/Skater_A/Salchow/Salchow_6.json",
+        "jump_type": "Salchow",
+        "ordered_event_ids": [
+          "e2",
+          "e3",
+          "e6",
+          "e8"
+        ],
+        "ordered_event_labels": [
+          "backward jump",
+          "takeoff edge out",
+          "toe_pick no",
+          "land diff"
+        ],
+        "expected": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e4",
+          "landing": "e8"
+        },
+        "predicted": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e8"
+        },
+        "component_matches": {
+          "toe_pick": true,
+          "direction": true,
+          "edge": false,
+          "landing": true
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "edge",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e4",
+          "e6",
+          "e8"
+        ],
+        "predicted_event_ids": [
+          "e2",
+          "e3",
+          "e6",
+          "e8"
+        ],
+        "missing_expected_event_ids": [
+          "e4"
+        ],
+        "unexpected_event_ids": [
+          "e3"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new way/FS-Jump3D/json/Skater_A/Salchow/Salchow_7.json",
+        "jump_type": "Salchow",
+        "ordered_event_ids": [
+          "e3",
+          "e2",
+          "e6",
+          "e8"
+        ],
+        "ordered_event_labels": [
+          "takeoff edge out",
+          "backward jump",
+          "toe_pick no",
+          "land diff"
+        ],
+        "expected": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e4",
+          "landing": "e8"
+        },
+        "predicted": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e8"
+        },
+        "component_matches": {
+          "toe_pick": true,
+          "direction": true,
+          "edge": false,
+          "landing": true
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "edge",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e4",
+          "e6",
+          "e8"
+        ],
+        "predicted_event_ids": [
+          "e2",
+          "e3",
+          "e6",
+          "e8"
+        ],
+        "missing_expected_event_ids": [
+          "e4"
+        ],
+        "unexpected_event_ids": [
+          "e3"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new way/FS-Jump3D/json/Skater_A/Salchow/Salchow_9.json",
+        "jump_type": "Salchow",
+        "ordered_event_ids": [
+          "e2",
+          "e3",
+          "e6",
+          "e8"
+        ],
+        "ordered_event_labels": [
+          "backward jump",
+          "takeoff edge out",
+          "toe_pick no",
+          "land diff"
+        ],
+        "expected": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e4",
+          "landing": "e8"
+        },
+        "predicted": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e8"
+        },
+        "component_matches": {
+          "toe_pick": true,
+          "direction": true,
+          "edge": false,
+          "landing": true
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "edge",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e4",
+          "e6",
+          "e8"
+        ],
+        "predicted_event_ids": [
+          "e2",
+          "e3",
+          "e6",
+          "e8"
+        ],
+        "missing_expected_event_ids": [
+          "e4"
+        ],
+        "unexpected_event_ids": [
+          "e3"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new way/FS-Jump3D/json/Skater_A/Toeloop/Toeloop_3.json",
+        "jump_type": "Toeloop",
+        "ordered_event_ids": [
+          "e4",
+          "e2",
+          "e5",
+          "e7"
+        ],
+        "ordered_event_labels": [
+          "edge inside",
+          "backward jump",
+          "toe_pick yes",
+          "land same"
+        ],
+        "expected": {
+          "toe_pick": "e5",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e7"
+        },
+        "predicted": {
+          "toe_pick": "e5",
+          "direction": "e2",
+          "edge": "e4",
+          "landing": "e7"
+        },
+        "component_matches": {
+          "toe_pick": true,
+          "direction": true,
+          "edge": false,
+          "landing": true
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "edge",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e3",
+          "e5",
+          "e7"
+        ],
+        "predicted_event_ids": [
+          "e2",
+          "e4",
+          "e5",
+          "e7"
+        ],
+        "missing_expected_event_ids": [
+          "e3"
+        ],
+        "unexpected_event_ids": [
+          "e4"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new way/FS-Jump3D/json/Skater_B/Axel/Axel_2.json",
+        "jump_type": "Axel",
+        "ordered_event_ids": [
+          "e4",
+          "e1",
+          "e6",
+          "e8"
+        ],
+        "ordered_event_labels": [
+          "edge inside",
+          "forward jump",
+          "toe_pick no",
+          "land diff"
+        ],
+        "expected": {
+          "toe_pick": "e6",
+          "direction": "e1",
+          "edge": "e3",
+          "landing": "e8"
+        },
+        "predicted": {
+          "toe_pick": "e6",
+          "direction": "e1",
+          "edge": "e4",
+          "landing": "e8"
+        },
+        "component_matches": {
+          "toe_pick": true,
+          "direction": true,
+          "edge": false,
+          "landing": true
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "edge",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e1",
+          "e3",
+          "e6",
+          "e8"
+        ],
+        "predicted_event_ids": [
+          "e1",
+          "e4",
+          "e6",
+          "e8"
+        ],
+        "missing_expected_event_ids": [
+          "e3"
+        ],
+        "unexpected_event_ids": [
+          "e4"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new way/FS-Jump3D/json/Skater_B/Axel/Axel_3.json",
+        "jump_type": "Axel",
+        "ordered_event_ids": [
+          "e4",
+          "e1",
+          "e6",
+          "e8"
+        ],
+        "ordered_event_labels": [
+          "edge inside",
+          "forward jump",
+          "toe_pick no",
+          "land diff"
+        ],
+        "expected": {
+          "toe_pick": "e6",
+          "direction": "e1",
+          "edge": "e3",
+          "landing": "e8"
+        },
+        "predicted": {
+          "toe_pick": "e6",
+          "direction": "e1",
+          "edge": "e4",
+          "landing": "e8"
+        },
+        "component_matches": {
+          "toe_pick": true,
+          "direction": true,
+          "edge": false,
+          "landing": true
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "edge",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e1",
+          "e3",
+          "e6",
+          "e8"
+        ],
+        "predicted_event_ids": [
+          "e1",
+          "e4",
+          "e6",
+          "e8"
+        ],
+        "missing_expected_event_ids": [
+          "e3"
+        ],
+        "unexpected_event_ids": [
+          "e4"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new way/FS-Jump3D/json/Skater_B/Flip/Flip_6.json",
+        "jump_type": "Flip",
+        "ordered_event_ids": [
+          "e2",
+          "e4",
+          "e6",
+          "e8"
+        ],
+        "ordered_event_labels": [
+          "backward jump",
+          "edge inside",
+          "toe_pick no",
+          "land diff"
+        ],
+        "expected": {
+          "toe_pick": "e5",
+          "direction": "e2",
+          "edge": "e4",
+          "landing": "e8"
+        },
+        "predicted": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e4",
+          "landing": "e8"
+        },
+        "component_matches": {
+          "toe_pick": false,
+          "direction": true,
+          "edge": true,
+          "landing": true
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "edge",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e4",
+          "e5",
+          "e8"
+        ],
+        "predicted_event_ids": [
+          "e2",
+          "e4",
+          "e6",
+          "e8"
+        ],
+        "missing_expected_event_ids": [
+          "e5"
+        ],
+        "unexpected_event_ids": [
+          "e6"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new way/FS-Jump3D/json/Skater_B/Loop/Loop_10.json",
+        "jump_type": "Loop",
+        "ordered_event_ids": [
+          "e4",
+          "e2",
+          "e6",
+          "e7"
+        ],
+        "ordered_event_labels": [
+          "edge inside",
+          "backward jump",
+          "toe_pick no",
+          "land same"
+        ],
+        "expected": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e7"
+        },
+        "predicted": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e4",
+          "landing": "e7"
+        },
+        "component_matches": {
+          "toe_pick": true,
+          "direction": true,
+          "edge": false,
+          "landing": true
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "edge",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e3",
+          "e6",
+          "e7"
+        ],
+        "predicted_event_ids": [
+          "e2",
+          "e4",
+          "e6",
+          "e7"
+        ],
+        "missing_expected_event_ids": [
+          "e3"
+        ],
+        "unexpected_event_ids": [
+          "e4"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new way/FS-Jump3D/json/Skater_B/Loop/Loop_1.json",
+        "jump_type": "Loop",
+        "ordered_event_ids": [
+          "e4",
+          "e2",
+          "e6",
+          "e7"
+        ],
+        "ordered_event_labels": [
+          "edge inside",
+          "backward jump",
+          "toe_pick no",
+          "land same"
+        ],
+        "expected": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e7"
+        },
+        "predicted": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e4",
+          "landing": "e7"
+        },
+        "component_matches": {
+          "toe_pick": true,
+          "direction": true,
+          "edge": false,
+          "landing": true
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "edge",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e3",
+          "e6",
+          "e7"
+        ],
+        "predicted_event_ids": [
+          "e2",
+          "e4",
+          "e6",
+          "e7"
+        ],
+        "missing_expected_event_ids": [
+          "e3"
+        ],
+        "unexpected_event_ids": [
+          "e4"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new way/FS-Jump3D/json/Skater_B/Loop/Loop_6.json",
+        "jump_type": "Loop",
+        "ordered_event_ids": [
+          "e3",
+          "e2",
+          "e5",
+          "e7"
+        ],
+        "ordered_event_labels": [
+          "takeoff edge out",
+          "backward jump",
+          "toe_pick yes",
+          "land same"
+        ],
+        "expected": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e7"
+        },
+        "predicted": {
+          "toe_pick": "e5",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e7"
+        },
+        "component_matches": {
+          "toe_pick": false,
+          "direction": true,
+          "edge": true,
+          "landing": true
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "edge",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e3",
+          "e6",
+          "e7"
+        ],
+        "predicted_event_ids": [
+          "e2",
+          "e3",
+          "e5",
+          "e7"
+        ],
+        "missing_expected_event_ids": [
+          "e6"
+        ],
+        "unexpected_event_ids": [
+          "e5"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new way/FS-Jump3D/json/Skater_B/Loop/Loop_9.json",
+        "jump_type": "Loop",
+        "ordered_event_ids": [
+          "e2",
+          "e4",
+          "e6",
+          "e7"
+        ],
+        "ordered_event_labels": [
+          "backward jump",
+          "edge inside",
+          "toe_pick no",
+          "land same"
+        ],
+        "expected": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e7"
+        },
+        "predicted": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e4",
+          "landing": "e7"
+        },
+        "component_matches": {
+          "toe_pick": true,
+          "direction": true,
+          "edge": false,
+          "landing": true
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "edge",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e3",
+          "e6",
+          "e7"
+        ],
+        "predicted_event_ids": [
+          "e2",
+          "e4",
+          "e6",
+          "e7"
+        ],
+        "missing_expected_event_ids": [
+          "e3"
+        ],
+        "unexpected_event_ids": [
+          "e4"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new way/FS-Jump3D/json/Skater_B/Lutz/Lutz_1.json",
+        "jump_type": "Lutz",
+        "ordered_event_ids": [
+          "e2",
+          "e4",
+          "e6",
+          "e8"
+        ],
+        "ordered_event_labels": [
+          "backward jump",
+          "edge inside",
+          "toe_pick no",
+          "land diff"
+        ],
+        "expected": {
+          "toe_pick": "e5",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e8"
+        },
+        "predicted": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e4",
+          "landing": "e8"
+        },
+        "component_matches": {
+          "toe_pick": false,
+          "direction": true,
+          "edge": false,
+          "landing": true
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "edge",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e3",
+          "e5",
+          "e8"
+        ],
+        "predicted_event_ids": [
+          "e2",
+          "e4",
+          "e6",
+          "e8"
+        ],
+        "missing_expected_event_ids": [
+          "e3",
+          "e5"
+        ],
+        "unexpected_event_ids": [
+          "e4",
+          "e6"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new way/FS-Jump3D/json/Skater_B/Lutz/Lutz_6.json",
+        "jump_type": "Lutz",
+        "ordered_event_ids": [
+          "e1",
+          "e3",
+          "e5",
+          "e8"
+        ],
+        "ordered_event_labels": [
+          "forward jump",
+          "takeoff edge out",
+          "toe_pick yes",
+          "land diff"
+        ],
+        "expected": {
+          "toe_pick": "e5",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e8"
+        },
+        "predicted": {
+          "toe_pick": "e5",
+          "direction": "e1",
+          "edge": "e3",
+          "landing": "e8"
+        },
+        "component_matches": {
+          "toe_pick": true,
+          "direction": false,
+          "edge": true,
+          "landing": true
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "edge",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e3",
+          "e5",
+          "e8"
+        ],
+        "predicted_event_ids": [
+          "e1",
+          "e3",
+          "e5",
+          "e8"
+        ],
+        "missing_expected_event_ids": [
+          "e2"
+        ],
+        "unexpected_event_ids": [
+          "e1"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new way/FS-Jump3D/json/Skater_B/Salchow/Salchow_10.json",
+        "jump_type": "Salchow",
+        "ordered_event_ids": [
+          "e3",
+          "e2",
+          "e6",
+          "e8"
+        ],
+        "ordered_event_labels": [
+          "takeoff edge out",
+          "backward jump",
+          "toe_pick no",
+          "land diff"
+        ],
+        "expected": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e4",
+          "landing": "e8"
+        },
+        "predicted": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e8"
+        },
+        "component_matches": {
+          "toe_pick": true,
+          "direction": true,
+          "edge": false,
+          "landing": true
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "edge",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e4",
+          "e6",
+          "e8"
+        ],
+        "predicted_event_ids": [
+          "e2",
+          "e3",
+          "e6",
+          "e8"
+        ],
+        "missing_expected_event_ids": [
+          "e4"
+        ],
+        "unexpected_event_ids": [
+          "e3"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new way/FS-Jump3D/json/Skater_B/Salchow/Salchow_1.json",
+        "jump_type": "Salchow",
+        "ordered_event_ids": [
+          "e3",
+          "e2",
+          "e6",
+          "e8"
+        ],
+        "ordered_event_labels": [
+          "takeoff edge out",
+          "backward jump",
+          "toe_pick no",
+          "land diff"
+        ],
+        "expected": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e4",
+          "landing": "e8"
+        },
+        "predicted": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e8"
+        },
+        "component_matches": {
+          "toe_pick": true,
+          "direction": true,
+          "edge": false,
+          "landing": true
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "edge",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e4",
+          "e6",
+          "e8"
+        ],
+        "predicted_event_ids": [
+          "e2",
+          "e3",
+          "e6",
+          "e8"
+        ],
+        "missing_expected_event_ids": [
+          "e4"
+        ],
+        "unexpected_event_ids": [
+          "e3"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new way/FS-Jump3D/json/Skater_B/Salchow/Salchow_2.json",
+        "jump_type": "Salchow",
+        "ordered_event_ids": [
+          "e2",
+          "e3",
+          "e6",
+          "e8"
+        ],
+        "ordered_event_labels": [
+          "backward jump",
+          "takeoff edge out",
+          "toe_pick no",
+          "land diff"
+        ],
+        "expected": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e4",
+          "landing": "e8"
+        },
+        "predicted": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e8"
+        },
+        "component_matches": {
+          "toe_pick": true,
+          "direction": true,
+          "edge": false,
+          "landing": true
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "edge",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e4",
+          "e6",
+          "e8"
+        ],
+        "predicted_event_ids": [
+          "e2",
+          "e3",
+          "e6",
+          "e8"
+        ],
+        "missing_expected_event_ids": [
+          "e4"
+        ],
+        "unexpected_event_ids": [
+          "e3"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new way/FS-Jump3D/json/Skater_B/Salchow/Salchow_3.json",
+        "jump_type": "Salchow",
+        "ordered_event_ids": [
+          "e3",
+          "e2",
+          "e6",
+          "e8"
+        ],
+        "ordered_event_labels": [
+          "takeoff edge out",
+          "backward jump",
+          "toe_pick no",
+          "land diff"
+        ],
+        "expected": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e4",
+          "landing": "e8"
+        },
+        "predicted": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e8"
+        },
+        "component_matches": {
+          "toe_pick": true,
+          "direction": true,
+          "edge": false,
+          "landing": true
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "edge",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e4",
+          "e6",
+          "e8"
+        ],
+        "predicted_event_ids": [
+          "e2",
+          "e3",
+          "e6",
+          "e8"
+        ],
+        "missing_expected_event_ids": [
+          "e4"
+        ],
+        "unexpected_event_ids": [
+          "e3"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new way/FS-Jump3D/json/Skater_B/Salchow/Salchow_5.json",
+        "jump_type": "Salchow",
+        "ordered_event_ids": [
+          "e2",
+          "e3",
+          "e6",
+          "e8"
+        ],
+        "ordered_event_labels": [
+          "backward jump",
+          "takeoff edge out",
+          "toe_pick no",
+          "land diff"
+        ],
+        "expected": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e4",
+          "landing": "e8"
+        },
+        "predicted": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e8"
+        },
+        "component_matches": {
+          "toe_pick": true,
+          "direction": true,
+          "edge": false,
+          "landing": true
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "edge",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e4",
+          "e6",
+          "e8"
+        ],
+        "predicted_event_ids": [
+          "e2",
+          "e3",
+          "e6",
+          "e8"
+        ],
+        "missing_expected_event_ids": [
+          "e4"
+        ],
+        "unexpected_event_ids": [
+          "e3"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new way/FS-Jump3D/json/Skater_B/Salchow/Salchow_6.json",
+        "jump_type": "Salchow",
+        "ordered_event_ids": [
+          "e3",
+          "e2",
+          "e6",
+          "e8"
+        ],
+        "ordered_event_labels": [
+          "takeoff edge out",
+          "backward jump",
+          "toe_pick no",
+          "land diff"
+        ],
+        "expected": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e4",
+          "landing": "e8"
+        },
+        "predicted": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e8"
+        },
+        "component_matches": {
+          "toe_pick": true,
+          "direction": true,
+          "edge": false,
+          "landing": true
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "edge",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e4",
+          "e6",
+          "e8"
+        ],
+        "predicted_event_ids": [
+          "e2",
+          "e3",
+          "e6",
+          "e8"
+        ],
+        "missing_expected_event_ids": [
+          "e4"
+        ],
+        "unexpected_event_ids": [
+          "e3"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new way/FS-Jump3D/json/Skater_B/Salchow/Salchow_7.json",
+        "jump_type": "Salchow",
+        "ordered_event_ids": [
+          "e2",
+          "e3",
+          "e6",
+          "e8"
+        ],
+        "ordered_event_labels": [
+          "backward jump",
+          "takeoff edge out",
+          "toe_pick no",
+          "land diff"
+        ],
+        "expected": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e4",
+          "landing": "e8"
+        },
+        "predicted": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e8"
+        },
+        "component_matches": {
+          "toe_pick": true,
+          "direction": true,
+          "edge": false,
+          "landing": true
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "edge",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e4",
+          "e6",
+          "e8"
+        ],
+        "predicted_event_ids": [
+          "e2",
+          "e3",
+          "e6",
+          "e8"
+        ],
+        "missing_expected_event_ids": [
+          "e4"
+        ],
+        "unexpected_event_ids": [
+          "e3"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new way/FS-Jump3D/json/Skater_B/Salchow/Salchow_8.json",
+        "jump_type": "Salchow",
+        "ordered_event_ids": [
+          "e3",
+          "e2",
+          "e6",
+          "e8"
+        ],
+        "ordered_event_labels": [
+          "takeoff edge out",
+          "backward jump",
+          "toe_pick no",
+          "land diff"
+        ],
+        "expected": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e4",
+          "landing": "e8"
+        },
+        "predicted": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e8"
+        },
+        "component_matches": {
+          "toe_pick": true,
+          "direction": true,
+          "edge": false,
+          "landing": true
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "edge",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e4",
+          "e6",
+          "e8"
+        ],
+        "predicted_event_ids": [
+          "e2",
+          "e3",
+          "e6",
+          "e8"
+        ],
+        "missing_expected_event_ids": [
+          "e4"
+        ],
+        "unexpected_event_ids": [
+          "e3"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new way/FS-Jump3D/json/Skater_B/Salchow/Salchow_9.json",
+        "jump_type": "Salchow",
+        "ordered_event_ids": [
+          "e2",
+          "e3",
+          "e6",
+          "e8"
+        ],
+        "ordered_event_labels": [
+          "backward jump",
+          "takeoff edge out",
+          "toe_pick no",
+          "land diff"
+        ],
+        "expected": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e4",
+          "landing": "e8"
+        },
+        "predicted": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e8"
+        },
+        "component_matches": {
+          "toe_pick": true,
+          "direction": true,
+          "edge": false,
+          "landing": true
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "edge",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e4",
+          "e6",
+          "e8"
+        ],
+        "predicted_event_ids": [
+          "e2",
+          "e3",
+          "e6",
+          "e8"
+        ],
+        "missing_expected_event_ids": [
+          "e4"
+        ],
+        "unexpected_event_ids": [
+          "e3"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new way/FS-Jump3D/json/Skater_B/Toeloop/Toeloop_8.json",
+        "jump_type": "Toeloop",
+        "ordered_event_ids": [
+          "e2",
+          "e3",
+          "e5",
+          "e8"
+        ],
+        "ordered_event_labels": [
+          "backward jump",
+          "takeoff edge out",
+          "toe_pick yes",
+          "land diff"
+        ],
+        "expected": {
+          "toe_pick": "e5",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e7"
+        },
+        "predicted": {
+          "toe_pick": "e5",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e8"
+        },
+        "component_matches": {
+          "toe_pick": true,
+          "direction": true,
+          "edge": true,
+          "landing": false
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "edge",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e3",
+          "e5",
+          "e7"
+        ],
+        "predicted_event_ids": [
+          "e2",
+          "e3",
+          "e5",
+          "e8"
+        ],
+        "missing_expected_event_ids": [
+          "e7"
+        ],
+        "unexpected_event_ids": [
+          "e8"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new way/FS-Jump3D/json/Skater_C/Axel/Axel_10.json",
+        "jump_type": "Axel",
+        "ordered_event_ids": [
+          "e1",
+          "e4",
+          "e6",
+          "e8"
+        ],
+        "ordered_event_labels": [
+          "forward jump",
+          "edge inside",
+          "toe_pick no",
+          "land diff"
+        ],
+        "expected": {
+          "toe_pick": "e6",
+          "direction": "e1",
+          "edge": "e3",
+          "landing": "e8"
+        },
+        "predicted": {
+          "toe_pick": "e6",
+          "direction": "e1",
+          "edge": "e4",
+          "landing": "e8"
+        },
+        "component_matches": {
+          "toe_pick": true,
+          "direction": true,
+          "edge": false,
+          "landing": true
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "edge",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e1",
+          "e3",
+          "e6",
+          "e8"
+        ],
+        "predicted_event_ids": [
+          "e1",
+          "e4",
+          "e6",
+          "e8"
+        ],
+        "missing_expected_event_ids": [
+          "e3"
+        ],
+        "unexpected_event_ids": [
+          "e4"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new way/FS-Jump3D/json/Skater_C/Axel/Axel_1.json",
+        "jump_type": "Axel",
+        "ordered_event_ids": [
+          "e1",
+          "e4",
+          "e6",
+          "e8"
+        ],
+        "ordered_event_labels": [
+          "forward jump",
+          "edge inside",
+          "toe_pick no",
+          "land diff"
+        ],
+        "expected": {
+          "toe_pick": "e6",
+          "direction": "e1",
+          "edge": "e3",
+          "landing": "e8"
+        },
+        "predicted": {
+          "toe_pick": "e6",
+          "direction": "e1",
+          "edge": "e4",
+          "landing": "e8"
+        },
+        "component_matches": {
+          "toe_pick": true,
+          "direction": true,
+          "edge": false,
+          "landing": true
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "edge",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e1",
+          "e3",
+          "e6",
+          "e8"
+        ],
+        "predicted_event_ids": [
+          "e1",
+          "e4",
+          "e6",
+          "e8"
+        ],
+        "missing_expected_event_ids": [
+          "e3"
+        ],
+        "unexpected_event_ids": [
+          "e4"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new way/FS-Jump3D/json/Skater_C/Axel/Axel_2.json",
+        "jump_type": "Axel",
+        "ordered_event_ids": [
+          "e1",
+          "e4",
+          "e6",
+          "e8"
+        ],
+        "ordered_event_labels": [
+          "forward jump",
+          "edge inside",
+          "toe_pick no",
+          "land diff"
+        ],
+        "expected": {
+          "toe_pick": "e6",
+          "direction": "e1",
+          "edge": "e3",
+          "landing": "e8"
+        },
+        "predicted": {
+          "toe_pick": "e6",
+          "direction": "e1",
+          "edge": "e4",
+          "landing": "e8"
+        },
+        "component_matches": {
+          "toe_pick": true,
+          "direction": true,
+          "edge": false,
+          "landing": true
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "edge",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e1",
+          "e3",
+          "e6",
+          "e8"
+        ],
+        "predicted_event_ids": [
+          "e1",
+          "e4",
+          "e6",
+          "e8"
+        ],
+        "missing_expected_event_ids": [
+          "e3"
+        ],
+        "unexpected_event_ids": [
+          "e4"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new way/FS-Jump3D/json/Skater_C/Axel/Axel_3.json",
+        "jump_type": "Axel",
+        "ordered_event_ids": [
+          "e4",
+          "e1",
+          "e6",
+          "e8"
+        ],
+        "ordered_event_labels": [
+          "edge inside",
+          "forward jump",
+          "toe_pick no",
+          "land diff"
+        ],
+        "expected": {
+          "toe_pick": "e6",
+          "direction": "e1",
+          "edge": "e3",
+          "landing": "e8"
+        },
+        "predicted": {
+          "toe_pick": "e6",
+          "direction": "e1",
+          "edge": "e4",
+          "landing": "e8"
+        },
+        "component_matches": {
+          "toe_pick": true,
+          "direction": true,
+          "edge": false,
+          "landing": true
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "edge",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e1",
+          "e3",
+          "e6",
+          "e8"
+        ],
+        "predicted_event_ids": [
+          "e1",
+          "e4",
+          "e6",
+          "e8"
+        ],
+        "missing_expected_event_ids": [
+          "e3"
+        ],
+        "unexpected_event_ids": [
+          "e4"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new way/FS-Jump3D/json/Skater_C/Axel/Axel_4.json",
+        "jump_type": "Axel",
+        "ordered_event_ids": [
+          "e1",
+          "e4",
+          "e6",
+          "e8"
+        ],
+        "ordered_event_labels": [
+          "forward jump",
+          "edge inside",
+          "toe_pick no",
+          "land diff"
+        ],
+        "expected": {
+          "toe_pick": "e6",
+          "direction": "e1",
+          "edge": "e3",
+          "landing": "e8"
+        },
+        "predicted": {
+          "toe_pick": "e6",
+          "direction": "e1",
+          "edge": "e4",
+          "landing": "e8"
+        },
+        "component_matches": {
+          "toe_pick": true,
+          "direction": true,
+          "edge": false,
+          "landing": true
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "edge",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e1",
+          "e3",
+          "e6",
+          "e8"
+        ],
+        "predicted_event_ids": [
+          "e1",
+          "e4",
+          "e6",
+          "e8"
+        ],
+        "missing_expected_event_ids": [
+          "e3"
+        ],
+        "unexpected_event_ids": [
+          "e4"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new way/FS-Jump3D/json/Skater_C/Axel/Axel_5.json",
+        "jump_type": "Axel",
+        "ordered_event_ids": [
+          "e1",
+          "e4",
+          "e6",
+          "e8"
+        ],
+        "ordered_event_labels": [
+          "forward jump",
+          "edge inside",
+          "toe_pick no",
+          "land diff"
+        ],
+        "expected": {
+          "toe_pick": "e6",
+          "direction": "e1",
+          "edge": "e3",
+          "landing": "e8"
+        },
+        "predicted": {
+          "toe_pick": "e6",
+          "direction": "e1",
+          "edge": "e4",
+          "landing": "e8"
+        },
+        "component_matches": {
+          "toe_pick": true,
+          "direction": true,
+          "edge": false,
+          "landing": true
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "edge",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e1",
+          "e3",
+          "e6",
+          "e8"
+        ],
+        "predicted_event_ids": [
+          "e1",
+          "e4",
+          "e6",
+          "e8"
+        ],
+        "missing_expected_event_ids": [
+          "e3"
+        ],
+        "unexpected_event_ids": [
+          "e4"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new way/FS-Jump3D/json/Skater_C/Axel/Axel_6.json",
+        "jump_type": "Axel",
+        "ordered_event_ids": [
+          "e4",
+          "e1",
+          "e6",
+          "e8"
+        ],
+        "ordered_event_labels": [
+          "edge inside",
+          "forward jump",
+          "toe_pick no",
+          "land diff"
+        ],
+        "expected": {
+          "toe_pick": "e6",
+          "direction": "e1",
+          "edge": "e3",
+          "landing": "e8"
+        },
+        "predicted": {
+          "toe_pick": "e6",
+          "direction": "e1",
+          "edge": "e4",
+          "landing": "e8"
+        },
+        "component_matches": {
+          "toe_pick": true,
+          "direction": true,
+          "edge": false,
+          "landing": true
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "edge",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e1",
+          "e3",
+          "e6",
+          "e8"
+        ],
+        "predicted_event_ids": [
+          "e1",
+          "e4",
+          "e6",
+          "e8"
+        ],
+        "missing_expected_event_ids": [
+          "e3"
+        ],
+        "unexpected_event_ids": [
+          "e4"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new way/FS-Jump3D/json/Skater_C/Axel/Axel_7.json",
+        "jump_type": "Axel",
+        "ordered_event_ids": [
+          "e1",
+          "e4",
+          "e6",
+          "e8"
+        ],
+        "ordered_event_labels": [
+          "forward jump",
+          "edge inside",
+          "toe_pick no",
+          "land diff"
+        ],
+        "expected": {
+          "toe_pick": "e6",
+          "direction": "e1",
+          "edge": "e3",
+          "landing": "e8"
+        },
+        "predicted": {
+          "toe_pick": "e6",
+          "direction": "e1",
+          "edge": "e4",
+          "landing": "e8"
+        },
+        "component_matches": {
+          "toe_pick": true,
+          "direction": true,
+          "edge": false,
+          "landing": true
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "edge",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e1",
+          "e3",
+          "e6",
+          "e8"
+        ],
+        "predicted_event_ids": [
+          "e1",
+          "e4",
+          "e6",
+          "e8"
+        ],
+        "missing_expected_event_ids": [
+          "e3"
+        ],
+        "unexpected_event_ids": [
+          "e4"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new way/FS-Jump3D/json/Skater_C/Axel/Axel_8.json",
+        "jump_type": "Axel",
+        "ordered_event_ids": [
+          "e1",
+          "e4",
+          "e6",
+          "e8"
+        ],
+        "ordered_event_labels": [
+          "forward jump",
+          "edge inside",
+          "toe_pick no",
+          "land diff"
+        ],
+        "expected": {
+          "toe_pick": "e6",
+          "direction": "e1",
+          "edge": "e3",
+          "landing": "e8"
+        },
+        "predicted": {
+          "toe_pick": "e6",
+          "direction": "e1",
+          "edge": "e4",
+          "landing": "e8"
+        },
+        "component_matches": {
+          "toe_pick": true,
+          "direction": true,
+          "edge": false,
+          "landing": true
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "edge",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e1",
+          "e3",
+          "e6",
+          "e8"
+        ],
+        "predicted_event_ids": [
+          "e1",
+          "e4",
+          "e6",
+          "e8"
+        ],
+        "missing_expected_event_ids": [
+          "e3"
+        ],
+        "unexpected_event_ids": [
+          "e4"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new way/FS-Jump3D/json/Skater_C/Axel/Axel_9.json",
+        "jump_type": "Axel",
+        "ordered_event_ids": [
+          "e1",
+          "e4",
+          "e6",
+          "e8"
+        ],
+        "ordered_event_labels": [
+          "forward jump",
+          "edge inside",
+          "toe_pick no",
+          "land diff"
+        ],
+        "expected": {
+          "toe_pick": "e6",
+          "direction": "e1",
+          "edge": "e3",
+          "landing": "e8"
+        },
+        "predicted": {
+          "toe_pick": "e6",
+          "direction": "e1",
+          "edge": "e4",
+          "landing": "e8"
+        },
+        "component_matches": {
+          "toe_pick": true,
+          "direction": true,
+          "edge": false,
+          "landing": true
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "edge",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e1",
+          "e3",
+          "e6",
+          "e8"
+        ],
+        "predicted_event_ids": [
+          "e1",
+          "e4",
+          "e6",
+          "e8"
+        ],
+        "missing_expected_event_ids": [
+          "e3"
+        ],
+        "unexpected_event_ids": [
+          "e4"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new way/FS-Jump3D/json/Skater_C/Loop/Loop_6.json",
+        "jump_type": "Loop",
+        "ordered_event_ids": [
+          "e2",
+          "e3",
+          "e5",
+          "e7"
+        ],
+        "ordered_event_labels": [
+          "backward jump",
+          "takeoff edge out",
+          "toe_pick yes",
+          "land same"
+        ],
+        "expected": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e7"
+        },
+        "predicted": {
+          "toe_pick": "e5",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e7"
+        },
+        "component_matches": {
+          "toe_pick": false,
+          "direction": true,
+          "edge": true,
+          "landing": true
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "edge",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e3",
+          "e6",
+          "e7"
+        ],
+        "predicted_event_ids": [
+          "e2",
+          "e3",
+          "e5",
+          "e7"
+        ],
+        "missing_expected_event_ids": [
+          "e6"
+        ],
+        "unexpected_event_ids": [
+          "e5"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new way/FS-Jump3D/json/Skater_C/Loop/Loop_8.json",
+        "jump_type": "Loop",
+        "ordered_event_ids": [
+          "e2",
+          "e3",
+          "e5",
+          "e8"
+        ],
+        "ordered_event_labels": [
+          "backward jump",
+          "takeoff edge out",
+          "toe_pick yes",
+          "land diff"
+        ],
+        "expected": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e7"
+        },
+        "predicted": {
+          "toe_pick": "e5",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e8"
+        },
+        "component_matches": {
+          "toe_pick": false,
+          "direction": true,
+          "edge": true,
+          "landing": false
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "edge",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e3",
+          "e6",
+          "e7"
+        ],
+        "predicted_event_ids": [
+          "e2",
+          "e3",
+          "e5",
+          "e8"
+        ],
+        "missing_expected_event_ids": [
+          "e6",
+          "e7"
+        ],
+        "unexpected_event_ids": [
+          "e5",
+          "e8"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new way/FS-Jump3D/json/Skater_C/Lutz/Lutz_9.json",
+        "jump_type": "Lutz",
+        "ordered_event_ids": [
+          "e4",
+          "e2",
+          "e5",
+          "e8"
+        ],
+        "ordered_event_labels": [
+          "edge inside",
+          "backward jump",
+          "toe_pick yes",
+          "land diff"
+        ],
+        "expected": {
+          "toe_pick": "e5",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e8"
+        },
+        "predicted": {
+          "toe_pick": "e5",
+          "direction": "e2",
+          "edge": "e4",
+          "landing": "e8"
+        },
+        "component_matches": {
+          "toe_pick": true,
+          "direction": true,
+          "edge": false,
+          "landing": true
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "edge",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e3",
+          "e5",
+          "e8"
+        ],
+        "predicted_event_ids": [
+          "e2",
+          "e4",
+          "e5",
+          "e8"
+        ],
+        "missing_expected_event_ids": [
+          "e3"
+        ],
+        "unexpected_event_ids": [
+          "e4"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new way/FS-Jump3D/json/Skater_C/Salchow/Salchow_10.json",
+        "jump_type": "Salchow",
+        "ordered_event_ids": [
+          "e2",
+          "e3",
+          "e6",
+          "e8"
+        ],
+        "ordered_event_labels": [
+          "backward jump",
+          "takeoff edge out",
+          "toe_pick no",
+          "land diff"
+        ],
+        "expected": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e4",
+          "landing": "e8"
+        },
+        "predicted": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e8"
+        },
+        "component_matches": {
+          "toe_pick": true,
+          "direction": true,
+          "edge": false,
+          "landing": true
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "edge",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e4",
+          "e6",
+          "e8"
+        ],
+        "predicted_event_ids": [
+          "e2",
+          "e3",
+          "e6",
+          "e8"
+        ],
+        "missing_expected_event_ids": [
+          "e4"
+        ],
+        "unexpected_event_ids": [
+          "e3"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new way/FS-Jump3D/json/Skater_C/Salchow/Salchow_1.json",
+        "jump_type": "Salchow",
+        "ordered_event_ids": [
+          "e2",
+          "e3",
+          "e6",
+          "e8"
+        ],
+        "ordered_event_labels": [
+          "backward jump",
+          "takeoff edge out",
+          "toe_pick no",
+          "land diff"
+        ],
+        "expected": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e4",
+          "landing": "e8"
+        },
+        "predicted": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e8"
+        },
+        "component_matches": {
+          "toe_pick": true,
+          "direction": true,
+          "edge": false,
+          "landing": true
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "edge",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e4",
+          "e6",
+          "e8"
+        ],
+        "predicted_event_ids": [
+          "e2",
+          "e3",
+          "e6",
+          "e8"
+        ],
+        "missing_expected_event_ids": [
+          "e4"
+        ],
+        "unexpected_event_ids": [
+          "e3"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new way/FS-Jump3D/json/Skater_C/Salchow/Salchow_2.json",
+        "jump_type": "Salchow",
+        "ordered_event_ids": [
+          "e2",
+          "e3",
+          "e6",
+          "e8"
+        ],
+        "ordered_event_labels": [
+          "backward jump",
+          "takeoff edge out",
+          "toe_pick no",
+          "land diff"
+        ],
+        "expected": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e4",
+          "landing": "e8"
+        },
+        "predicted": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e8"
+        },
+        "component_matches": {
+          "toe_pick": true,
+          "direction": true,
+          "edge": false,
+          "landing": true
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "edge",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e4",
+          "e6",
+          "e8"
+        ],
+        "predicted_event_ids": [
+          "e2",
+          "e3",
+          "e6",
+          "e8"
+        ],
+        "missing_expected_event_ids": [
+          "e4"
+        ],
+        "unexpected_event_ids": [
+          "e3"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new way/FS-Jump3D/json/Skater_C/Salchow/Salchow_3.json",
+        "jump_type": "Salchow",
+        "ordered_event_ids": [
+          "e3",
+          "e2",
+          "e6",
+          "e8"
+        ],
+        "ordered_event_labels": [
+          "takeoff edge out",
+          "backward jump",
+          "toe_pick no",
+          "land diff"
+        ],
+        "expected": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e4",
+          "landing": "e8"
+        },
+        "predicted": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e8"
+        },
+        "component_matches": {
+          "toe_pick": true,
+          "direction": true,
+          "edge": false,
+          "landing": true
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "edge",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e4",
+          "e6",
+          "e8"
+        ],
+        "predicted_event_ids": [
+          "e2",
+          "e3",
+          "e6",
+          "e8"
+        ],
+        "missing_expected_event_ids": [
+          "e4"
+        ],
+        "unexpected_event_ids": [
+          "e3"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new way/FS-Jump3D/json/Skater_C/Salchow/Salchow_4.json",
+        "jump_type": "Salchow",
+        "ordered_event_ids": [
+          "e2",
+          "e3",
+          "e6",
+          "e8"
+        ],
+        "ordered_event_labels": [
+          "backward jump",
+          "takeoff edge out",
+          "toe_pick no",
+          "land diff"
+        ],
+        "expected": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e4",
+          "landing": "e8"
+        },
+        "predicted": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e8"
+        },
+        "component_matches": {
+          "toe_pick": true,
+          "direction": true,
+          "edge": false,
+          "landing": true
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "edge",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e4",
+          "e6",
+          "e8"
+        ],
+        "predicted_event_ids": [
+          "e2",
+          "e3",
+          "e6",
+          "e8"
+        ],
+        "missing_expected_event_ids": [
+          "e4"
+        ],
+        "unexpected_event_ids": [
+          "e3"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new way/FS-Jump3D/json/Skater_C/Salchow/Salchow_5.json",
+        "jump_type": "Salchow",
+        "ordered_event_ids": [
+          "e2",
+          "e3",
+          "e6",
+          "e8"
+        ],
+        "ordered_event_labels": [
+          "backward jump",
+          "takeoff edge out",
+          "toe_pick no",
+          "land diff"
+        ],
+        "expected": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e4",
+          "landing": "e8"
+        },
+        "predicted": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e8"
+        },
+        "component_matches": {
+          "toe_pick": true,
+          "direction": true,
+          "edge": false,
+          "landing": true
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "edge",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e4",
+          "e6",
+          "e8"
+        ],
+        "predicted_event_ids": [
+          "e2",
+          "e3",
+          "e6",
+          "e8"
+        ],
+        "missing_expected_event_ids": [
+          "e4"
+        ],
+        "unexpected_event_ids": [
+          "e3"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new way/FS-Jump3D/json/Skater_C/Salchow/Salchow_6.json",
+        "jump_type": "Salchow",
+        "ordered_event_ids": [
+          "e3",
+          "e2",
+          "e6",
+          "e8"
+        ],
+        "ordered_event_labels": [
+          "takeoff edge out",
+          "backward jump",
+          "toe_pick no",
+          "land diff"
+        ],
+        "expected": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e4",
+          "landing": "e8"
+        },
+        "predicted": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e8"
+        },
+        "component_matches": {
+          "toe_pick": true,
+          "direction": true,
+          "edge": false,
+          "landing": true
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "edge",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e4",
+          "e6",
+          "e8"
+        ],
+        "predicted_event_ids": [
+          "e2",
+          "e3",
+          "e6",
+          "e8"
+        ],
+        "missing_expected_event_ids": [
+          "e4"
+        ],
+        "unexpected_event_ids": [
+          "e3"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new way/FS-Jump3D/json/Skater_C/Salchow/Salchow_8.json",
+        "jump_type": "Salchow",
+        "ordered_event_ids": [
+          "e2",
+          "e3",
+          "e6",
+          "e8"
+        ],
+        "ordered_event_labels": [
+          "backward jump",
+          "takeoff edge out",
+          "toe_pick no",
+          "land diff"
+        ],
+        "expected": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e4",
+          "landing": "e8"
+        },
+        "predicted": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e8"
+        },
+        "component_matches": {
+          "toe_pick": true,
+          "direction": true,
+          "edge": false,
+          "landing": true
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "edge",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e4",
+          "e6",
+          "e8"
+        ],
+        "predicted_event_ids": [
+          "e2",
+          "e3",
+          "e6",
+          "e8"
+        ],
+        "missing_expected_event_ids": [
+          "e4"
+        ],
+        "unexpected_event_ids": [
+          "e3"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new way/FS-Jump3D/json/Skater_C/Salchow/Salchow_9.json",
+        "jump_type": "Salchow",
+        "ordered_event_ids": [
+          "e2",
+          "e3",
+          "e6",
+          "e8"
+        ],
+        "ordered_event_labels": [
+          "backward jump",
+          "takeoff edge out",
+          "toe_pick no",
+          "land diff"
+        ],
+        "expected": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e4",
+          "landing": "e8"
+        },
+        "predicted": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e8"
+        },
+        "component_matches": {
+          "toe_pick": true,
+          "direction": true,
+          "edge": false,
+          "landing": true
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "edge",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e4",
+          "e6",
+          "e8"
+        ],
+        "predicted_event_ids": [
+          "e2",
+          "e3",
+          "e6",
+          "e8"
+        ],
+        "missing_expected_event_ids": [
+          "e4"
+        ],
+        "unexpected_event_ids": [
+          "e3"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new way/FS-Jump3D/json/Skater_C/Toeloop/Toeloop_10.json",
+        "jump_type": "Toeloop",
+        "ordered_event_ids": [
+          "e2",
+          "e4",
+          "e5",
+          "e7"
+        ],
+        "ordered_event_labels": [
+          "backward jump",
+          "edge inside",
+          "toe_pick yes",
+          "land same"
+        ],
+        "expected": {
+          "toe_pick": "e5",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e7"
+        },
+        "predicted": {
+          "toe_pick": "e5",
+          "direction": "e2",
+          "edge": "e4",
+          "landing": "e7"
+        },
+        "component_matches": {
+          "toe_pick": true,
+          "direction": true,
+          "edge": false,
+          "landing": true
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "edge",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e3",
+          "e5",
+          "e7"
+        ],
+        "predicted_event_ids": [
+          "e2",
+          "e4",
+          "e5",
+          "e7"
+        ],
+        "missing_expected_event_ids": [
+          "e3"
+        ],
+        "unexpected_event_ids": [
+          "e4"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new way/FS-Jump3D/json/Skater_C/Toeloop/Toeloop_1.json",
+        "jump_type": "Toeloop",
+        "ordered_event_ids": [
+          "e2",
+          "e4",
+          "e5",
+          "e7"
+        ],
+        "ordered_event_labels": [
+          "backward jump",
+          "edge inside",
+          "toe_pick yes",
+          "land same"
+        ],
+        "expected": {
+          "toe_pick": "e5",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e7"
+        },
+        "predicted": {
+          "toe_pick": "e5",
+          "direction": "e2",
+          "edge": "e4",
+          "landing": "e7"
+        },
+        "component_matches": {
+          "toe_pick": true,
+          "direction": true,
+          "edge": false,
+          "landing": true
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "edge",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e3",
+          "e5",
+          "e7"
+        ],
+        "predicted_event_ids": [
+          "e2",
+          "e4",
+          "e5",
+          "e7"
+        ],
+        "missing_expected_event_ids": [
+          "e3"
+        ],
+        "unexpected_event_ids": [
+          "e4"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new way/FS-Jump3D/json/Skater_C/Toeloop/Toeloop_2.json",
+        "jump_type": "Toeloop",
+        "ordered_event_ids": [
+          "e4",
+          "e2",
+          "e5",
+          "e7"
+        ],
+        "ordered_event_labels": [
+          "edge inside",
+          "backward jump",
+          "toe_pick yes",
+          "land same"
+        ],
+        "expected": {
+          "toe_pick": "e5",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e7"
+        },
+        "predicted": {
+          "toe_pick": "e5",
+          "direction": "e2",
+          "edge": "e4",
+          "landing": "e7"
+        },
+        "component_matches": {
+          "toe_pick": true,
+          "direction": true,
+          "edge": false,
+          "landing": true
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "edge",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e3",
+          "e5",
+          "e7"
+        ],
+        "predicted_event_ids": [
+          "e2",
+          "e4",
+          "e5",
+          "e7"
+        ],
+        "missing_expected_event_ids": [
+          "e3"
+        ],
+        "unexpected_event_ids": [
+          "e4"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new way/FS-Jump3D/json/Skater_C/Toeloop/Toeloop_3.json",
+        "jump_type": "Toeloop",
+        "ordered_event_ids": [
+          "e2",
+          "e4",
+          "e5",
+          "e7"
+        ],
+        "ordered_event_labels": [
+          "backward jump",
+          "edge inside",
+          "toe_pick yes",
+          "land same"
+        ],
+        "expected": {
+          "toe_pick": "e5",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e7"
+        },
+        "predicted": {
+          "toe_pick": "e5",
+          "direction": "e2",
+          "edge": "e4",
+          "landing": "e7"
+        },
+        "component_matches": {
+          "toe_pick": true,
+          "direction": true,
+          "edge": false,
+          "landing": true
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "edge",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e3",
+          "e5",
+          "e7"
+        ],
+        "predicted_event_ids": [
+          "e2",
+          "e4",
+          "e5",
+          "e7"
+        ],
+        "missing_expected_event_ids": [
+          "e3"
+        ],
+        "unexpected_event_ids": [
+          "e4"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new way/FS-Jump3D/json/Skater_C/Toeloop/Toeloop_4.json",
+        "jump_type": "Toeloop",
+        "ordered_event_ids": [
+          "e4",
+          "e2",
+          "e5",
+          "e7"
+        ],
+        "ordered_event_labels": [
+          "edge inside",
+          "backward jump",
+          "toe_pick yes",
+          "land same"
+        ],
+        "expected": {
+          "toe_pick": "e5",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e7"
+        },
+        "predicted": {
+          "toe_pick": "e5",
+          "direction": "e2",
+          "edge": "e4",
+          "landing": "e7"
+        },
+        "component_matches": {
+          "toe_pick": true,
+          "direction": true,
+          "edge": false,
+          "landing": true
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "edge",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e3",
+          "e5",
+          "e7"
+        ],
+        "predicted_event_ids": [
+          "e2",
+          "e4",
+          "e5",
+          "e7"
+        ],
+        "missing_expected_event_ids": [
+          "e3"
+        ],
+        "unexpected_event_ids": [
+          "e4"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new way/FS-Jump3D/json/Skater_C/Toeloop/Toeloop_5.json",
+        "jump_type": "Toeloop",
+        "ordered_event_ids": [
+          "e4",
+          "e2",
+          "e5",
+          "e7"
+        ],
+        "ordered_event_labels": [
+          "edge inside",
+          "backward jump",
+          "toe_pick yes",
+          "land same"
+        ],
+        "expected": {
+          "toe_pick": "e5",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e7"
+        },
+        "predicted": {
+          "toe_pick": "e5",
+          "direction": "e2",
+          "edge": "e4",
+          "landing": "e7"
+        },
+        "component_matches": {
+          "toe_pick": true,
+          "direction": true,
+          "edge": false,
+          "landing": true
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "edge",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e3",
+          "e5",
+          "e7"
+        ],
+        "predicted_event_ids": [
+          "e2",
+          "e4",
+          "e5",
+          "e7"
+        ],
+        "missing_expected_event_ids": [
+          "e3"
+        ],
+        "unexpected_event_ids": [
+          "e4"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new way/FS-Jump3D/json/Skater_C/Toeloop/Toeloop_6.json",
+        "jump_type": "Toeloop",
+        "ordered_event_ids": [
+          "e2",
+          "e4",
+          "e5",
+          "e7"
+        ],
+        "ordered_event_labels": [
+          "backward jump",
+          "edge inside",
+          "toe_pick yes",
+          "land same"
+        ],
+        "expected": {
+          "toe_pick": "e5",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e7"
+        },
+        "predicted": {
+          "toe_pick": "e5",
+          "direction": "e2",
+          "edge": "e4",
+          "landing": "e7"
+        },
+        "component_matches": {
+          "toe_pick": true,
+          "direction": true,
+          "edge": false,
+          "landing": true
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "edge",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e3",
+          "e5",
+          "e7"
+        ],
+        "predicted_event_ids": [
+          "e2",
+          "e4",
+          "e5",
+          "e7"
+        ],
+        "missing_expected_event_ids": [
+          "e3"
+        ],
+        "unexpected_event_ids": [
+          "e4"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new way/FS-Jump3D/json/Skater_C/Toeloop/Toeloop_8.json",
+        "jump_type": "Toeloop",
+        "ordered_event_ids": [
+          "e2",
+          "e4",
+          "e5",
+          "e7"
+        ],
+        "ordered_event_labels": [
+          "backward jump",
+          "edge inside",
+          "toe_pick yes",
+          "land same"
+        ],
+        "expected": {
+          "toe_pick": "e5",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e7"
+        },
+        "predicted": {
+          "toe_pick": "e5",
+          "direction": "e2",
+          "edge": "e4",
+          "landing": "e7"
+        },
+        "component_matches": {
+          "toe_pick": true,
+          "direction": true,
+          "edge": false,
+          "landing": true
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "edge",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e3",
+          "e5",
+          "e7"
+        ],
+        "predicted_event_ids": [
+          "e2",
+          "e4",
+          "e5",
+          "e7"
+        ],
+        "missing_expected_event_ids": [
+          "e3"
+        ],
+        "unexpected_event_ids": [
+          "e4"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new way/FS-Jump3D/json/Skater_D/Axel/Axel_10.json",
+        "jump_type": "Axel",
+        "ordered_event_ids": [
+          "e1",
+          "e4",
+          "e6",
+          "e8"
+        ],
+        "ordered_event_labels": [
+          "forward jump",
+          "edge inside",
+          "toe_pick no",
+          "land diff"
+        ],
+        "expected": {
+          "toe_pick": "e6",
+          "direction": "e1",
+          "edge": "e3",
+          "landing": "e8"
+        },
+        "predicted": {
+          "toe_pick": "e6",
+          "direction": "e1",
+          "edge": "e4",
+          "landing": "e8"
+        },
+        "component_matches": {
+          "toe_pick": true,
+          "direction": true,
+          "edge": false,
+          "landing": true
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "edge",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e1",
+          "e3",
+          "e6",
+          "e8"
+        ],
+        "predicted_event_ids": [
+          "e1",
+          "e4",
+          "e6",
+          "e8"
+        ],
+        "missing_expected_event_ids": [
+          "e3"
+        ],
+        "unexpected_event_ids": [
+          "e4"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new way/FS-Jump3D/json/Skater_D/Axel/Axel_1.json",
+        "jump_type": "Axel",
+        "ordered_event_ids": [
+          "e4",
+          "e1",
+          "e6",
+          "e8"
+        ],
+        "ordered_event_labels": [
+          "edge inside",
+          "forward jump",
+          "toe_pick no",
+          "land diff"
+        ],
+        "expected": {
+          "toe_pick": "e6",
+          "direction": "e1",
+          "edge": "e3",
+          "landing": "e8"
+        },
+        "predicted": {
+          "toe_pick": "e6",
+          "direction": "e1",
+          "edge": "e4",
+          "landing": "e8"
+        },
+        "component_matches": {
+          "toe_pick": true,
+          "direction": true,
+          "edge": false,
+          "landing": true
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "edge",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e1",
+          "e3",
+          "e6",
+          "e8"
+        ],
+        "predicted_event_ids": [
+          "e1",
+          "e4",
+          "e6",
+          "e8"
+        ],
+        "missing_expected_event_ids": [
+          "e3"
+        ],
+        "unexpected_event_ids": [
+          "e4"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new way/FS-Jump3D/json/Skater_D/Axel/Axel_2.json",
+        "jump_type": "Axel",
+        "ordered_event_ids": [
+          "e4",
+          "e1",
+          "e6",
+          "e8"
+        ],
+        "ordered_event_labels": [
+          "edge inside",
+          "forward jump",
+          "toe_pick no",
+          "land diff"
+        ],
+        "expected": {
+          "toe_pick": "e6",
+          "direction": "e1",
+          "edge": "e3",
+          "landing": "e8"
+        },
+        "predicted": {
+          "toe_pick": "e6",
+          "direction": "e1",
+          "edge": "e4",
+          "landing": "e8"
+        },
+        "component_matches": {
+          "toe_pick": true,
+          "direction": true,
+          "edge": false,
+          "landing": true
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "edge",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e1",
+          "e3",
+          "e6",
+          "e8"
+        ],
+        "predicted_event_ids": [
+          "e1",
+          "e4",
+          "e6",
+          "e8"
+        ],
+        "missing_expected_event_ids": [
+          "e3"
+        ],
+        "unexpected_event_ids": [
+          "e4"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new way/FS-Jump3D/json/Skater_D/Axel/Axel_3.json",
+        "jump_type": "Axel",
+        "ordered_event_ids": [
+          "e4",
+          "e1",
+          "e6",
+          "e8"
+        ],
+        "ordered_event_labels": [
+          "edge inside",
+          "forward jump",
+          "toe_pick no",
+          "land diff"
+        ],
+        "expected": {
+          "toe_pick": "e6",
+          "direction": "e1",
+          "edge": "e3",
+          "landing": "e8"
+        },
+        "predicted": {
+          "toe_pick": "e6",
+          "direction": "e1",
+          "edge": "e4",
+          "landing": "e8"
+        },
+        "component_matches": {
+          "toe_pick": true,
+          "direction": true,
+          "edge": false,
+          "landing": true
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "edge",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e1",
+          "e3",
+          "e6",
+          "e8"
+        ],
+        "predicted_event_ids": [
+          "e1",
+          "e4",
+          "e6",
+          "e8"
+        ],
+        "missing_expected_event_ids": [
+          "e3"
+        ],
+        "unexpected_event_ids": [
+          "e4"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new way/FS-Jump3D/json/Skater_D/Axel/Axel_4.json",
+        "jump_type": "Axel",
+        "ordered_event_ids": [
+          "e4",
+          "e1",
+          "e6",
+          "e8"
+        ],
+        "ordered_event_labels": [
+          "edge inside",
+          "forward jump",
+          "toe_pick no",
+          "land diff"
+        ],
+        "expected": {
+          "toe_pick": "e6",
+          "direction": "e1",
+          "edge": "e3",
+          "landing": "e8"
+        },
+        "predicted": {
+          "toe_pick": "e6",
+          "direction": "e1",
+          "edge": "e4",
+          "landing": "e8"
+        },
+        "component_matches": {
+          "toe_pick": true,
+          "direction": true,
+          "edge": false,
+          "landing": true
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "edge",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e1",
+          "e3",
+          "e6",
+          "e8"
+        ],
+        "predicted_event_ids": [
+          "e1",
+          "e4",
+          "e6",
+          "e8"
+        ],
+        "missing_expected_event_ids": [
+          "e3"
+        ],
+        "unexpected_event_ids": [
+          "e4"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new way/FS-Jump3D/json/Skater_D/Axel/Axel_5.json",
+        "jump_type": "Axel",
+        "ordered_event_ids": [
+          "e1",
+          "e4",
+          "e6",
+          "e8"
+        ],
+        "ordered_event_labels": [
+          "forward jump",
+          "edge inside",
+          "toe_pick no",
+          "land diff"
+        ],
+        "expected": {
+          "toe_pick": "e6",
+          "direction": "e1",
+          "edge": "e3",
+          "landing": "e8"
+        },
+        "predicted": {
+          "toe_pick": "e6",
+          "direction": "e1",
+          "edge": "e4",
+          "landing": "e8"
+        },
+        "component_matches": {
+          "toe_pick": true,
+          "direction": true,
+          "edge": false,
+          "landing": true
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "edge",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e1",
+          "e3",
+          "e6",
+          "e8"
+        ],
+        "predicted_event_ids": [
+          "e1",
+          "e4",
+          "e6",
+          "e8"
+        ],
+        "missing_expected_event_ids": [
+          "e3"
+        ],
+        "unexpected_event_ids": [
+          "e4"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new way/FS-Jump3D/json/Skater_D/Axel/Axel_6.json",
+        "jump_type": "Axel",
+        "ordered_event_ids": [
+          "e4",
+          "e1",
+          "e6",
+          "e8"
+        ],
+        "ordered_event_labels": [
+          "edge inside",
+          "forward jump",
+          "toe_pick no",
+          "land diff"
+        ],
+        "expected": {
+          "toe_pick": "e6",
+          "direction": "e1",
+          "edge": "e3",
+          "landing": "e8"
+        },
+        "predicted": {
+          "toe_pick": "e6",
+          "direction": "e1",
+          "edge": "e4",
+          "landing": "e8"
+        },
+        "component_matches": {
+          "toe_pick": true,
+          "direction": true,
+          "edge": false,
+          "landing": true
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "edge",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e1",
+          "e3",
+          "e6",
+          "e8"
+        ],
+        "predicted_event_ids": [
+          "e1",
+          "e4",
+          "e6",
+          "e8"
+        ],
+        "missing_expected_event_ids": [
+          "e3"
+        ],
+        "unexpected_event_ids": [
+          "e4"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new way/FS-Jump3D/json/Skater_D/Axel/Axel_7.json",
+        "jump_type": "Axel",
+        "ordered_event_ids": [
+          "e4",
+          "e1",
+          "e6",
+          "e8"
+        ],
+        "ordered_event_labels": [
+          "edge inside",
+          "forward jump",
+          "toe_pick no",
+          "land diff"
+        ],
+        "expected": {
+          "toe_pick": "e6",
+          "direction": "e1",
+          "edge": "e3",
+          "landing": "e8"
+        },
+        "predicted": {
+          "toe_pick": "e6",
+          "direction": "e1",
+          "edge": "e4",
+          "landing": "e8"
+        },
+        "component_matches": {
+          "toe_pick": true,
+          "direction": true,
+          "edge": false,
+          "landing": true
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "edge",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e1",
+          "e3",
+          "e6",
+          "e8"
+        ],
+        "predicted_event_ids": [
+          "e1",
+          "e4",
+          "e6",
+          "e8"
+        ],
+        "missing_expected_event_ids": [
+          "e3"
+        ],
+        "unexpected_event_ids": [
+          "e4"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new way/FS-Jump3D/json/Skater_D/Axel/Axel_8.json",
+        "jump_type": "Axel",
+        "ordered_event_ids": [
+          "e1",
+          "e4",
+          "e6",
+          "e8"
+        ],
+        "ordered_event_labels": [
+          "forward jump",
+          "edge inside",
+          "toe_pick no",
+          "land diff"
+        ],
+        "expected": {
+          "toe_pick": "e6",
+          "direction": "e1",
+          "edge": "e3",
+          "landing": "e8"
+        },
+        "predicted": {
+          "toe_pick": "e6",
+          "direction": "e1",
+          "edge": "e4",
+          "landing": "e8"
+        },
+        "component_matches": {
+          "toe_pick": true,
+          "direction": true,
+          "edge": false,
+          "landing": true
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "edge",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e1",
+          "e3",
+          "e6",
+          "e8"
+        ],
+        "predicted_event_ids": [
+          "e1",
+          "e4",
+          "e6",
+          "e8"
+        ],
+        "missing_expected_event_ids": [
+          "e3"
+        ],
+        "unexpected_event_ids": [
+          "e4"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new way/FS-Jump3D/json/Skater_D/Axel/Axel_9.json",
+        "jump_type": "Axel",
+        "ordered_event_ids": [
+          "e4",
+          "e1",
+          "e6",
+          "e8"
+        ],
+        "ordered_event_labels": [
+          "edge inside",
+          "forward jump",
+          "toe_pick no",
+          "land diff"
+        ],
+        "expected": {
+          "toe_pick": "e6",
+          "direction": "e1",
+          "edge": "e3",
+          "landing": "e8"
+        },
+        "predicted": {
+          "toe_pick": "e6",
+          "direction": "e1",
+          "edge": "e4",
+          "landing": "e8"
+        },
+        "component_matches": {
+          "toe_pick": true,
+          "direction": true,
+          "edge": false,
+          "landing": true
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "edge",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e1",
+          "e3",
+          "e6",
+          "e8"
+        ],
+        "predicted_event_ids": [
+          "e1",
+          "e4",
+          "e6",
+          "e8"
+        ],
+        "missing_expected_event_ids": [
+          "e3"
+        ],
+        "unexpected_event_ids": [
+          "e4"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new way/FS-Jump3D/json/Skater_D/Loop/Loop_10.json",
+        "jump_type": "Loop",
+        "ordered_event_ids": [
+          "e4",
+          "e2",
+          "e6",
+          "e7"
+        ],
+        "ordered_event_labels": [
+          "edge inside",
+          "backward jump",
+          "toe_pick no",
+          "land same"
+        ],
+        "expected": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e7"
+        },
+        "predicted": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e4",
+          "landing": "e7"
+        },
+        "component_matches": {
+          "toe_pick": true,
+          "direction": true,
+          "edge": false,
+          "landing": true
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "edge",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e3",
+          "e6",
+          "e7"
+        ],
+        "predicted_event_ids": [
+          "e2",
+          "e4",
+          "e6",
+          "e7"
+        ],
+        "missing_expected_event_ids": [
+          "e3"
+        ],
+        "unexpected_event_ids": [
+          "e4"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new way/FS-Jump3D/json/Skater_D/Loop/Loop_1.json",
+        "jump_type": "Loop",
+        "ordered_event_ids": [
+          "e4",
+          "e2",
+          "e6",
+          "e7"
+        ],
+        "ordered_event_labels": [
+          "edge inside",
+          "backward jump",
+          "toe_pick no",
+          "land same"
+        ],
+        "expected": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e7"
+        },
+        "predicted": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e4",
+          "landing": "e7"
+        },
+        "component_matches": {
+          "toe_pick": true,
+          "direction": true,
+          "edge": false,
+          "landing": true
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "edge",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e3",
+          "e6",
+          "e7"
+        ],
+        "predicted_event_ids": [
+          "e2",
+          "e4",
+          "e6",
+          "e7"
+        ],
+        "missing_expected_event_ids": [
+          "e3"
+        ],
+        "unexpected_event_ids": [
+          "e4"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new way/FS-Jump3D/json/Skater_D/Loop/Loop_2.json",
+        "jump_type": "Loop",
+        "ordered_event_ids": [
+          "e2",
+          "e4",
+          "e6",
+          "e7"
+        ],
+        "ordered_event_labels": [
+          "backward jump",
+          "edge inside",
+          "toe_pick no",
+          "land same"
+        ],
+        "expected": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e7"
+        },
+        "predicted": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e4",
+          "landing": "e7"
+        },
+        "component_matches": {
+          "toe_pick": true,
+          "direction": true,
+          "edge": false,
+          "landing": true
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "edge",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e3",
+          "e6",
+          "e7"
+        ],
+        "predicted_event_ids": [
+          "e2",
+          "e4",
+          "e6",
+          "e7"
+        ],
+        "missing_expected_event_ids": [
+          "e3"
+        ],
+        "unexpected_event_ids": [
+          "e4"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new way/FS-Jump3D/json/Skater_D/Loop/Loop_3.json",
+        "jump_type": "Loop",
+        "ordered_event_ids": [
+          "e2",
+          "e4",
+          "e6",
+          "e7"
+        ],
+        "ordered_event_labels": [
+          "backward jump",
+          "edge inside",
+          "toe_pick no",
+          "land same"
+        ],
+        "expected": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e7"
+        },
+        "predicted": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e4",
+          "landing": "e7"
+        },
+        "component_matches": {
+          "toe_pick": true,
+          "direction": true,
+          "edge": false,
+          "landing": true
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "edge",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e3",
+          "e6",
+          "e7"
+        ],
+        "predicted_event_ids": [
+          "e2",
+          "e4",
+          "e6",
+          "e7"
+        ],
+        "missing_expected_event_ids": [
+          "e3"
+        ],
+        "unexpected_event_ids": [
+          "e4"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new way/FS-Jump3D/json/Skater_D/Loop/Loop_4.json",
+        "jump_type": "Loop",
+        "ordered_event_ids": [
+          "e2",
+          "e4",
+          "e6",
+          "e7"
+        ],
+        "ordered_event_labels": [
+          "backward jump",
+          "edge inside",
+          "toe_pick no",
+          "land same"
+        ],
+        "expected": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e7"
+        },
+        "predicted": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e4",
+          "landing": "e7"
+        },
+        "component_matches": {
+          "toe_pick": true,
+          "direction": true,
+          "edge": false,
+          "landing": true
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "edge",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e3",
+          "e6",
+          "e7"
+        ],
+        "predicted_event_ids": [
+          "e2",
+          "e4",
+          "e6",
+          "e7"
+        ],
+        "missing_expected_event_ids": [
+          "e3"
+        ],
+        "unexpected_event_ids": [
+          "e4"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new way/FS-Jump3D/json/Skater_D/Loop/Loop_5.json",
+        "jump_type": "Loop",
+        "ordered_event_ids": [
+          "e2",
+          "e4",
+          "e6",
+          "e7"
+        ],
+        "ordered_event_labels": [
+          "backward jump",
+          "edge inside",
+          "toe_pick no",
+          "land same"
+        ],
+        "expected": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e7"
+        },
+        "predicted": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e4",
+          "landing": "e7"
+        },
+        "component_matches": {
+          "toe_pick": true,
+          "direction": true,
+          "edge": false,
+          "landing": true
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "edge",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e3",
+          "e6",
+          "e7"
+        ],
+        "predicted_event_ids": [
+          "e2",
+          "e4",
+          "e6",
+          "e7"
+        ],
+        "missing_expected_event_ids": [
+          "e3"
+        ],
+        "unexpected_event_ids": [
+          "e4"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new way/FS-Jump3D/json/Skater_D/Loop/Loop_6.json",
+        "jump_type": "Loop",
+        "ordered_event_ids": [
+          "e2",
+          "e4",
+          "e6",
+          "e7"
+        ],
+        "ordered_event_labels": [
+          "backward jump",
+          "edge inside",
+          "toe_pick no",
+          "land same"
+        ],
+        "expected": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e7"
+        },
+        "predicted": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e4",
+          "landing": "e7"
+        },
+        "component_matches": {
+          "toe_pick": true,
+          "direction": true,
+          "edge": false,
+          "landing": true
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "edge",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e3",
+          "e6",
+          "e7"
+        ],
+        "predicted_event_ids": [
+          "e2",
+          "e4",
+          "e6",
+          "e7"
+        ],
+        "missing_expected_event_ids": [
+          "e3"
+        ],
+        "unexpected_event_ids": [
+          "e4"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new way/FS-Jump3D/json/Skater_D/Loop/Loop_7.json",
+        "jump_type": "Loop",
+        "ordered_event_ids": [
+          "e2",
+          "e4",
+          "e6",
+          "e7"
+        ],
+        "ordered_event_labels": [
+          "backward jump",
+          "edge inside",
+          "toe_pick no",
+          "land same"
+        ],
+        "expected": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e7"
+        },
+        "predicted": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e4",
+          "landing": "e7"
+        },
+        "component_matches": {
+          "toe_pick": true,
+          "direction": true,
+          "edge": false,
+          "landing": true
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "edge",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e3",
+          "e6",
+          "e7"
+        ],
+        "predicted_event_ids": [
+          "e2",
+          "e4",
+          "e6",
+          "e7"
+        ],
+        "missing_expected_event_ids": [
+          "e3"
+        ],
+        "unexpected_event_ids": [
+          "e4"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new way/FS-Jump3D/json/Skater_D/Loop/Loop_8.json",
+        "jump_type": "Loop",
+        "ordered_event_ids": [
+          "e2",
+          "e4",
+          "e6",
+          "e7"
+        ],
+        "ordered_event_labels": [
+          "backward jump",
+          "edge inside",
+          "toe_pick no",
+          "land same"
+        ],
+        "expected": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e7"
+        },
+        "predicted": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e4",
+          "landing": "e7"
+        },
+        "component_matches": {
+          "toe_pick": true,
+          "direction": true,
+          "edge": false,
+          "landing": true
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "edge",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e3",
+          "e6",
+          "e7"
+        ],
+        "predicted_event_ids": [
+          "e2",
+          "e4",
+          "e6",
+          "e7"
+        ],
+        "missing_expected_event_ids": [
+          "e3"
+        ],
+        "unexpected_event_ids": [
+          "e4"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new way/FS-Jump3D/json/Skater_D/Loop/Loop_9.json",
+        "jump_type": "Loop",
+        "ordered_event_ids": [
+          "e2",
+          "e4",
+          "e6",
+          "e7"
+        ],
+        "ordered_event_labels": [
+          "backward jump",
+          "edge inside",
+          "toe_pick no",
+          "land same"
+        ],
+        "expected": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e7"
+        },
+        "predicted": {
+          "toe_pick": "e6",
+          "direction": "e2",
+          "edge": "e4",
+          "landing": "e7"
+        },
+        "component_matches": {
+          "toe_pick": true,
+          "direction": true,
+          "edge": false,
+          "landing": true
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "edge",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e3",
+          "e6",
+          "e7"
+        ],
+        "predicted_event_ids": [
+          "e2",
+          "e4",
+          "e6",
+          "e7"
+        ],
+        "missing_expected_event_ids": [
+          "e3"
+        ],
+        "unexpected_event_ids": [
+          "e4"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new way/FS-Jump3D/json/Skater_D/Lutz/Lutz_1.json",
+        "jump_type": "Lutz",
+        "ordered_event_ids": [
+          "e3",
+          "e2",
+          "e5",
+          "e7"
+        ],
+        "ordered_event_labels": [
+          "takeoff edge out",
+          "backward jump",
+          "toe_pick yes",
+          "land same"
+        ],
+        "expected": {
+          "toe_pick": "e5",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e8"
+        },
+        "predicted": {
+          "toe_pick": "e5",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e7"
+        },
+        "component_matches": {
+          "toe_pick": true,
+          "direction": true,
+          "edge": true,
+          "landing": false
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "edge",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e3",
+          "e5",
+          "e8"
+        ],
+        "predicted_event_ids": [
+          "e2",
+          "e3",
+          "e5",
+          "e7"
+        ],
+        "missing_expected_event_ids": [
+          "e8"
+        ],
+        "unexpected_event_ids": [
+          "e7"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new way/FS-Jump3D/json/Skater_D/Lutz/Lutz_2.json",
+        "jump_type": "Lutz",
+        "ordered_event_ids": [
+          "e3",
+          "e2",
+          "e5",
+          "e7"
+        ],
+        "ordered_event_labels": [
+          "takeoff edge out",
+          "backward jump",
+          "toe_pick yes",
+          "land same"
+        ],
+        "expected": {
+          "toe_pick": "e5",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e8"
+        },
+        "predicted": {
+          "toe_pick": "e5",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e7"
+        },
+        "component_matches": {
+          "toe_pick": true,
+          "direction": true,
+          "edge": true,
+          "landing": false
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "edge",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e3",
+          "e5",
+          "e8"
+        ],
+        "predicted_event_ids": [
+          "e2",
+          "e3",
+          "e5",
+          "e7"
+        ],
+        "missing_expected_event_ids": [
+          "e8"
+        ],
+        "unexpected_event_ids": [
+          "e7"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new way/FS-Jump3D/json/Skater_D/Toeloop/Toeloop_10.json",
+        "jump_type": "Toeloop",
+        "ordered_event_ids": [
+          "e2",
+          "e4",
+          "e5",
+          "e7"
+        ],
+        "ordered_event_labels": [
+          "backward jump",
+          "edge inside",
+          "toe_pick yes",
+          "land same"
+        ],
+        "expected": {
+          "toe_pick": "e5",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e7"
+        },
+        "predicted": {
+          "toe_pick": "e5",
+          "direction": "e2",
+          "edge": "e4",
+          "landing": "e7"
+        },
+        "component_matches": {
+          "toe_pick": true,
+          "direction": true,
+          "edge": false,
+          "landing": true
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "edge",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e3",
+          "e5",
+          "e7"
+        ],
+        "predicted_event_ids": [
+          "e2",
+          "e4",
+          "e5",
+          "e7"
+        ],
+        "missing_expected_event_ids": [
+          "e3"
+        ],
+        "unexpected_event_ids": [
+          "e4"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new way/FS-Jump3D/json/Skater_D/Toeloop/Toeloop_1.json",
+        "jump_type": "Toeloop",
+        "ordered_event_ids": [
+          "e2",
+          "e4",
+          "e5",
+          "e7"
+        ],
+        "ordered_event_labels": [
+          "backward jump",
+          "edge inside",
+          "toe_pick yes",
+          "land same"
+        ],
+        "expected": {
+          "toe_pick": "e5",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e7"
+        },
+        "predicted": {
+          "toe_pick": "e5",
+          "direction": "e2",
+          "edge": "e4",
+          "landing": "e7"
+        },
+        "component_matches": {
+          "toe_pick": true,
+          "direction": true,
+          "edge": false,
+          "landing": true
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "edge",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e3",
+          "e5",
+          "e7"
+        ],
+        "predicted_event_ids": [
+          "e2",
+          "e4",
+          "e5",
+          "e7"
+        ],
+        "missing_expected_event_ids": [
+          "e3"
+        ],
+        "unexpected_event_ids": [
+          "e4"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new way/FS-Jump3D/json/Skater_D/Toeloop/Toeloop_2.json",
+        "jump_type": "Toeloop",
+        "ordered_event_ids": [
+          "e2",
+          "e4",
+          "e5",
+          "e7"
+        ],
+        "ordered_event_labels": [
+          "backward jump",
+          "edge inside",
+          "toe_pick yes",
+          "land same"
+        ],
+        "expected": {
+          "toe_pick": "e5",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e7"
+        },
+        "predicted": {
+          "toe_pick": "e5",
+          "direction": "e2",
+          "edge": "e4",
+          "landing": "e7"
+        },
+        "component_matches": {
+          "toe_pick": true,
+          "direction": true,
+          "edge": false,
+          "landing": true
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "edge",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e3",
+          "e5",
+          "e7"
+        ],
+        "predicted_event_ids": [
+          "e2",
+          "e4",
+          "e5",
+          "e7"
+        ],
+        "missing_expected_event_ids": [
+          "e3"
+        ],
+        "unexpected_event_ids": [
+          "e4"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new way/FS-Jump3D/json/Skater_D/Toeloop/Toeloop_3.json",
+        "jump_type": "Toeloop",
+        "ordered_event_ids": [
+          "e2",
+          "e4",
+          "e5",
+          "e7"
+        ],
+        "ordered_event_labels": [
+          "backward jump",
+          "edge inside",
+          "toe_pick yes",
+          "land same"
+        ],
+        "expected": {
+          "toe_pick": "e5",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e7"
+        },
+        "predicted": {
+          "toe_pick": "e5",
+          "direction": "e2",
+          "edge": "e4",
+          "landing": "e7"
+        },
+        "component_matches": {
+          "toe_pick": true,
+          "direction": true,
+          "edge": false,
+          "landing": true
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "edge",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e3",
+          "e5",
+          "e7"
+        ],
+        "predicted_event_ids": [
+          "e2",
+          "e4",
+          "e5",
+          "e7"
+        ],
+        "missing_expected_event_ids": [
+          "e3"
+        ],
+        "unexpected_event_ids": [
+          "e4"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new way/FS-Jump3D/json/Skater_D/Toeloop/Toeloop_4.json",
+        "jump_type": "Toeloop",
+        "ordered_event_ids": [
+          "e2",
+          "e4",
+          "e5",
+          "e7"
+        ],
+        "ordered_event_labels": [
+          "backward jump",
+          "edge inside",
+          "toe_pick yes",
+          "land same"
+        ],
+        "expected": {
+          "toe_pick": "e5",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e7"
+        },
+        "predicted": {
+          "toe_pick": "e5",
+          "direction": "e2",
+          "edge": "e4",
+          "landing": "e7"
+        },
+        "component_matches": {
+          "toe_pick": true,
+          "direction": true,
+          "edge": false,
+          "landing": true
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "edge",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e3",
+          "e5",
+          "e7"
+        ],
+        "predicted_event_ids": [
+          "e2",
+          "e4",
+          "e5",
+          "e7"
+        ],
+        "missing_expected_event_ids": [
+          "e3"
+        ],
+        "unexpected_event_ids": [
+          "e4"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new way/FS-Jump3D/json/Skater_D/Toeloop/Toeloop_5.json",
+        "jump_type": "Toeloop",
+        "ordered_event_ids": [
+          "e2",
+          "e4",
+          "e5",
+          "e7"
+        ],
+        "ordered_event_labels": [
+          "backward jump",
+          "edge inside",
+          "toe_pick yes",
+          "land same"
+        ],
+        "expected": {
+          "toe_pick": "e5",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e7"
+        },
+        "predicted": {
+          "toe_pick": "e5",
+          "direction": "e2",
+          "edge": "e4",
+          "landing": "e7"
+        },
+        "component_matches": {
+          "toe_pick": true,
+          "direction": true,
+          "edge": false,
+          "landing": true
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "edge",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e3",
+          "e5",
+          "e7"
+        ],
+        "predicted_event_ids": [
+          "e2",
+          "e4",
+          "e5",
+          "e7"
+        ],
+        "missing_expected_event_ids": [
+          "e3"
+        ],
+        "unexpected_event_ids": [
+          "e4"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new way/FS-Jump3D/json/Skater_D/Toeloop/Toeloop_6.json",
+        "jump_type": "Toeloop",
+        "ordered_event_ids": [
+          "e4",
+          "e2",
+          "e5",
+          "e7"
+        ],
+        "ordered_event_labels": [
+          "edge inside",
+          "backward jump",
+          "toe_pick yes",
+          "land same"
+        ],
+        "expected": {
+          "toe_pick": "e5",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e7"
+        },
+        "predicted": {
+          "toe_pick": "e5",
+          "direction": "e2",
+          "edge": "e4",
+          "landing": "e7"
+        },
+        "component_matches": {
+          "toe_pick": true,
+          "direction": true,
+          "edge": false,
+          "landing": true
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "edge",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e3",
+          "e5",
+          "e7"
+        ],
+        "predicted_event_ids": [
+          "e2",
+          "e4",
+          "e5",
+          "e7"
+        ],
+        "missing_expected_event_ids": [
+          "e3"
+        ],
+        "unexpected_event_ids": [
+          "e4"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new way/FS-Jump3D/json/Skater_D/Toeloop/Toeloop_7.json",
+        "jump_type": "Toeloop",
+        "ordered_event_ids": [
+          "e4",
+          "e2",
+          "e5",
+          "e7"
+        ],
+        "ordered_event_labels": [
+          "edge inside",
+          "backward jump",
+          "toe_pick yes",
+          "land same"
+        ],
+        "expected": {
+          "toe_pick": "e5",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e7"
+        },
+        "predicted": {
+          "toe_pick": "e5",
+          "direction": "e2",
+          "edge": "e4",
+          "landing": "e7"
+        },
+        "component_matches": {
+          "toe_pick": true,
+          "direction": true,
+          "edge": false,
+          "landing": true
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "edge",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e3",
+          "e5",
+          "e7"
+        ],
+        "predicted_event_ids": [
+          "e2",
+          "e4",
+          "e5",
+          "e7"
+        ],
+        "missing_expected_event_ids": [
+          "e3"
+        ],
+        "unexpected_event_ids": [
+          "e4"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new way/FS-Jump3D/json/Skater_D/Toeloop/Toeloop_8.json",
+        "jump_type": "Toeloop",
+        "ordered_event_ids": [
+          "e4",
+          "e2",
+          "e5",
+          "e7"
+        ],
+        "ordered_event_labels": [
+          "edge inside",
+          "backward jump",
+          "toe_pick yes",
+          "land same"
+        ],
+        "expected": {
+          "toe_pick": "e5",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e7"
+        },
+        "predicted": {
+          "toe_pick": "e5",
+          "direction": "e2",
+          "edge": "e4",
+          "landing": "e7"
+        },
+        "component_matches": {
+          "toe_pick": true,
+          "direction": true,
+          "edge": false,
+          "landing": true
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "edge",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e3",
+          "e5",
+          "e7"
+        ],
+        "predicted_event_ids": [
+          "e2",
+          "e4",
+          "e5",
+          "e7"
+        ],
+        "missing_expected_event_ids": [
+          "e3"
+        ],
+        "unexpected_event_ids": [
+          "e4"
+        ],
+        "biomechanical_match": false
+      },
+      {
+        "input": "/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new way/FS-Jump3D/json/Skater_D/Toeloop/Toeloop_9.json",
+        "jump_type": "Toeloop",
+        "ordered_event_ids": [
+          "e4",
+          "e2",
+          "e5",
+          "e7"
+        ],
+        "ordered_event_labels": [
+          "edge inside",
+          "backward jump",
+          "toe_pick yes",
+          "land same"
+        ],
+        "expected": {
+          "toe_pick": "e5",
+          "direction": "e2",
+          "edge": "e3",
+          "landing": "e7"
+        },
+        "predicted": {
+          "toe_pick": "e5",
+          "direction": "e2",
+          "edge": "e4",
+          "landing": "e7"
+        },
+        "component_matches": {
+          "toe_pick": true,
+          "direction": true,
+          "edge": false,
+          "landing": true
+        },
+        "relevant_groups": [
+          "toe_pick",
+          "direction",
+          "edge",
+          "landing"
+        ],
+        "expected_event_ids": [
+          "e2",
+          "e3",
+          "e5",
+          "e7"
+        ],
+        "predicted_event_ids": [
+          "e2",
+          "e4",
+          "e5",
+          "e7"
+        ],
+        "missing_expected_event_ids": [
+          "e3"
+        ],
+        "unexpected_event_ids": [
+          "e4"
+        ],
+        "biomechanical_match": false
+      }
+    ]
+  }
+}
