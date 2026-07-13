@@ -1,16 +1,16 @@
 # Vision AI - Figure-Skating Jump Analysis Pipeline
 
-An interpretable pipeline that represents a complex athletic action — a figure-skating jump — not as a single class label, but as a **wiring diagram of biomechanical sub-events**: which events occurred, in what order, and how they relate. The input is 3D motion-capture data; the output is a symbolic event sequence and a structured clustering of jumps by shared event-order structure.
+An interpretable pipeline that represents a complex athletic action (a figure-skating jump), not as a single class label, but as a **wiring diagram of biomechanical sub-events**: which events occurred, in what order, and how they relate. The input is 3D motion-capture data; the output is a symbolic event sequence and a structured clustering of jumps by shared event-order structure.
 
-Instead of a black-box classifier that emits `"Axel"` or `"Lutz"`, this pipeline decomposes each jump into four biomechanical sub-events — **takeoff direction, edge type, toe-pick use, and landing-foot relation** — assigns human-readable symbolic labels, and analyzes the ordering and relations among them.
+Instead of a black-box classifier that emits `"Axel"` or `"Lutz"`, this pipeline decomposes each jump into four biomechanical sub-events, **takeoff direction, edge type, toe-pick use, and landing-foot relation**, assigns human-readable symbolic labels, and analyzes the ordering and relations among them.
 
 ## Why this exists
 
-- **Explainable event representation** — each jump is described by readable events such as `toe-pick yes`, `backward jump`, `outside edge`, `land same`.
-- **Interpretable process structure** — ordering matrices and Hasse structures capture relations among events, making a result closer to a process diagram than an unstructured feature vector.
-- **Component-level error analysis** — when the system fails, the symbolic sequence localizes the error to edge prediction, landing relation, event ordering, or a dataset labeling issue.
-- **Structured clustering** — jumps are grouped by shared event-order structure, surfacing clean families, mixed families, and recurring outliers.
-- **Domain communication** — outputs are readable by people who understand skating, enabling discussion in terms of events and relations rather than marker coordinates or model probabilities.
+- **Explainable event representation**, each jump is described by readable events such as `toe-pick yes`, `backward jump`, `outside edge`, `land same`.
+- **Interpretable process structure**, ordering matrices and Hasse structures capture relations among events, making a result closer to a process diagram than an unstructured feature vector.
+- **Component-level error analysis**, when the system fails, the symbolic sequence localizes the error to edge prediction, landing relation, event ordering, or a dataset labeling issue.
+- **Structured clustering**, jumps are grouped by shared event-order structure, surfacing clean families, mixed families, and recurring outliers.
+- **Domain communication**, outputs are readable by people who understand skating, enabling discussion in terms of events and relations rather than marker coordinates or model probabilities.
 
 ## Event vocabulary
 
@@ -45,11 +45,15 @@ Figure-Skating-Jump-Analysis-Pipeline/
 │   ├── benchmark_event_sequences.py    # benchmark against biomechanical expectations
 │   ├── *_README.md                     # per-component notes
 │   └── *_model_outputs_*/              # kept model.pkl artifacts + metrics + manifests
-├── clustering/             # symbolic ordering analysis + Hasse-style clustering
-│   ├── newAlgV4.py                     # per-sequence M_c + consensus matrix M
-│   ├── Alg_Most_Rel_W.py, find_best_I_order.py, search_best_centroid_distinct.py
-│   ├── plot_consensus.py, summary*.csv
-│   └── hasse/                          # Hasse-diagram graph + clustering
+├── clustering/
+│   ├── legacy/                         # matrix/catalog Hasse pipeline and JSON-only results
+│   │   ├── newAlgV4.py                 # per-sequence M_c + consensus matrix M
+│   │   ├── summary*.csv, plot_consensus.py
+│   │   └── hasse/                      # Hasse catalog, graph, and reachability clustering
+│   └── new clustering/                 # direct sequence-to-DAG Hasse engine
+│       ├── engine.py, input_loader.py, run.py
+│       ├── results.md                  # recorded two-stage run
+│       └── webapp/                     # local interactive UI
 ├── figures/                # pipeline architecture diagrams and frames
 └── reference.md            # lab notebook: setup, debugging, outputs, final results
 ```
@@ -75,7 +79,7 @@ The excluded `c3d/` clips come from the published FS-Jump3D dataset and are not 
 |---|---|
 | `detect_toe_pick_from_c3d.py` | Core low-level marker loader and toe-pick detector. Despite the name it supports both `.c3d` and `.json`, and provides shared utilities: file iteration, marker loading, stable naming, ground-frame inference, and the QTM JSON multi-part merge logic. |
 | `detect_forward_backward_from_c3d.py` | Computes geometric signals around takeoff to estimate a forward vs backward approach; outputs feed the direction classifier. |
-| `detect_edge_type_from_c3d.py` | Extracts takeoff-edge cues for inside-vs-outside discrimination — critical for separating Flip from Lutz. |
+| `detect_edge_type_from_c3d.py` | Extracts takeoff-edge cues for inside-vs-outside discrimination (critical for separating Flip from Lutz). |
 | `detect_same_foot_from_c3d.py` | Estimates whether takeoff and landing occur on the same or different foot by combining landing-support and transition cues. |
 | `train_toe_pick_model.py` | Trains toe-pick vs non-toe-pick (positives: Flip, Lutz, Toeloop; negatives: Axel, Loop, Salchow). Saves `model.pkl`, dataset snapshots, split manifests, metrics. |
 | `train_forward_backward_model.py` | Trains the takeoff-direction classifier (Axel = forward, other single jumps = backward). |
@@ -83,14 +87,14 @@ The excluded `c3d/` clips come from the published FS-Jump3D dataset and are not 
 | `train_same_foot_model.py` | Trains the landing-relation classifier (Loop, Toeloop = same-foot; Axel, Flip, Lutz, Salchow = different-foot). |
 | `run_event_sequence_from_c3d.py` | Main event-sequence runner: loads a clip, runs all four detectors, reconstructs the exact model feature vectors, predicts the four properties, maps to `e1`–`e8`, and orders by clip-specific anchor times. |
 | `run_event_sequence_forced_order_from_c3d.py` | Wrapper that reorders symbols into fixed `e1`→`e8` order (ablation/comparison). |
-| `run_event_sequence_staged_order_from_c3d.py` | Wrapper applying staged ordering (`e1–e4`, then `e5/e6`, then `e7/e8`) — the version used for the main clustering results. |
+| `run_event_sequence_staged_order_from_c3d.py` | Wrapper applying staged ordering (`e1–e4`, then `e5/e6`, then `e7/e8`), the version used for the main clustering results. |
 | `benchmark_event_sequences.py` | Benchmarks event sequences against biomechanical expectations: exact event-family correctness, per-component and per-jump accuracy, and failure cases. |
 
-### Clustering (`clustering/`)
+### Legacy clustering (`clustering/legacy/`)
 
 | Script | Role |
 |---|---|
-| `newAlgV4.py` | Builds per-sequence ordering matrices `M_c` and one consensus matrix `M` for a chosen event subset — the bridge between symbolic sequences and graph-level clustering. |
+| `newAlgV4.py` | Builds per-sequence ordering matrices `M_c` and one consensus matrix `M` for a chosen event subset, the bridge between symbolic sequences and graph-level clustering. |
 | `Alg_Most_Rel_W.py` | Relation-based analysis utility over symbolic event structures. |
 | `find_best_I_order.py` | Searches event orders / candidate subsets to identify useful input orderings for matrix construction. |
 | `search_best_centroid_distinct.py` | Searches for centroid-like representatives / distinct grouping structures among sequence-derived matrices. |
@@ -98,25 +102,40 @@ The excluded `c3d/` clips come from the published FS-Jump3D dataset and are not 
 | `hasse/graphG_hasse.py` | Builds the graph of candidate Hasse-diagram matrices, computes adjacency, and derives the reduced graph used in clustering. |
 | `hasse/hasse clustering.py` | Matches `M_c` matrices to Hasse nodes, evaluates coverage/reachability, and finds small high-coverage combinations of Hasse structures. |
 
+### New clustering (`clustering/new clustering/`)
+
+| File | Role |
+|---|---|
+| `engine.py` | Constructs Hasse DAG candidates directly from event sequences, computes qualifying subsets, and returns source clusters. |
+| `input_loader.py` | Loads sequence data from JSON or CSV. |
+| `run.py` | Command-line entry point for the direct sequence-to-DAG engine. |
+| `webapp/` | Local UI for initial runs and cluster refinements. |
+| `results.md` | Records the two-stage figure-skating run and final cluster map. |
+
 ## End-to-end pipeline
 
-1. **Input clip** — a motion-capture clip from `FS-Jump3D/json`, grouped by skater and jump family.
-2. **Detector pass** — four detectors (toe-pick, forward/backward, edge-type, same-foot) act as a **biomechanical feature extractor**, producing engineered numerical features, timing windows, anchor frames, and confidence cues — *not* the final labels.
-3. **Feature-based model inference** — the event-sequence runner reconstructs the exact feature vectors used in training and applies the kept `model.pkl` artifacts, keeping training and inference distributions aligned.
-4. **Symbolic event construction** — the four property predictions map to event IDs `e1`–`e8`.
-5. **Event ordering** — natural (by anchor times), forced (`e1`→`e8`), or **staged** (`e1–e4`, then `e5/e6`, then `e7/e8`). Staged ordering is used for downstream clustering: it preserves biomechanical structure while reducing local timing ambiguity.
-6. **Benchmarking** — the symbolic sequence is compared against expected per-family signatures.
-7. **Clustering** — the staged `summary.csv` feeds symbolic clustering; `newAlgV4.py` builds ordering matrices and the Hasse pipeline groups related structures.
+1. **Input clip**, a motion-capture clip from `FS-Jump3D/json`, grouped by skater and jump family.
+2. **Detector pass**, four detectors (toe-pick, forward/backward, edge-type, same-foot) act as a **biomechanical feature extractor**, producing engineered numerical features, timing windows, anchor frames, and confidence cues (not the final labels).
+3. **Feature-based model inference**, the event-sequence runner reconstructs the exact feature vectors used in training and applies the kept `model.pkl` artifacts, keeping training and inference distributions aligned.
+4. **Symbolic event construction**, the four property predictions map to event IDs `e1`–`e8`.
+5. **Event ordering**, natural (by anchor times), forced (`e1`→`e8`), or **staged** (`e1–e4`, then `e5/e6`, then `e7/e8`). Staged ordering is used for downstream clustering: it preserves biomechanical structure while reducing local timing ambiguity.
+6. **Benchmarking**, the symbolic sequence is compared against expected per-family signatures.
+7. **Legacy clustering**, the staged `summary.csv` feeds `newAlgV4.py`, which builds ordering matrices for matching against a precomputed Hasse catalog.
+8. **New clustering**, the direct engine consumes JSON or CSV sequences, constructs Hasse DAG candidates, and supports targeted re-clustering of a mixed cluster.
 
-### Iterative Hasse clustering
+### Legacy iterative Hasse clustering
 
-The Hasse pipeline is designed around **small event subsets (≤ ~5 nodes at a time)**, so clustering is applied iteratively rather than once over the full vocabulary:
+The legacy pipeline uses small event subsets (≤ ~5 nodes at a time), so it clusters iteratively rather than once over the full vocabulary:
 
-1. **Coarse split** — subset `{e5,e6,e7,e8}` isolates strong Toeloop and Loop clusters, leaving a mixed Axel/Salchow cluster and a mixed Flip/Lutz cluster.
-2. **Axel vs Salchow** — restrict to the mixed cluster and use a direction-focused subset (`{e1,e2}` / `{e1,e2,e5,e6}`).
-3. **Flip vs Lutz** — restrict to the mixed cluster and use an edge-focused subset (`{e3,e4}` / `{e3,e4,e5,e8}`).
+1. **Coarse split**, subset `{e5,e6,e7,e8}` isolates strong Toeloop and Loop clusters, leaving a mixed Axel/Salchow cluster and a mixed Flip/Lutz cluster.
+2. **Axel vs Salchow**, restrict to the mixed cluster and use a direction-focused subset (`{e1,e2}` / `{e1,e2,e5,e6}`).
+3. **Flip vs Lutz**, restrict to the mixed cluster and use an edge-focused subset (`{e3,e4}` / `{e3,e4,e5,e8}`).
 
-This works around the event-set-size constraint while still yielding a full six-family partition, and keeps the clustering closer to **structure discovery over event-order relations** than to ordinary centroid clustering.
+This produces a six-family partition while keeping clustering closer to **structure discovery over event-order relations** than ordinary centroid clustering.
+
+### New direct sequence-to-DAG clustering
+
+The new engine does not use legacy `M_c` matrices or a precomputed Hasse catalog. It derives candidate Hasse DAGs from each sequence, selects qualifying subsets using `r` and coverage threshold `t`, then returns source subsets. The recorded figure-skating run separates the high-confidence groups first and re-clusters the mixed Flip/Lutz group with edge events enabled.
 
 ## Models
 
@@ -136,38 +155,47 @@ Kept artifacts loaded by the event-sequence runner:
 | Edge type (Flip vs Lutz) | `normalized_full` | `logreg_c03` | 0.938 | 0.835 |
 | Same-foot vs different-foot | `aux_fused` | `hist_gb` | 0.938 | 0.798 |
 
-Leave-one-skater-out (LOSO) is treated as the stronger generalization benchmark — a proxy for transfer to unseen athletes. The same-foot model is the most integrative: its `aux_fused` profile fuses auxiliary outputs (toe-pick/edge/direction probabilities) from the other branches.
+Leave-one-skater-out (LOSO) is treated as the stronger generalization benchmark (a proxy for transfer to unseen athletes). The same-foot model is the most integrative: its `aux_fused` profile fuses auxiliary outputs (toe-pick/edge/direction probabilities) from the other branches.
 
 **What the kept feature profiles mean:**
 
-- **`full` (toe-pick)** — keeps the entire engineered cue set rather than a pruned subset: toe-gap geometry, heel-to-toe behavior, opposite-foot unloading, toe lag relative to pelvis motion, release timing, lingering-contact penalties, same-foot push penalties, and free-leg overswing penalties. Favors broad cue coverage over aggressive pruning.
-- **`takeoff_core` (forward/backward)** — keeps the most causal approach-to-takeoff signals: blade-travel alignment, heel/ankle lead cues, torso/shoulder orientation relative to travel, timing-to-takeoff, and takeoff-foot confidence. Avoids skater-style-specific global diagnostics.
-- **`normalized_full` (edge type)** — keeps the broad edge-feature set but normalizes geometry by body scale, foot/shank/leg length, and pelvis width so raw millimeter values don't overfit to athlete size; adds short-window temporal change features around takeoff.
-- **`aux_fused` (same-foot)** — fuses same-foot detector features with auxiliary model outputs: landing-support asymmetry, post-touchdown persistence, takeoff/landing side consistency, toe-pick side cues, and auxiliary toe-pick/edge/direction probabilities. Models landing as a relational decision supported by the rest of the pipeline.
+- **`full` (toe-pick)**, keeps the entire engineered cue set rather than a pruned subset: toe-gap geometry, heel-to-toe behavior, opposite-foot unloading, toe lag relative to pelvis motion, release timing, lingering-contact penalties, same-foot push penalties, and free-leg overswing penalties. Favors broad cue coverage over aggressive pruning.
+- **`takeoff_core` (forward/backward)**, keeps the most causal approach-to-takeoff signals: blade-travel alignment, heel/ankle lead cues, torso/shoulder orientation relative to travel, timing-to-takeoff, and takeoff-foot confidence. Avoids skater-style-specific global diagnostics.
+- **`normalized_full` (edge type)**, keeps the broad edge-feature set but normalizes geometry by body scale, foot/shank/leg length, and pelvis width so raw millimeter values don't overfit to athlete size; adds short-window temporal change features around takeoff.
+- **`aux_fused` (same-foot)**, fuses same-foot detector features with auxiliary model outputs: landing-support asymmetry, post-touchdown persistence, takeoff/landing side consistency, toe-pick side cues, and auxiliary toe-pick/edge/direction probabilities. Models landing as a relational decision supported by the rest of the pipeline.
 
 **Selection strategies:**
 
-- **`train_cv`** — ordinary stratified cross-validation on the training split only, keeping the test split untouched for final evaluation (used by the kept toe-pick model).
-- **`hybrid_cv`** — more conservative; balances clip-level and skater-aware validation during selection (used by the forward/backward, edge, and same-foot models, where robustness to unseen skaters matters more).
+- **`train_cv`**, ordinary stratified cross-validation on the training split only, keeping the test split untouched for final evaluation (used by the kept toe-pick model).
+- **`hybrid_cv`**, more conservative; balances clip-level and skater-aware validation during selection (used by the forward/backward, edge, and same-foot models, where robustness to unseen skaters matters more).
 
 ## Results
 
-**Event-sequence benchmark** (staged, Flip/Lutz edge-specific — `processing/event_sequence_outputs_staged_all_json/benchmark_edge_flip_lutz_only.json`):
+**Event-sequence benchmark** (staged, Flip/Lutz edge-specific, `processing/event_sequence_outputs_staged_all_json/benchmark_edge_flip_lutz_only.json`):
 
 - **229 / 240 = 95.4%** exact biomechanically-correct clips.
-- Component accuracy — toe-pick **97.9%**, direction **99.6%**, edge **62.5%**, landing **97.9%**.
-- Per-family exact — Axel 100%, Salchow 100%, Toeloop 97.5%, Flip 95.0%, Loop 92.5%, Lutz 87.5%.
+- Component accuracy, toe-pick **97.9%**, direction **99.6%**, edge **62.5%**, landing **97.9%**.
+- Per-family exact, Axel 100%, Salchow 100%, Toeloop 97.5%, Flip 95.0%, Loop 92.5%, Lutz 87.5%.
 
 The main remaining weakness is the Flip/Lutz edge decision; the rest of the symbolic pipeline is already very strong.
 
-**Staged JSON-only clustering:**
+### Legacy clustering results
+
+The legacy matrix/catalog pipeline ran on 240 staged JSON sequences:
 
 - Weighted cluster quality **230 / 240 = 95.8%**, mean cluster purity **96.0%**.
-- Per-family purity — Loop 100%, Axel 100%, Flip 97.4%, Salchow 95.2%, Lutz 94.7%, Toeloop 88.6%.
+- Per-family purity, Loop 100%, Axel 100%, Flip 97.4%, Salchow 95.2%, Lutz 94.7%, Toeloop 88.6%.
 
-The JSON-only result improved on the earlier c3d-based **210/240 = 87.5%** — driven mainly by the Skater_A Salchow/Toeloop **data-alignment correction**, not a model retraining breakthrough.
+The JSON-only result improved on the earlier c3d-based **210/240 = 87.5%**, driven mainly by the Skater_A Salchow/Toeloop **data-alignment correction**, not a model retraining breakthrough.
 
-**Two-stage Hasse run (new pipeline, 239 sequences):** an initial pass (`r=5`, `t=95%`, subset `{e1,e2,e5,e6,e7,e8}`) yields 5 clusters with one mixed Flip+Lutz pool (C3, 76 rows sharing `e2→e5→e8`); refining C3 (`r=2`, `t=100%`, all events) splits it via the `e3→e2` (outside → Lutz) vs `e4→e2` (inside → Flip) edge, giving a complete six-family partition: Axel 40, Toeloop 44, Lutz 37, Flip 39, Loop 37, Salchow 42.
+### New clustering results
+
+The new direct sequence-to-DAG engine processed 239 sequences in two stages. Its recorded results are in [`clustering/new clustering/results.md`](<clustering/new clustering/results.md>):
+
+1. Initial run (`r=5`, `t=95%`, `{e1,e2,e5,e6,e7,e8}`) produced five clusters: Axel 40, Toeloop 44, Flip/Lutz mixed 76, Loop 37, and Salchow 42.
+2. Refining the 76-row Flip/Lutz cluster (`r=2`, `t=100%`, all events) produced Lutz 37 and Flip 39.
+
+The final map contains six clusters: Axel 40, Toeloop 44, Lutz 37, Flip 39, Loop 37, and Salchow 42.
 
 ## Broader relevance
 
