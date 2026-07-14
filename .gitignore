@@ -14,6 +14,8 @@ repository_report.tex
 repository_report.pdf
 *.tex
 *.pdf
+processing/event_sequence_outputs_timing_v1
+processing/timing_v1
 
 # Raw c3d modality excluded to keep the repo lean.
 # The recommended pipeline input is the JSON modality (FS-Jump3D/json),
