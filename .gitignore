@@ -14,6 +14,7 @@ repository_report.tex
 repository_report.pdf
 *.tex
 *.pdf
+/figures/
 processing/event_sequence_outputs_timing_v1
 processing/timing_v1
 
