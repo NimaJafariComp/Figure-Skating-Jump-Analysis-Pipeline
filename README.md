@@ -203,6 +203,12 @@ Leave-one-skater-out (LOSO) is treated as the stronger generalization benchmark 
 
 The main remaining weakness is the Flip/Lutz edge decision; the rest of the symbolic pipeline is already very strong.
 
+### Model evaluation visualizations
+
+The four panels below are count-based confusion matrices from the saved held-out test predictions. Rows are true labels and columns are predicted labels.
+
+![Held-out component-classifier confusion matrices](figures/readme/model_confusion_matrices.png)
+
 ### Legacy clustering results
 
 The legacy matrix/catalog pipeline ran on 240 staged JSON sequences:
