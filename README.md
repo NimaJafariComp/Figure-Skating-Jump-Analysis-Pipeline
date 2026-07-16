@@ -4,6 +4,15 @@ An interpretable pipeline that represents a complex athletic action (a figure-sk
 
 Instead of a black-box classifier that emits `"Axel"` or `"Lutz"`, this pipeline decomposes each jump into four biomechanical sub-events, **takeoff direction, edge type, toe-pick use, and landing-foot relation**, assigns human-readable symbolic labels, and analyzes the ordering and relations among them.
 
+<p align="center">
+  <img src="figures/jump_figures/axel/axel_7_frames_106_194_loop.gif" alt="Axel motion-capture animation" width="15%" />
+  <img src="figures/jump_figures/flip/flip_7_frames_132_220_loop.gif" alt="Flip motion-capture animation" width="15%" />
+  <img src="figures/jump_figures/loop/loop_4_frames_100_220_loop.gif" alt="Loop motion-capture animation" width="15%" />
+  <img src="figures/jump_figures/lutz/lutz_4_frames_82_170_loop.gif" alt="Lutz motion-capture animation" width="15%" />
+  <img src="figures/jump_figures/salchow/salchow_8_frames_63_151_loop.gif" alt="Salchow motion-capture animation" width="15%" />
+  <img src="figures/jump_figures/toeloop/toeloop_2_frames_86_174_loop.gif" alt="Toeloop motion-capture animation" width="15%" />
+</p>
+
 ## Why this exists
 
 - **Explainable event representation**, each jump is described by readable events such as `toe-pick yes`, `backward jump`, `outside edge`, `land same`.
@@ -211,6 +220,7 @@ The new direct sequence-to-DAG engine used the stagedV2 event sequences and proc
 2. Refining the 76-row Flip/Lutz cluster (`r=2`, `t=100%`, effective events `{e2,e3,e4,e5,e8}`) produced Lutz 37 and Flip 39. The final Hasse graphs are non-linear: `e2` and the edge event (`e3` for Lutz, `e4` for Flip) both point to `e5`, followed by `e8`.
 
 The final map contains six clusters: Axel 40, Toeloop 44, Lutz 37, Flip 39, Loop 37, and Salchow 42.
+
 
 ## Broader relevance
 

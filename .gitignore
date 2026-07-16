@@ -14,7 +14,14 @@ repository_report.tex
 repository_report.pdf
 *.tex
 *.pdf
-/figures/
+/figures/*
+!/figures/jump_figures/
+!/figures/jump_figures/*/
+/figures/jump_figures/*/*
+!/figures/jump_figures/*/*.gif
+!/figures/readme/
+/figures/readme/*
+!/figures/readme/model_confusion_matrices.png
 processing/event_sequence_outputs_timing_v1
 processing/timing_v1
 
