@@ -91,6 +91,20 @@ The excluded `c3d/` clips come from the published FS-Jump3D dataset and are not 
 | `run_event_sequence_stagedV2_order_from_c3d.py` | V2 staged-order wrapper used for the direct Hasse clustering results: within each stage, `anchor_frame → window_start → duration`, with no model-name tie-breaker. |
 | `benchmark_event_sequences.py` | Benchmarks event sequences against biomechanical expectations: exact event-family correctness, per-component and per-jump accuracy, and failure cases. |
 
+### Motion-capture figure rendering
+
+`FS-Jump3D/visualization.py` adapts the official FS-Jump3D developers' Plotly visualizer and original 84-keypoint rig for this repository's QTM JSON/C3D clips. It constructs the same indexed pose representation that the provider's `.npy` visualization notebook expects, then saves interactive HTML frames by default or PNG images for the paper.
+
+```bash
+uv run --with numpy --with plotly --with 'kaleido==0.2.1' \
+  FS-Jump3D/visualization.py \
+  FS-Jump3D/json/Skater_A/Axel/Axel_1.json \
+  --frames 109,133,145,161,185 \
+  --format png --hide-labels
+```
+
+Frames are written to `figures/jump_frames` unless `--out-dir` is specified. The bundled Kaleido version in the example produces PNGs without Chrome; interactive HTML does not require Kaleido. The original visualizer and rig are credited in the script header and come from the [official FS-Jump3D repository](https://github.com/ryota-skating/FS-Jump3D).
+
 ### Legacy clustering (`clustering/legacy/`)
 
 | Script | Role |
