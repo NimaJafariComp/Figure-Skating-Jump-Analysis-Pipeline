@@ -1,5 +1,5 @@
 {
-  "input_path": "/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new way/FS-Jump3D/json/Skater_B/Loop/Loop_4.json",
+  "input_path": "/Users/nimajafari/Programming/research/vision-Ai/figure_skating/Figure-Skating-Jump-Analysis-Pipeline/FS-Jump3D/json/Skater_B/Loop/Loop_4.json",
   "source_type": "qtm_json",
   "fps": 60.0,
   "shared_phase": {
@@ -19,13 +19,13 @@
   },
   "ordered_event_ids": [
     "e2",
-    "e3",
+    "e4",
     "e6",
     "e7"
   ],
   "ordered_event_labels": [
     "backward jump",
-    "takeoff edge out",
+    "edge inside",
     "toe_pick no",
     "land same"
   ],
@@ -39,8 +39,8 @@
       "end": 152
     },
     {
-      "event_id": "e3",
-      "label": "takeoff edge out",
+      "event_id": "e4",
+      "label": "edge inside",
       "temporal_kind": "point",
       "anchor": 152,
       "start": 152,
@@ -75,13 +75,13 @@
       "anchor_frame": 152,
       "window_start": 140,
       "window_end": 152,
-      "confidence": 0.8512402003164334,
+      "confidence": 0.9583792580839375,
       "value_known": true,
       "raw_decision": {
         "value": "backward",
-        "confidence": 0.8512402003164334,
-        "forward_probability": 0.07437989984178327,
-        "backward_probability": 0.9256201001582167,
+        "confidence": 0.9583792580839375,
+        "forward_probability": 0.020810370958031246,
+        "backward_probability": 0.9791896290419687,
         "takeoff_foot": "R",
         "takeoff_foot_confidence": 1.0,
         "direction_frame": 152,
@@ -120,25 +120,25 @@
           "takeoff_foot_source": "phase_support",
           "takeoff_foot_confidence_used": 1.0
         },
-        "model_name": "logreg_l1",
+        "model_name": "logreg",
         "feature_profile": "takeoff_core"
       }
     },
     {
       "model": "edge_type",
-      "label": "takeoff edge out",
-      "event_id": "e3",
+      "label": "edge inside",
+      "event_id": "e4",
       "temporal_kind": "point",
       "anchor_frame": 152,
       "window_start": 152,
       "window_end": 152,
-      "confidence": 0.6460990304261397,
+      "confidence": 0.8819806541665631,
       "value_known": true,
       "raw_decision": {
-        "value": "outside",
-        "confidence": 0.6460990304261397,
-        "inside_probability": 0.17695048478693015,
-        "outside_probability": 0.8230495152130699,
+        "value": "inside",
+        "confidence": 0.8819806541665631,
+        "inside_probability": 0.9409903270832816,
+        "outside_probability": 0.059009672916718436,
         "takeoff_foot": "R",
         "takeoff_foot_confidence": 1.0,
         "edge_frame": 152,
@@ -179,8 +179,8 @@
           "toe_pick_anchor_score": 0.6075317912937732,
           "edge_score_logit": 1.4628282761133389
         },
-        "model_name": "logreg_c03",
-        "feature_profile": "normalized_full"
+        "model_name": "logreg_l1_c01",
+        "feature_profile": "full"
       }
     },
     {
@@ -191,11 +191,11 @@
       "anchor_frame": 150,
       "window_start": 150,
       "window_end": 150,
-      "confidence": 0.999680410480907,
+      "confidence": 0.9988886475319844,
       "value_known": true,
       "raw_decision": {
         "value": false,
-        "confidence": 0.999680410480907,
+        "confidence": 0.9988886475319844,
         "toe_pick_foot": "R",
         "toe_pick_frame": 150,
         "takeoff_frame": 152,
@@ -238,7 +238,7 @@
           "lingering_contact_penalty": 0.0,
           "no_release_penalty": 0.0
         },
-        "model_probability": 0.00015979475954654965,
+        "model_probability": 0.0005556762340078296,
         "model_name": "hist_gb",
         "feature_profile": "full"
       }
@@ -251,13 +251,13 @@
       "anchor_frame": 173,
       "window_start": 173,
       "window_end": 173,
-      "confidence": 0.9735468985727089,
+      "confidence": 0.9898845993988101,
       "value_known": true,
       "raw_decision": {
         "value": "same_foot",
-        "confidence": 0.9735468985727089,
-        "same_foot_probability": 0.9867734492863545,
-        "different_foot_probability": 0.013226550713645535,
+        "confidence": 0.9898845993988101,
+        "same_foot_probability": 0.9949422996994051,
+        "different_foot_probability": 0.005057700300594936,
         "jump_takeoff_foot": "R",
         "jump_takeoff_foot_confidence": 1.0,
         "jump_takeoff_foot_source": "phase_support",
@@ -353,10 +353,7 @@
     "Forward/backward is represented as a range over the approach-to-takeoff window.",
     "The same-foot event is treated as a landing outcome, so its time is the landing frame.",
     "Ordering uses anchor time for all four event types; start/end are kept as supporting model-window metadata.",
-    "If two events share the same anchor frame, ties are broken by window start, duration, and model name.",
-    "This variant uses staged ordering: e1-e4 first, then e5/e6, then e7/e8 last.",
-    "Within each stage, events are ordered by their anchor-time detection frame.",
-    "If edge and forward/backward share the same anchor frame inside the e1-e4 stage, edge is placed first.",
+    "If two events share the same anchor frame, ties are broken by window start and duration; exact residual ties retain stable input order.",
     "This variant uses stagedV2 ordering: e1-e4 first, then e5/e6, then e7/e8.",
     "Within each stage, events are ordered by anchor frame.",
     "Ties use window start, then window duration; exact residual ties retain stable input order.",

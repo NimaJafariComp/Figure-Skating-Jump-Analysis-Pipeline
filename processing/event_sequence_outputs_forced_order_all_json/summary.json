@@ -648,13 +648,13 @@
     "input": "FS-Jump3D/json/Skater_A/Salchow/Salchow_3.json",
     "ordered_event_ids": [
       "e2",
-      "e4",
+      "e3",
       "e6",
       "e8"
     ],
     "ordered_event_labels": [
       "backward jump",
-      "edge inside",
+      "takeoff edge out",
       "toe_pick no",
       "land diff"
     ]
@@ -663,13 +663,13 @@
     "input": "FS-Jump3D/json/Skater_A/Salchow/Salchow_4.json",
     "ordered_event_ids": [
       "e2",
-      "e4",
+      "e3",
       "e6",
       "e8"
     ],
     "ordered_event_labels": [
       "backward jump",
-      "edge inside",
+      "takeoff edge out",
       "toe_pick no",
       "land diff"
     ]
@@ -678,13 +678,13 @@
     "input": "FS-Jump3D/json/Skater_A/Salchow/Salchow_5.json",
     "ordered_event_ids": [
       "e2",
-      "e4",
+      "e3",
       "e6",
       "e8"
     ],
     "ordered_event_labels": [
       "backward jump",
-      "edge inside",
+      "takeoff edge out",
       "toe_pick no",
       "land diff"
     ]
@@ -723,13 +723,13 @@
     "input": "FS-Jump3D/json/Skater_A/Salchow/Salchow_8.json",
     "ordered_event_ids": [
       "e2",
-      "e4",
+      "e3",
       "e6",
       "e8"
     ],
     "ordered_event_labels": [
       "backward jump",
-      "edge inside",
+      "takeoff edge out",
       "toe_pick no",
       "land diff"
     ]
@@ -798,13 +798,13 @@
     "input": "FS-Jump3D/json/Skater_A/Toeloop/Toeloop_3.json",
     "ordered_event_ids": [
       "e2",
-      "e4",
+      "e3",
       "e5",
       "e7"
     ],
     "ordered_event_labels": [
       "backward jump",
-      "edge inside",
+      "takeoff edge out",
       "toe_pick yes",
       "land same"
     ]
@@ -933,13 +933,13 @@
     "input": "FS-Jump3D/json/Skater_B/Axel/Axel_2.json",
     "ordered_event_ids": [
       "e1",
-      "e4",
+      "e3",
       "e6",
       "e8"
     ],
     "ordered_event_labels": [
       "forward jump",
-      "edge inside",
+      "takeoff edge out",
       "toe_pick no",
       "land diff"
     ]
@@ -948,13 +948,13 @@
     "input": "FS-Jump3D/json/Skater_B/Axel/Axel_3.json",
     "ordered_event_ids": [
       "e1",
-      "e4",
+      "e3",
       "e6",
       "e8"
     ],
     "ordered_event_labels": [
       "forward jump",
-      "edge inside",
+      "takeoff edge out",
       "toe_pick no",
       "land diff"
     ]
@@ -1233,13 +1233,13 @@
     "input": "FS-Jump3D/json/Skater_B/Loop/Loop_2.json",
     "ordered_event_ids": [
       "e2",
-      "e3",
+      "e4",
       "e6",
       "e7"
     ],
     "ordered_event_labels": [
       "backward jump",
-      "takeoff edge out",
+      "edge inside",
       "toe_pick no",
       "land same"
     ]
@@ -1248,13 +1248,13 @@
     "input": "FS-Jump3D/json/Skater_B/Loop/Loop_3.json",
     "ordered_event_ids": [
       "e2",
-      "e3",
+      "e4",
       "e6",
       "e7"
     ],
     "ordered_event_labels": [
       "backward jump",
-      "takeoff edge out",
+      "edge inside",
       "toe_pick no",
       "land same"
     ]
@@ -1263,13 +1263,13 @@
     "input": "FS-Jump3D/json/Skater_B/Loop/Loop_4.json",
     "ordered_event_ids": [
       "e2",
-      "e3",
+      "e4",
       "e6",
       "e7"
     ],
     "ordered_event_labels": [
       "backward jump",
-      "takeoff edge out",
+      "edge inside",
       "toe_pick no",
       "land same"
     ]
@@ -1278,13 +1278,13 @@
     "input": "FS-Jump3D/json/Skater_B/Loop/Loop_5.json",
     "ordered_event_ids": [
       "e2",
-      "e3",
+      "e4",
       "e6",
       "e7"
     ],
     "ordered_event_labels": [
       "backward jump",
-      "takeoff edge out",
+      "edge inside",
       "toe_pick no",
       "land same"
     ]
@@ -1293,14 +1293,14 @@
     "input": "FS-Jump3D/json/Skater_B/Loop/Loop_6.json",
     "ordered_event_ids": [
       "e2",
-      "e3",
-      "e5",
+      "e4",
+      "e6",
       "e7"
     ],
     "ordered_event_labels": [
       "backward jump",
-      "takeoff edge out",
-      "toe_pick yes",
+      "edge inside",
+      "toe_pick no",
       "land same"
     ]
   },
@@ -1308,13 +1308,13 @@
     "input": "FS-Jump3D/json/Skater_B/Loop/Loop_7.json",
     "ordered_event_ids": [
       "e2",
-      "e3",
+      "e4",
       "e6",
       "e7"
     ],
     "ordered_event_labels": [
       "backward jump",
-      "takeoff edge out",
+      "edge inside",
       "toe_pick no",
       "land same"
     ]
@@ -1323,13 +1323,13 @@
     "input": "FS-Jump3D/json/Skater_B/Loop/Loop_8.json",
     "ordered_event_ids": [
       "e2",
-      "e3",
+      "e4",
       "e6",
       "e7"
     ],
     "ordered_event_labels": [
       "backward jump",
-      "takeoff edge out",
+      "edge inside",
       "toe_pick no",
       "land same"
     ]
@@ -1353,14 +1353,14 @@
     "input": "FS-Jump3D/json/Skater_B/Lutz/Lutz_1.json",
     "ordered_event_ids": [
       "e2",
-      "e4",
-      "e6",
+      "e3",
+      "e5",
       "e8"
     ],
     "ordered_event_labels": [
       "backward jump",
-      "edge inside",
-      "toe_pick no",
+      "takeoff edge out",
+      "toe_pick yes",
       "land diff"
     ]
   },
@@ -1445,13 +1445,13 @@
       "e1",
       "e3",
       "e5",
-      "e8"
+      "e7"
     ],
     "ordered_event_labels": [
       "forward jump",
       "takeoff edge out",
       "toe_pick yes",
-      "land diff"
+      "land same"
     ]
   },
   {
@@ -1563,13 +1563,13 @@
     "input": "FS-Jump3D/json/Skater_B/Salchow/Salchow_4.json",
     "ordered_event_ids": [
       "e2",
-      "e4",
+      "e3",
       "e6",
       "e8"
     ],
     "ordered_event_labels": [
       "backward jump",
-      "edge inside",
+      "takeoff edge out",
       "toe_pick no",
       "land diff"
     ]
@@ -1775,13 +1775,13 @@
       "e2",
       "e3",
       "e5",
-      "e8"
+      "e7"
     ],
     "ordered_event_labels": [
       "backward jump",
       "takeoff edge out",
       "toe_pick yes",
-      "land diff"
+      "land same"
     ]
   },
   {
@@ -1803,13 +1803,13 @@
     "input": "FS-Jump3D/json/Skater_C/Axel/Axel_1.json",
     "ordered_event_ids": [
       "e1",
-      "e4",
+      "e3",
       "e6",
       "e8"
     ],
     "ordered_event_labels": [
       "forward jump",
-      "edge inside",
+      "takeoff edge out",
       "toe_pick no",
       "land diff"
     ]
@@ -1818,13 +1818,13 @@
     "input": "FS-Jump3D/json/Skater_C/Axel/Axel_10.json",
     "ordered_event_ids": [
       "e1",
-      "e4",
+      "e3",
       "e6",
       "e8"
     ],
     "ordered_event_labels": [
       "forward jump",
-      "edge inside",
+      "takeoff edge out",
       "toe_pick no",
       "land diff"
     ]
@@ -1833,13 +1833,13 @@
     "input": "FS-Jump3D/json/Skater_C/Axel/Axel_2.json",
     "ordered_event_ids": [
       "e1",
-      "e4",
+      "e3",
       "e6",
       "e8"
     ],
     "ordered_event_labels": [
       "forward jump",
-      "edge inside",
+      "takeoff edge out",
       "toe_pick no",
       "land diff"
     ]
@@ -1848,13 +1848,13 @@
     "input": "FS-Jump3D/json/Skater_C/Axel/Axel_3.json",
     "ordered_event_ids": [
       "e1",
-      "e4",
+      "e3",
       "e6",
       "e8"
     ],
     "ordered_event_labels": [
       "forward jump",
-      "edge inside",
+      "takeoff edge out",
       "toe_pick no",
       "land diff"
     ]
@@ -1863,13 +1863,13 @@
     "input": "FS-Jump3D/json/Skater_C/Axel/Axel_4.json",
     "ordered_event_ids": [
       "e1",
-      "e4",
+      "e3",
       "e6",
       "e8"
     ],
     "ordered_event_labels": [
       "forward jump",
-      "edge inside",
+      "takeoff edge out",
       "toe_pick no",
       "land diff"
     ]
@@ -1878,13 +1878,13 @@
     "input": "FS-Jump3D/json/Skater_C/Axel/Axel_5.json",
     "ordered_event_ids": [
       "e1",
-      "e4",
+      "e3",
       "e6",
       "e8"
     ],
     "ordered_event_labels": [
       "forward jump",
-      "edge inside",
+      "takeoff edge out",
       "toe_pick no",
       "land diff"
     ]
@@ -1893,13 +1893,13 @@
     "input": "FS-Jump3D/json/Skater_C/Axel/Axel_6.json",
     "ordered_event_ids": [
       "e1",
-      "e4",
+      "e3",
       "e6",
       "e8"
     ],
     "ordered_event_labels": [
       "forward jump",
-      "edge inside",
+      "takeoff edge out",
       "toe_pick no",
       "land diff"
     ]
@@ -1908,13 +1908,13 @@
     "input": "FS-Jump3D/json/Skater_C/Axel/Axel_7.json",
     "ordered_event_ids": [
       "e1",
-      "e4",
+      "e3",
       "e6",
       "e8"
     ],
     "ordered_event_labels": [
       "forward jump",
-      "edge inside",
+      "takeoff edge out",
       "toe_pick no",
       "land diff"
     ]
@@ -1923,13 +1923,13 @@
     "input": "FS-Jump3D/json/Skater_C/Axel/Axel_8.json",
     "ordered_event_ids": [
       "e1",
-      "e4",
+      "e3",
       "e6",
       "e8"
     ],
     "ordered_event_labels": [
       "forward jump",
-      "edge inside",
+      "takeoff edge out",
       "toe_pick no",
       "land diff"
     ]
@@ -1938,13 +1938,13 @@
     "input": "FS-Jump3D/json/Skater_C/Axel/Axel_9.json",
     "ordered_event_ids": [
       "e1",
-      "e4",
+      "e3",
       "e6",
       "e8"
     ],
     "ordered_event_labels": [
       "forward jump",
-      "edge inside",
+      "takeoff edge out",
       "toe_pick no",
       "land diff"
     ]
@@ -2103,13 +2103,13 @@
     "input": "FS-Jump3D/json/Skater_C/Loop/Loop_1.json",
     "ordered_event_ids": [
       "e2",
-      "e3",
+      "e4",
       "e6",
       "e7"
     ],
     "ordered_event_labels": [
       "backward jump",
-      "takeoff edge out",
+      "edge inside",
       "toe_pick no",
       "land same"
     ]
@@ -2118,13 +2118,13 @@
     "input": "FS-Jump3D/json/Skater_C/Loop/Loop_10.json",
     "ordered_event_ids": [
       "e2",
-      "e3",
+      "e4",
       "e6",
       "e7"
     ],
     "ordered_event_labels": [
       "backward jump",
-      "takeoff edge out",
+      "edge inside",
       "toe_pick no",
       "land same"
     ]
@@ -2133,13 +2133,13 @@
     "input": "FS-Jump3D/json/Skater_C/Loop/Loop_2.json",
     "ordered_event_ids": [
       "e2",
-      "e3",
+      "e4",
       "e6",
       "e7"
     ],
     "ordered_event_labels": [
       "backward jump",
-      "takeoff edge out",
+      "edge inside",
       "toe_pick no",
       "land same"
     ]
@@ -2148,13 +2148,13 @@
     "input": "FS-Jump3D/json/Skater_C/Loop/Loop_3.json",
     "ordered_event_ids": [
       "e2",
-      "e3",
+      "e4",
       "e6",
       "e7"
     ],
     "ordered_event_labels": [
       "backward jump",
-      "takeoff edge out",
+      "edge inside",
       "toe_pick no",
       "land same"
     ]
@@ -2163,13 +2163,13 @@
     "input": "FS-Jump3D/json/Skater_C/Loop/Loop_4.json",
     "ordered_event_ids": [
       "e2",
-      "e3",
+      "e4",
       "e6",
       "e7"
     ],
     "ordered_event_labels": [
       "backward jump",
-      "takeoff edge out",
+      "edge inside",
       "toe_pick no",
       "land same"
     ]
@@ -2178,13 +2178,13 @@
     "input": "FS-Jump3D/json/Skater_C/Loop/Loop_5.json",
     "ordered_event_ids": [
       "e2",
-      "e3",
+      "e4",
       "e6",
       "e7"
     ],
     "ordered_event_labels": [
       "backward jump",
-      "takeoff edge out",
+      "edge inside",
       "toe_pick no",
       "land same"
     ]
@@ -2194,18 +2194,33 @@
     "ordered_event_ids": [
       "e2",
       "e3",
-      "e5",
+      "e6",
       "e7"
     ],
     "ordered_event_labels": [
       "backward jump",
       "takeoff edge out",
-      "toe_pick yes",
+      "toe_pick no",
       "land same"
     ]
   },
   {
     "input": "FS-Jump3D/json/Skater_C/Loop/Loop_7.json",
+    "ordered_event_ids": [
+      "e2",
+      "e4",
+      "e6",
+      "e7"
+    ],
+    "ordered_event_labels": [
+      "backward jump",
+      "edge inside",
+      "toe_pick no",
+      "land same"
+    ]
+  },
+  {
+    "input": "FS-Jump3D/json/Skater_C/Loop/Loop_8.json",
     "ordered_event_ids": [
       "e2",
       "e3",
@@ -2220,31 +2235,16 @@
     ]
   },
   {
-    "input": "FS-Jump3D/json/Skater_C/Loop/Loop_8.json",
-    "ordered_event_ids": [
-      "e2",
-      "e3",
-      "e5",
-      "e8"
-    ],
-    "ordered_event_labels": [
-      "backward jump",
-      "takeoff edge out",
-      "toe_pick yes",
-      "land diff"
-    ]
-  },
-  {
     "input": "FS-Jump3D/json/Skater_C/Loop/Loop_9.json",
     "ordered_event_ids": [
       "e2",
-      "e3",
+      "e4",
       "e6",
       "e7"
     ],
     "ordered_event_labels": [
       "backward jump",
-      "takeoff edge out",
+      "edge inside",
       "toe_pick no",
       "land same"
     ]
@@ -2388,13 +2388,13 @@
     "input": "FS-Jump3D/json/Skater_C/Lutz/Lutz_9.json",
     "ordered_event_ids": [
       "e2",
-      "e4",
+      "e3",
       "e5",
       "e8"
     ],
     "ordered_event_labels": [
       "backward jump",
-      "edge inside",
+      "takeoff edge out",
       "toe_pick yes",
       "land diff"
     ]
@@ -2508,13 +2508,13 @@
     "input": "FS-Jump3D/json/Skater_C/Salchow/Salchow_7.json",
     "ordered_event_ids": [
       "e2",
-      "e4",
+      "e3",
       "e6",
       "e8"
     ],
     "ordered_event_labels": [
       "backward jump",
-      "edge inside",
+      "takeoff edge out",
       "toe_pick no",
       "land diff"
     ]
@@ -2553,13 +2553,13 @@
     "input": "FS-Jump3D/json/Skater_C/Toeloop/Toeloop_1.json",
     "ordered_event_ids": [
       "e2",
-      "e4",
+      "e3",
       "e5",
       "e7"
     ],
     "ordered_event_labels": [
       "backward jump",
-      "edge inside",
+      "takeoff edge out",
       "toe_pick yes",
       "land same"
     ]
@@ -2568,14 +2568,14 @@
     "input": "FS-Jump3D/json/Skater_C/Toeloop/Toeloop_10.json",
     "ordered_event_ids": [
       "e2",
-      "e4",
-      "e5",
+      "e3",
+      "e6",
       "e7"
     ],
     "ordered_event_labels": [
       "backward jump",
-      "edge inside",
-      "toe_pick yes",
+      "takeoff edge out",
+      "toe_pick no",
       "land same"
     ]
   },
@@ -2583,13 +2583,13 @@
     "input": "FS-Jump3D/json/Skater_C/Toeloop/Toeloop_2.json",
     "ordered_event_ids": [
       "e2",
-      "e4",
+      "e3",
       "e5",
       "e7"
     ],
     "ordered_event_labels": [
       "backward jump",
-      "edge inside",
+      "takeoff edge out",
       "toe_pick yes",
       "land same"
     ]
@@ -2598,13 +2598,13 @@
     "input": "FS-Jump3D/json/Skater_C/Toeloop/Toeloop_3.json",
     "ordered_event_ids": [
       "e2",
-      "e4",
+      "e3",
       "e5",
       "e7"
     ],
     "ordered_event_labels": [
       "backward jump",
-      "edge inside",
+      "takeoff edge out",
       "toe_pick yes",
       "land same"
     ]
@@ -2613,13 +2613,13 @@
     "input": "FS-Jump3D/json/Skater_C/Toeloop/Toeloop_4.json",
     "ordered_event_ids": [
       "e2",
-      "e4",
+      "e3",
       "e5",
       "e7"
     ],
     "ordered_event_labels": [
       "backward jump",
-      "edge inside",
+      "takeoff edge out",
       "toe_pick yes",
       "land same"
     ]
@@ -2628,13 +2628,13 @@
     "input": "FS-Jump3D/json/Skater_C/Toeloop/Toeloop_5.json",
     "ordered_event_ids": [
       "e2",
-      "e4",
+      "e3",
       "e5",
       "e7"
     ],
     "ordered_event_labels": [
       "backward jump",
-      "edge inside",
+      "takeoff edge out",
       "toe_pick yes",
       "land same"
     ]
@@ -2643,13 +2643,13 @@
     "input": "FS-Jump3D/json/Skater_C/Toeloop/Toeloop_6.json",
     "ordered_event_ids": [
       "e2",
-      "e4",
+      "e3",
       "e5",
       "e7"
     ],
     "ordered_event_labels": [
       "backward jump",
-      "edge inside",
+      "takeoff edge out",
       "toe_pick yes",
       "land same"
     ]
@@ -2673,13 +2673,13 @@
     "input": "FS-Jump3D/json/Skater_C/Toeloop/Toeloop_8.json",
     "ordered_event_ids": [
       "e2",
-      "e4",
+      "e3",
       "e5",
       "e7"
     ],
     "ordered_event_labels": [
       "backward jump",
-      "edge inside",
+      "takeoff edge out",
       "toe_pick yes",
       "land same"
     ]
@@ -2703,13 +2703,13 @@
     "input": "FS-Jump3D/json/Skater_D/Axel/Axel_1.json",
     "ordered_event_ids": [
       "e1",
-      "e4",
+      "e3",
       "e6",
       "e8"
     ],
     "ordered_event_labels": [
       "forward jump",
-      "edge inside",
+      "takeoff edge out",
       "toe_pick no",
       "land diff"
     ]
@@ -2718,13 +2718,13 @@
     "input": "FS-Jump3D/json/Skater_D/Axel/Axel_10.json",
     "ordered_event_ids": [
       "e1",
-      "e4",
+      "e3",
       "e6",
       "e8"
     ],
     "ordered_event_labels": [
       "forward jump",
-      "edge inside",
+      "takeoff edge out",
       "toe_pick no",
       "land diff"
     ]
@@ -2733,13 +2733,13 @@
     "input": "FS-Jump3D/json/Skater_D/Axel/Axel_2.json",
     "ordered_event_ids": [
       "e1",
-      "e4",
+      "e3",
       "e6",
       "e8"
     ],
     "ordered_event_labels": [
       "forward jump",
-      "edge inside",
+      "takeoff edge out",
       "toe_pick no",
       "land diff"
     ]
@@ -2748,13 +2748,13 @@
     "input": "FS-Jump3D/json/Skater_D/Axel/Axel_3.json",
     "ordered_event_ids": [
       "e1",
-      "e4",
+      "e3",
       "e6",
       "e8"
     ],
     "ordered_event_labels": [
       "forward jump",
-      "edge inside",
+      "takeoff edge out",
       "toe_pick no",
       "land diff"
     ]
@@ -2763,13 +2763,13 @@
     "input": "FS-Jump3D/json/Skater_D/Axel/Axel_4.json",
     "ordered_event_ids": [
       "e1",
-      "e4",
+      "e3",
       "e6",
       "e8"
     ],
     "ordered_event_labels": [
       "forward jump",
-      "edge inside",
+      "takeoff edge out",
       "toe_pick no",
       "land diff"
     ]
@@ -2778,13 +2778,13 @@
     "input": "FS-Jump3D/json/Skater_D/Axel/Axel_5.json",
     "ordered_event_ids": [
       "e1",
-      "e4",
+      "e3",
       "e6",
       "e8"
     ],
     "ordered_event_labels": [
       "forward jump",
-      "edge inside",
+      "takeoff edge out",
       "toe_pick no",
       "land diff"
     ]
@@ -2793,13 +2793,13 @@
     "input": "FS-Jump3D/json/Skater_D/Axel/Axel_6.json",
     "ordered_event_ids": [
       "e1",
-      "e4",
+      "e3",
       "e6",
       "e8"
     ],
     "ordered_event_labels": [
       "forward jump",
-      "edge inside",
+      "takeoff edge out",
       "toe_pick no",
       "land diff"
     ]
@@ -2808,13 +2808,13 @@
     "input": "FS-Jump3D/json/Skater_D/Axel/Axel_7.json",
     "ordered_event_ids": [
       "e1",
-      "e4",
+      "e3",
       "e6",
       "e8"
     ],
     "ordered_event_labels": [
       "forward jump",
-      "edge inside",
+      "takeoff edge out",
       "toe_pick no",
       "land diff"
     ]
@@ -2823,13 +2823,13 @@
     "input": "FS-Jump3D/json/Skater_D/Axel/Axel_8.json",
     "ordered_event_ids": [
       "e1",
-      "e4",
+      "e3",
       "e6",
       "e8"
     ],
     "ordered_event_labels": [
       "forward jump",
-      "edge inside",
+      "takeoff edge out",
       "toe_pick no",
       "land diff"
     ]
@@ -2838,13 +2838,13 @@
     "input": "FS-Jump3D/json/Skater_D/Axel/Axel_9.json",
     "ordered_event_ids": [
       "e1",
-      "e4",
+      "e3",
       "e6",
       "e8"
     ],
     "ordered_event_labels": [
       "forward jump",
-      "edge inside",
+      "takeoff edge out",
       "toe_pick no",
       "land diff"
     ]
@@ -3095,13 +3095,13 @@
       "e2",
       "e4",
       "e6",
-      "e7"
+      "e8"
     ],
     "ordered_event_labels": [
       "backward jump",
       "edge inside",
       "toe_pick no",
-      "land same"
+      "land diff"
     ]
   },
   {
@@ -3155,13 +3155,13 @@
       "e2",
       "e3",
       "e5",
-      "e7"
+      "e8"
     ],
     "ordered_event_labels": [
       "backward jump",
       "takeoff edge out",
       "toe_pick yes",
-      "land same"
+      "land diff"
     ]
   },
   {
@@ -3303,13 +3303,13 @@
     "input": "FS-Jump3D/json/Skater_D/Salchow/Salchow_1.json",
     "ordered_event_ids": [
       "e2",
-      "e4",
+      "e3",
       "e6",
       "e8"
     ],
     "ordered_event_labels": [
       "backward jump",
-      "edge inside",
+      "takeoff edge out",
       "toe_pick no",
       "land diff"
     ]
@@ -3318,13 +3318,13 @@
     "input": "FS-Jump3D/json/Skater_D/Salchow/Salchow_10.json",
     "ordered_event_ids": [
       "e2",
-      "e4",
+      "e3",
       "e6",
       "e8"
     ],
     "ordered_event_labels": [
       "backward jump",
-      "edge inside",
+      "takeoff edge out",
       "toe_pick no",
       "land diff"
     ]
@@ -3333,13 +3333,13 @@
     "input": "FS-Jump3D/json/Skater_D/Salchow/Salchow_2.json",
     "ordered_event_ids": [
       "e2",
-      "e4",
+      "e3",
       "e6",
       "e8"
     ],
     "ordered_event_labels": [
       "backward jump",
-      "edge inside",
+      "takeoff edge out",
       "toe_pick no",
       "land diff"
     ]
@@ -3348,13 +3348,13 @@
     "input": "FS-Jump3D/json/Skater_D/Salchow/Salchow_3.json",
     "ordered_event_ids": [
       "e2",
-      "e4",
+      "e3",
       "e6",
       "e8"
     ],
     "ordered_event_labels": [
       "backward jump",
-      "edge inside",
+      "takeoff edge out",
       "toe_pick no",
       "land diff"
     ]
@@ -3363,13 +3363,13 @@
     "input": "FS-Jump3D/json/Skater_D/Salchow/Salchow_4.json",
     "ordered_event_ids": [
       "e2",
-      "e4",
+      "e3",
       "e6",
       "e8"
     ],
     "ordered_event_labels": [
       "backward jump",
-      "edge inside",
+      "takeoff edge out",
       "toe_pick no",
       "land diff"
     ]
@@ -3378,13 +3378,13 @@
     "input": "FS-Jump3D/json/Skater_D/Salchow/Salchow_5.json",
     "ordered_event_ids": [
       "e2",
-      "e4",
+      "e3",
       "e6",
       "e8"
     ],
     "ordered_event_labels": [
       "backward jump",
-      "edge inside",
+      "takeoff edge out",
       "toe_pick no",
       "land diff"
     ]
@@ -3393,13 +3393,13 @@
     "input": "FS-Jump3D/json/Skater_D/Salchow/Salchow_6.json",
     "ordered_event_ids": [
       "e2",
-      "e4",
+      "e3",
       "e6",
       "e8"
     ],
     "ordered_event_labels": [
       "backward jump",
-      "edge inside",
+      "takeoff edge out",
       "toe_pick no",
       "land diff"
     ]
@@ -3408,13 +3408,13 @@
     "input": "FS-Jump3D/json/Skater_D/Salchow/Salchow_7.json",
     "ordered_event_ids": [
       "e2",
-      "e4",
+      "e3",
       "e6",
       "e8"
     ],
     "ordered_event_labels": [
       "backward jump",
-      "edge inside",
+      "takeoff edge out",
       "toe_pick no",
       "land diff"
     ]
@@ -3423,13 +3423,13 @@
     "input": "FS-Jump3D/json/Skater_D/Salchow/Salchow_8.json",
     "ordered_event_ids": [
       "e2",
-      "e4",
+      "e3",
       "e6",
       "e8"
     ],
     "ordered_event_labels": [
       "backward jump",
-      "edge inside",
+      "takeoff edge out",
       "toe_pick no",
       "land diff"
     ]
@@ -3438,13 +3438,13 @@
     "input": "FS-Jump3D/json/Skater_D/Salchow/Salchow_9.json",
     "ordered_event_ids": [
       "e2",
-      "e4",
+      "e3",
       "e6",
       "e8"
     ],
     "ordered_event_labels": [
       "backward jump",
-      "edge inside",
+      "takeoff edge out",
       "toe_pick no",
       "land diff"
     ]
@@ -3453,13 +3453,13 @@
     "input": "FS-Jump3D/json/Skater_D/Toeloop/Toeloop_1.json",
     "ordered_event_ids": [
       "e2",
-      "e4",
+      "e3",
       "e5",
       "e7"
     ],
     "ordered_event_labels": [
       "backward jump",
-      "edge inside",
+      "takeoff edge out",
       "toe_pick yes",
       "land same"
     ]
@@ -3468,13 +3468,13 @@
     "input": "FS-Jump3D/json/Skater_D/Toeloop/Toeloop_10.json",
     "ordered_event_ids": [
       "e2",
-      "e4",
+      "e3",
       "e5",
       "e7"
     ],
     "ordered_event_labels": [
       "backward jump",
-      "edge inside",
+      "takeoff edge out",
       "toe_pick yes",
       "land same"
     ]
@@ -3483,13 +3483,13 @@
     "input": "FS-Jump3D/json/Skater_D/Toeloop/Toeloop_2.json",
     "ordered_event_ids": [
       "e2",
-      "e4",
+      "e3",
       "e5",
       "e7"
     ],
     "ordered_event_labels": [
       "backward jump",
-      "edge inside",
+      "takeoff edge out",
       "toe_pick yes",
       "land same"
     ]
@@ -3498,13 +3498,13 @@
     "input": "FS-Jump3D/json/Skater_D/Toeloop/Toeloop_3.json",
     "ordered_event_ids": [
       "e2",
-      "e4",
+      "e3",
       "e5",
       "e7"
     ],
     "ordered_event_labels": [
       "backward jump",
-      "edge inside",
+      "takeoff edge out",
       "toe_pick yes",
       "land same"
     ]
@@ -3513,13 +3513,13 @@
     "input": "FS-Jump3D/json/Skater_D/Toeloop/Toeloop_4.json",
     "ordered_event_ids": [
       "e2",
-      "e4",
+      "e3",
       "e5",
       "e7"
     ],
     "ordered_event_labels": [
       "backward jump",
-      "edge inside",
+      "takeoff edge out",
       "toe_pick yes",
       "land same"
     ]
@@ -3528,13 +3528,13 @@
     "input": "FS-Jump3D/json/Skater_D/Toeloop/Toeloop_5.json",
     "ordered_event_ids": [
       "e2",
-      "e4",
+      "e3",
       "e5",
       "e7"
     ],
     "ordered_event_labels": [
       "backward jump",
-      "edge inside",
+      "takeoff edge out",
       "toe_pick yes",
       "land same"
     ]
@@ -3543,13 +3543,13 @@
     "input": "FS-Jump3D/json/Skater_D/Toeloop/Toeloop_6.json",
     "ordered_event_ids": [
       "e2",
-      "e4",
+      "e3",
       "e5",
       "e7"
     ],
     "ordered_event_labels": [
       "backward jump",
-      "edge inside",
+      "takeoff edge out",
       "toe_pick yes",
       "land same"
     ]
@@ -3558,13 +3558,13 @@
     "input": "FS-Jump3D/json/Skater_D/Toeloop/Toeloop_7.json",
     "ordered_event_ids": [
       "e2",
-      "e4",
+      "e3",
       "e5",
       "e7"
     ],
     "ordered_event_labels": [
       "backward jump",
-      "edge inside",
+      "takeoff edge out",
       "toe_pick yes",
       "land same"
     ]
@@ -3573,13 +3573,13 @@
     "input": "FS-Jump3D/json/Skater_D/Toeloop/Toeloop_8.json",
     "ordered_event_ids": [
       "e2",
-      "e4",
+      "e3",
       "e5",
       "e7"
     ],
     "ordered_event_labels": [
       "backward jump",
-      "edge inside",
+      "takeoff edge out",
       "toe_pick yes",
       "land same"
     ]
@@ -3588,13 +3588,13 @@
     "input": "FS-Jump3D/json/Skater_D/Toeloop/Toeloop_9.json",
     "ordered_event_ids": [
       "e2",
-      "e4",
+      "e3",
       "e5",
       "e7"
     ],
     "ordered_event_labels": [
       "backward jump",
-      "edge inside",
+      "takeoff edge out",
       "toe_pick yes",
       "land same"
     ]

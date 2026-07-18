@@ -124,11 +124,22 @@ def parse_args() -> argparse.Namespace:
         default=REPO_ROOT / "processing" / "event_sequence_outputs",
         help="Directory for per-clip ordered event sequence JSON reports.",
     )
+    ap.add_argument(
+        "--qtm-parts-mode",
+        choices=["merge", "legacy_first_fallback"],
+        default="merge",
+        help=(
+            "How to load multipart QTM marker tracks. Must match the mode the models "
+            "were trained with. `legacy_first_fallback` reproduces the legacy "
+            "first-part rows, but merges tracks too short to score."
+        ),
+    )
     return ap.parse_args()
 
 
-def _toe_pick_args() -> SimpleNamespace:
+def _toe_pick_args(qtm_parts_mode: str) -> SimpleNamespace:
     return SimpleNamespace(
+        qtm_parts_mode=qtm_parts_mode,
         window_pre=8,
         window_post=2,
         contact_mm=20.0,
@@ -142,8 +153,9 @@ def _toe_pick_args() -> SimpleNamespace:
     )
 
 
-def _edge_args() -> SimpleNamespace:
+def _edge_args(qtm_parts_mode: str) -> SimpleNamespace:
     return SimpleNamespace(
+        qtm_parts_mode=qtm_parts_mode,
         window_pre=4,
         signal_smooth_frames=5,
         prob_smooth_frames=5,
@@ -152,8 +164,9 @@ def _edge_args() -> SimpleNamespace:
     )
 
 
-def _forward_args() -> SimpleNamespace:
+def _forward_args(qtm_parts_mode: str) -> SimpleNamespace:
     return SimpleNamespace(
+        qtm_parts_mode=qtm_parts_mode,
         window_pre=4,
         global_window_pre=12,
         signal_smooth_frames=5,
@@ -163,8 +176,9 @@ def _forward_args() -> SimpleNamespace:
     )
 
 
-def _same_foot_args() -> SimpleNamespace:
+def _same_foot_args(qtm_parts_mode: str) -> SimpleNamespace:
     return SimpleNamespace(
+        qtm_parts_mode=qtm_parts_mode,
         window_post=10,
         signal_smooth_frames=5,
         yes_threshold=0.60,
@@ -403,16 +417,16 @@ def _compact_event(event: Dict[str, Any]) -> Dict[str, Any]:
     return compact
 
 
-def _run_clip(path: Path) -> Dict[str, Any]:
+def _run_clip(path: Path, qtm_parts_mode: str = "merge") -> Dict[str, Any]:
     toe_model = _load_model_artifact("toe_pick")
     edge_model = _load_model_artifact("edge_type")
     forward_model = _load_model_artifact("forward_backward")
     same_model = _load_model_artifact("same_foot")
 
-    toe_payload = _run_toe_pick(path, _toe_pick_args())
-    edge_payload = _run_edge_type(path, _edge_args())
-    forward_payload = _run_forward_backward(path, _forward_args())
-    same_payload = _run_same_foot(path, _same_foot_args())
+    toe_payload = _run_toe_pick(path, _toe_pick_args(qtm_parts_mode))
+    edge_payload = _run_edge_type(path, _edge_args(qtm_parts_mode))
+    forward_payload = _run_forward_backward(path, _forward_args(qtm_parts_mode))
+    same_payload = _run_same_foot(path, _same_foot_args(qtm_parts_mode))
 
     events = [
         _forward_event(forward_payload, forward_model, path),
@@ -463,7 +477,7 @@ def main() -> None:
     summary: List[Dict[str, Any]] = []
     for path in files:
         try:
-            payload = _run_clip(path)
+            payload = _run_clip(path, qtm_parts_mode=args.qtm_parts_mode)
         except Exception as exc:
             summary.append(
                 {

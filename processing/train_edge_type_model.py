@@ -31,7 +31,7 @@ from sklearn.model_selection import GroupKFold, LeaveOneGroupOut, StratifiedKFol
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 
-from detect_edge_type_from_c3d import KNEE_ALIASES, REPO_ROOT, _run_one
+from detect_edge_type_from_c3d import KNEE_ALIASES, REPO_ROOT, _moving_average_points, _run_one
 from detect_toe_pick_from_c3d import (
     ANKLE_ALIASES,
     HEEL_ALIASES,
@@ -41,6 +41,7 @@ from detect_toe_pick_from_c3d import (
     _infer_ground_frame,
     _load_markers,
     _phase_from_geometry,
+    _project_to_plane,
 )
 
 
@@ -67,6 +68,12 @@ FRONTAL_CORE_FEATURES = [
     "curve_to_free_leg_inside_cue",
     "curve_to_free_leg_outside_cue",
     "inside_probability_raw",
+]
+ENTRY_GLIDE_FEATURES = [
+    "entry_curve_total_deg",
+    "entry_curve_sign",
+    "entry_lean_body",
+    "entry_free_lat_body",
 ]
 TEMPORAL_CORE_FEATURES = [
     "win_inside_prob_delta",
@@ -98,6 +105,10 @@ NORMALIZED_EXPLICIT_FEATURES = [
     "hip_travel_lat_foot",
 ]
 GENERALIZATION_CORE_FEATURES = [
+    "entry_curve_total_deg",
+    "entry_curve_sign",
+    "entry_lean_body",
+    "entry_free_lat_body",
     "foot_roll_deg",
     "ankle_inversion_deg",
     "curve_sign",
@@ -180,6 +191,15 @@ def parse_args() -> argparse.Namespace:
         ),
     )
     ap.add_argument(
+        "--qtm-parts-mode",
+        choices=["merge", "legacy_first_fallback"],
+        default="merge",
+        help=(
+            "How to load multipart QTM marker tracks. `legacy_first_fallback` reproduces "
+            "the legacy first-part rows, but merges tracks too short to score."
+        ),
+    )
+    ap.add_argument(
         "--window-pre",
         type=int,
         default=4,
@@ -214,6 +234,7 @@ def parse_args() -> argparse.Namespace:
 
 def make_detector_args(args: argparse.Namespace) -> SimpleNamespace:
     return SimpleNamespace(
+        qtm_parts_mode=args.qtm_parts_mode,
         window_pre=args.window_pre,
         signal_smooth_frames=args.signal_smooth_frames,
         prob_smooth_frames=args.prob_smooth_frames,
@@ -313,8 +334,72 @@ def _safe_div(num: float, denom: float) -> float:
     return float(num / denom)
 
 
-def compute_scale_features(path: Path, takeoff_foot: str | None) -> Dict[str, float]:
-    loaded = _load_markers(path)
+def _entry_glide_features(
+    markers: Dict[str, np.ndarray],
+    phase: Dict[str, Any],
+    foot: str,
+    body_scale: float,
+) -> Dict[str, float]:
+    zero = {name: 0.0 for name in ENTRY_GLIDE_FEATURES}
+    try:
+        normal = phase["normal"].astype(np.float64)
+        other = "R" if foot == "L" else "L"
+        hip = phase["hip_xyz"]
+        toe = _get_marker(markers, TOE_ALIASES[foot])
+        heel = _get_marker(markers, HEEL_ALIASES[foot])
+        other_toe = _get_marker(markers, TOE_ALIASES[other])
+        other_heel = _get_marker(markers, HEEL_ALIASES[other])
+        if any(arr is None for arr in (toe, heel, other_toe, other_heel)):
+            return zero
+        n = min(len(hip), len(toe), len(heel), len(other_toe), len(other_heel))
+        takeoff = int(phase["takeoff_frame"])
+        hi = max(2, min(takeoff - 8, n - 2))
+        lo = max(1, hi - 37)
+        if hi - lo < 6:
+            return zero
+        hip_xy = _moving_average_points(_project_to_plane(hip[:n], normal), 5)
+        foot_mid = _moving_average_points(
+            0.5 * (_project_to_plane(toe[:n], normal) + _project_to_plane(heel[:n], normal)), 5
+        )
+        other_mid = _moving_average_points(
+            0.5 * (_project_to_plane(other_toe[:n], normal) + _project_to_plane(other_heel[:n], normal)), 5
+        )
+        foot_sign = 1.0 if foot == "L" else -1.0
+        step = 3
+        total_curve = 0.0
+        leans: List[float] = []
+        frees: List[float] = []
+        for frame in range(lo + step, hi - step):
+            v1 = hip_xy[frame] - hip_xy[frame - step]
+            v2 = hip_xy[frame + step] - hip_xy[frame]
+            n1 = float(np.linalg.norm(v1))
+            n2 = float(np.linalg.norm(v2))
+            if n1 > 1e-6 and n2 > 1e-6:
+                cross = float(np.dot(np.cross(v1 / n1, v2 / n2), normal))
+                total_curve += float(np.degrees(np.arcsin(np.clip(cross, -1.0, 1.0))))
+                travel = v1 / n1
+                left = np.cross(normal, travel)
+                leans.append(float(np.dot(hip_xy[frame] - foot_mid[frame], left)) * foot_sign)
+                frees.append(float(np.dot(other_mid[frame] - foot_mid[frame], left)) * foot_sign)
+        body = max(float(body_scale), 1e-6)
+        signed_curve = total_curve * foot_sign
+        return {
+            "entry_curve_total_deg": float(signed_curve),
+            "entry_curve_sign": float(np.sign(signed_curve)),
+            "entry_lean_body": float(np.mean(leans) / body) if leans else 0.0,
+            "entry_free_lat_body": float(np.mean(frees) / body) if frees else 0.0,
+        }
+    except Exception:
+        return zero
+
+
+def compute_scale_features(
+    path: Path,
+    takeoff_foot: str | None,
+    *,
+    qtm_parts_mode: str = "merge",
+) -> Dict[str, float]:
+    loaded = _load_markers(path, qtm_parts_mode=qtm_parts_mode)
     markers = loaded["markers"]
     plane = _infer_ground_frame(markers)
     phase = _phase_from_geometry(markers, plane)
@@ -345,6 +430,7 @@ def compute_scale_features(path: Path, takeoff_foot: str | None) -> Dict[str, fl
         "leg_length_mm": float(leg_length if np.isfinite(leg_length) else 0.0),
         "pelvis_width_mm": float(pelvis_width if np.isfinite(pelvis_width) else 0.0),
         "body_scale_mm": float(body_scale),
+        **_entry_glide_features(markers, phase, foot, body_scale),
     }
 
 
@@ -433,7 +519,11 @@ def build_dataset_rows(
         row["source_type"] = payload["source_type"]
         row["fps"] = float(payload["fps"])
         base_features = payload_to_feature_dict(payload)
-        scales = compute_scale_features(path, payload["decision"].get("takeoff_foot"))
+        scales = compute_scale_features(
+            path,
+            payload["decision"].get("takeoff_foot"),
+            qtm_parts_mode=detector_args.qtm_parts_mode,
+        )
         features = add_normalized_edge_features(base_features, scales)
         features.update(compute_temporal_edge_features(payload, scales))
         row["features"] = features
@@ -614,6 +704,7 @@ def resolve_feature_profiles(all_feature_names: Sequence[str]) -> Dict[str, List
                 "outside_probability",
                 "takeoff_foot_confidence",
                 *NORMALIZED_EXPLICIT_FEATURES,
+                *ENTRY_GLIDE_FEATURES,
             ]
             if name in all_feature_names
         ],
@@ -632,6 +723,7 @@ def resolve_feature_profiles(all_feature_names: Sequence[str]) -> Dict[str, List
                 "takeoff_foot_confidence",
                 *NORMALIZED_EXPLICIT_FEATURES,
                 *TEMPORAL_CORE_FEATURES,
+                *ENTRY_GLIDE_FEATURES,
             ]
             if name in all_feature_names
         ],

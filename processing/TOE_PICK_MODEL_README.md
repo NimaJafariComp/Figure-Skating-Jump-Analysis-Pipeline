@@ -38,6 +38,10 @@ python3 processing/train_toe_pick_model.py \
   --out-dir processing/toe_pick_model_outputs_80_20_traincv
 ```
 
+## Data Loading
+
+All models in this repo are trained with the merged QTM loader. QTM JSON exports split a marker trajectory into multiple "Parts" when the marker is occluded; the loader merges all parts of a marker into one continuous track on a shared timeline. With this loader all `240` clips load successfully; no clips are skipped.
+
 ## Dataset Used
 
 Training currently uses the JSON version of `FS-Jump3D`, not raw camera video frames.
@@ -271,9 +275,9 @@ This is the standard untouched test split from the `80/20` bucketed split.
 
 - accuracy: `0.9583`
 - balanced accuracy: `0.9583`
-- F1: `0.9583`
-- ROC AUC: `0.9861`
-- confusion matrix: `[[23, 1], [1, 23]]`
+- F1: `0.9565`
+- ROC AUC: `1.0000`
+- confusion matrix: `[[24, 0], [2, 22]]`
 
 That means:
 
@@ -283,15 +287,15 @@ Per jump type on this test split:
 
 - `Axel`: `1.000`
 - `Flip`: `0.875`
-- `Loop`: `0.875`
+- `Loop`: `1.000`
 - `Lutz`: `1.000`
 - `Salchow`: `1.000`
-- `Toeloop`: `1.000`
+- `Toeloop`: `0.875`
 
-The two test mistakes were:
+The two test mistakes were both true toe jumps predicted as edge jumps:
 
-- `Skater_B / Flip_6`: true toe jump, predicted edge jump
-- `Skater_C / Loop_6`: true edge jump, predicted toe jump
+- `Skater_B / Flip_6`
+- `Skater_C / Toeloop_10`
 
 ### Leave-One-Skater-Out Evaluation
 
@@ -299,17 +303,17 @@ This is the harder generalization check. For each fold, one whole skater is held
 
 Overall LOSO results:
 
-- accuracy: `0.8792`
-- balanced accuracy: `0.8792`
-- F1: `0.8776`
-- ROC AUC: `0.9484`
+- accuracy: `0.8917`
+- balanced accuracy: `0.8917`
+- F1: `0.8889`
+- ROC AUC: `0.9480`
 
 Per held-out skater:
 
-- `Skater_A`: `0.8167`
-- `Skater_B`: `0.8333`
-- `Skater_C`: `0.9333`
-- `Skater_D`: `0.9333`
+- `Skater_A`: `0.8500`
+- `Skater_B`: `0.8167`
+- `Skater_C`: `0.9000`
+- `Skater_D`: `1.0000`
 
 ## How To Use The Saved Model
 
@@ -359,4 +363,4 @@ In this context:
 This configuration currently gives the best results we have tested:
 
 - `0.9583` accuracy on the untouched `20%` test split
-- `0.8792` accuracy in leave-one-skater-out evaluation
+- `0.8917` accuracy in leave-one-skater-out evaluation

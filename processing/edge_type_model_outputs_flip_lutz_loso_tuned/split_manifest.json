@@ -132,20 +132,21 @@
     {
       "skater": "Skater_D",
       "jump_type": "Flip",
-      "train_count": 7,
+      "train_count": 8,
       "test_count": 2,
       "train_clips": [
         "FS-Jump3D/json/Skater_D/Flip/Flip_1.json",
+        "FS-Jump3D/json/Skater_D/Flip/Flip_10.json",
         "FS-Jump3D/json/Skater_D/Flip/Flip_2.json",
+        "FS-Jump3D/json/Skater_D/Flip/Flip_4.json",
         "FS-Jump3D/json/Skater_D/Flip/Flip_5.json",
         "FS-Jump3D/json/Skater_D/Flip/Flip_6.json",
         "FS-Jump3D/json/Skater_D/Flip/Flip_7.json",
-        "FS-Jump3D/json/Skater_D/Flip/Flip_8.json",
-        "FS-Jump3D/json/Skater_D/Flip/Flip_9.json"
+        "FS-Jump3D/json/Skater_D/Flip/Flip_8.json"
       ],
       "test_clips": [
         "FS-Jump3D/json/Skater_D/Flip/Flip_3.json",
-        "FS-Jump3D/json/Skater_D/Flip/Flip_4.json"
+        "FS-Jump3D/json/Skater_D/Flip/Flip_9.json"
       ]
     },
     {
@@ -170,8 +171,8 @@
     }
   ],
   "dataset_counts": {
-    "total": 79,
-    "train": 63,
+    "total": 80,
+    "train": 64,
     "test": 16
   }
 }

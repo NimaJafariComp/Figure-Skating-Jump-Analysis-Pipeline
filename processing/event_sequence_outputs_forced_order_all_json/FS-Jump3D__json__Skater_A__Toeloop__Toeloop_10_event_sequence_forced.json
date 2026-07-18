@@ -1,5 +1,5 @@
 {
-  "input_path": "/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new way/FS-Jump3D/json/Skater_A/Toeloop/Toeloop_10.json",
+  "input_path": "/Users/nimajafari/Programming/research/vision-Ai/figure_skating/Figure-Skating-Jump-Analysis-Pipeline/FS-Jump3D/json/Skater_A/Toeloop/Toeloop_10.json",
   "source_type": "qtm_json",
   "fps": 60.0,
   "shared_phase": {
@@ -75,13 +75,13 @@
       "anchor_frame": 129,
       "window_start": 117,
       "window_end": 129,
-      "confidence": 0.9641448843705176,
+      "confidence": 0.9988582348359633,
       "value_known": true,
       "raw_decision": {
         "value": "backward",
-        "confidence": 0.9641448843705176,
-        "forward_probability": 0.01792755781474121,
-        "backward_probability": 0.9820724421852588,
+        "confidence": 0.9988582348359633,
+        "forward_probability": 0.00057088258201837,
+        "backward_probability": 0.9994291174179817,
         "takeoff_foot": "L",
         "takeoff_foot_confidence": 1.0,
         "direction_frame": 129,
@@ -120,7 +120,7 @@
           "takeoff_foot_source": "phase_support",
           "takeoff_foot_confidence_used": 1.0
         },
-        "model_name": "logreg_l1",
+        "model_name": "logreg",
         "feature_profile": "takeoff_core"
       }
     },
@@ -132,13 +132,13 @@
       "anchor_frame": 126,
       "window_start": 126,
       "window_end": 126,
-      "confidence": 0.7671038124787423,
+      "confidence": 0.957200695806041,
       "value_known": true,
       "raw_decision": {
         "value": "outside",
-        "confidence": 0.7671038124787423,
-        "inside_probability": 0.11644809376062888,
-        "outside_probability": 0.8835519062393711,
+        "confidence": 0.957200695806041,
+        "inside_probability": 0.021399652096979523,
+        "outside_probability": 0.9786003479030205,
         "takeoff_foot": "L",
         "takeoff_foot_confidence": 1.0,
         "edge_frame": 126,
@@ -179,8 +179,8 @@
           "toe_pick_anchor_score": 0.4132824838807825,
           "edge_score_logit": -1.560507687100811
         },
-        "model_name": "logreg_c03",
-        "feature_profile": "normalized_full"
+        "model_name": "logreg_l1_c01",
+        "feature_profile": "full"
       }
     },
     {
@@ -191,11 +191,11 @@
       "anchor_frame": 126,
       "window_start": 126,
       "window_end": 126,
-      "confidence": 0.9995183296539978,
+      "confidence": 0.9997716495222582,
       "value_known": true,
       "raw_decision": {
         "value": true,
-        "confidence": 0.9995183296539978,
+        "confidence": 0.9997716495222582,
         "toe_pick_foot": "L",
         "toe_pick_frame": 126,
         "takeoff_frame": 129,
@@ -238,7 +238,7 @@
           "lingering_contact_penalty": 0.0,
           "no_release_penalty": 0.0
         },
-        "model_probability": 0.9997591648269989,
+        "model_probability": 0.9998858247611291,
         "model_name": "hist_gb",
         "feature_profile": "full"
       }
@@ -251,13 +251,13 @@
       "anchor_frame": 168,
       "window_start": 168,
       "window_end": 168,
-      "confidence": 0.9690243407707488,
+      "confidence": 0.9886039556512529,
       "value_known": true,
       "raw_decision": {
         "value": "same_foot",
-        "confidence": 0.9690243407707488,
-        "same_foot_probability": 0.9845121703853744,
-        "different_foot_probability": 0.015487829614625581,
+        "confidence": 0.9886039556512529,
+        "same_foot_probability": 0.9943019778256265,
+        "different_foot_probability": 0.00569802217437354,
         "jump_takeoff_foot": "L",
         "jump_takeoff_foot_confidence": 1.0,
         "jump_takeoff_foot_source": "phase_support",
@@ -353,7 +353,7 @@
     "Forward/backward is represented as a range over the approach-to-takeoff window.",
     "The same-foot event is treated as a landing outcome, so its time is the landing frame.",
     "Ordering uses anchor time for all four event types; start/end are kept as supporting model-window metadata.",
-    "If two events share the same anchor frame, ties are broken by window start, duration, and model name.",
+    "If two events share the same anchor frame, ties are broken by window start and duration; exact residual ties retain stable input order.",
     "This variant does not use per-video temporal ordering for the final sequence.",
     "Final ordering is forced by symbolic event id order: e1, e2, e3, e4, e5, e6, e7, e8."
   ],

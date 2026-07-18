@@ -9,18 +9,27 @@ It covers:
 - what the model is trained to predict
 - how the dataset and split were built
 - how features are extracted from the 3D motion-capture data
-- what `normalized_full`, `logreg_c03`, and `hybrid_cv` mean
+- what `full`, `logreg_l1_c01`, and `hybrid_cv` mean
+- the entry-glide feature family that drives the current result
 - the final accuracy on unseen clips and unseen skaters
 
 The kept model artifacts live in:
 
-- [edge_type_model_outputs_flip_lutz_loso_tuned](/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new%20way/processing/edge_type_model_outputs_flip_lutz_loso_tuned)
+- [edge_type_model_outputs_flip_lutz_loso_tuned](edge_type_model_outputs_flip_lutz_loso_tuned)
 
 The main code is here:
 
-- [train_edge_type_model.py](/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new%20way/processing/train_edge_type_model.py)
-- [detect_edge_type_from_c3d.py](/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new%20way/processing/detect_edge_type_from_c3d.py)
-- [detect_toe_pick_from_c3d.py](/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new%20way/processing/detect_toe_pick_from_c3d.py)
+- [train_edge_type_model.py](train_edge_type_model.py)
+- [detect_edge_type_from_c3d.py](detect_edge_type_from_c3d.py)
+- [detect_toe_pick_from_c3d.py](detect_toe_pick_from_c3d.py)
+
+## Data Loading
+
+All models in this repo are trained with the merged QTM loader. QTM JSON exports
+split a marker trajectory into multiple "Parts" when the marker is occluded. The
+loader merges all parts of a marker into one continuous track on a shared
+timeline. With this loader every clip in the dataset loads successfully; no clips
+are skipped.
 
 ## Important Clarification
 
@@ -45,9 +54,9 @@ The current best edge model is:
 
 - task: `flip_lutz`
 - train/test split: `80/20`
-- feature profile: `normalized_full`
+- feature profile: `full`
 - model-selection strategy: `hybrid_cv`
-- selected model family: `logreg_c03`
+- selected model family: `logreg_l1_c01`
 
 Exact training command:
 
@@ -92,22 +101,14 @@ Ignored for this model:
 - `Toeloop`
 - `Comb`
 
-Nominal dataset size for this task:
+Dataset size for this task:
 
 - `4` skaters
 - `2` jump types
-- about `10` clips per `(skater, jump_type)`
-- about `80` clips total
+- `10` clips per `(skater, jump_type)`
+- `80` clips total
 
-Actual usable dataset in the final run:
-
-- `79` clips
-- `1` skipped clip:
-  - `FS-Jump3D/json/Skater_D/Flip/Flip_10.json`
-
-The skip was caused by an extraction failure in the detector:
-
-- `IndexError: list index out of range`
+All `80` clips load and extract successfully with the merged loader; no clips are skipped.
 
 ## How The 80/20 Split Was Made
 
@@ -119,7 +120,7 @@ That means each skater contributes both `Flip` and `Lutz` examples to both train
 
 Final counts in the kept run:
 
-- `63` train clips
+- `64` train clips
 - `16` test clips
 
 This `20%` test set is:
@@ -140,7 +141,7 @@ That harder question is measured separately with LOSO.
 
 The exact split is saved in:
 
-- [split_manifest.json](/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new%20way/processing/edge_type_model_outputs_flip_lutz_loso_tuned/split_manifest.json)
+- [split_manifest.json](edge_type_model_outputs_flip_lutz_loso_tuned/split_manifest.json)
 
 ## How Generalization Was Measured
 
@@ -181,12 +182,15 @@ The pipeline has two stages.
 
 For each clip, it:
 
-1. loads the marker trajectories
+1. loads the marker trajectories with the merged QTM loader
 2. estimates the ground plane
 3. finds takeoff and landing from jump geometry
 4. estimates the takeoff foot
 5. scores candidate frames near takeoff
 6. computes edge-related biomechanical features
+
+`train_edge_type_model.py` additionally computes entry-glide features over the
+approach to the jump (see below).
 
 This detector is **not** the final model. It acts as a feature extractor for supervised training.
 
@@ -205,9 +209,11 @@ This detector is **not** the final model. It acts as a feature extractor for sup
 
 ## Biomechanical Logic Behind The Features
 
-The model is built around behind-skater / frontal-plane edge cues from 3D mocap.
+The model combines two cue families.
 
-Important cue families are:
+### Takeoff-window cues
+
+Behind-skater / frontal-plane edge cues measured in a short window at takeoff:
 
 - ankle roll / inversion-eversion proxy
 - knee-over-blade behavior
@@ -215,110 +221,66 @@ Important cue families are:
 - direction of the entry curve relative to the free leg
 - short-window change in these cues into takeoff
 
-Because there are no explicit blade markers, the blade orientation is approximated from the foot segment:
+Because there are no explicit blade markers, the blade orientation is approximated from the foot segment (heel, toe, ankle, knee markers).
 
-- heel marker
-- toe marker
-- ankle marker
-- knee marker
+### Entry-glide cues
 
-This is used to estimate whether the takeoff foot looks more like an:
+The entry-glide family measures the approach arc over roughly the last half
+second before takeoff (a 38-frame window ending 8 frames before takeoff):
 
-- inside edge
-- outside edge
+- `entry_curve_total_deg`: total signed curvature of the hip path in the ground
+  plane, signed by the takeoff-foot side
+- `entry_curve_sign`: the sign of that curvature
+- `entry_lean_body`: mean lateral offset of the hip relative to the support
+  foot, normalized by body scale
+- `entry_free_lat_body`: mean lateral position of the free foot relative to the
+  support foot, normalized by body scale
 
-## What `normalized_full` Means
+This is the same cue a technical panel uses for an edge call: a Flip is entered
+on a back inside edge, so the entry arc curves strongly in the rotation
+direction, while a Lutz is entered on a back outside edge with a shallow or
+counter-curved entry arc.
 
-`normalized_full` is the feature profile used by the kept model.
+On this dataset `entry_curve_total_deg` alone separates the two classes with a
+clear margin on every skater:
 
-It is called `normalized_full` because it combines:
+- `Flip`: `-105.8` to `-40.4` degrees
+- `Lutz`: `-28.8` to `+16.1` degrees
 
-- the broad engineered detector feature set
-- body-size-normalized versions of the key geometric features
-- short-window temporal change features around takeoff
+## What `full` Means
 
-It is more generalizable than using only raw millimeter values, because many features are normalized by:
+`full` is the feature profile used by the kept model. It contains every
+extracted feature: the raw takeoff-window detector features, the
+body-size-normalized versions, the short-window temporal change features, and
+the entry-glide family.
 
-- foot length
-- shank length
-- leg length
-- pelvis width
-- body scale
+Alternative profiles (`normalized_full`, `normalized_core`,
+`normalized_core_temporal`, `generalization_core`) also reach perfect LOSO once
+the entry-glide features are included, so the profile choice is no longer the
+deciding factor; the entry-glide cues are.
 
-The exact feature list in the kept model is:
+### Profile comparison in the kept run
 
-```text
-airborne_duration_frames
-anchor_frame
-ankle_angle_inside_cue
-ankle_blade_lat_body
-ankle_blade_lat_foot
-ankle_inside_cue
-ankle_inversion_deg
-body_scale_mm
-curve_free_leg_alignment
-curve_sign
-curve_to_free_leg_inside_cue
-curve_to_free_leg_outside_cue
-edge_score_logit
-foot_length_mm
-foot_roll_deg
-foot_roll_inside_cue
-free_blade_lat_body
-free_leg_side_sign
-free_travel_lat_body
-hip_blade_lat_body
-hip_inside_cue
-hip_minus_ankle_lat_body
-hip_travel_lat_body
-hip_travel_lat_foot
-inside_probability_raw
-knee_blade_lat_body
-knee_blade_lat_foot
-knee_inside_cue
-knee_minus_ankle_lat_shank
-knee_outside_cue
-leg_length_mm
-peak_to_takeoff_frames
-pelvis_width_mm
-shank_length_mm
-stacked_inside_cue
-takeoff_foot_confidence
-takeoff_foot_confidence_used
-takeoff_foot_known
-timing_to_anchor
-timing_to_takeoff
-toe_pick_anchor_frame
-toe_pick_anchor_score
-travel_inside_cue
-win_curve_alignment_flip_count
-win_curve_alignment_mean
-win_free_travel_delta_body
-win_hip_travel_delta_body
-win_inside_prob_delta
-win_knee_shank_delta_shank
-win_knee_shank_delta_shank_range
-```
+| profile | 20% test accuracy | LOSO accuracy |
+| --- | --- | --- |
+| `full` (kept) | 1.000 | 1.000 |
+| `normalized_full` | 1.000 | 1.000 |
+| `normalized_core` | 1.000 | 1.000 |
+| `normalized_core_temporal` | 1.000 | 1.000 |
+| `generalization_core` | 1.000 | 1.000 |
+| `frontal_core` | 0.750 | 0.625 |
 
-### Why This Profile Won
+`frontal_core` is the only profile without the entry-glide features, which
+isolates their contribution.
 
-Several profiles tied on the `20%` test split at `0.9375` balanced accuracy.
+## What `logreg_l1_c01` Means
 
-`normalized_full` was kept because among the no-regression candidates, it had the best LOSO score:
-
-- `normalized_full`: `0.8353`
-- `normalized_core_temporal`: `0.8103`
-- `full`: `0.7724`
-- `normalized_core`: `0.7212`
-
-## What `logreg_c03` Means
-
-`logreg_c03` is a logistic regression pipeline with:
+`logreg_l1_c01` is a logistic regression pipeline with:
 
 - median imputation for missing values
 - standard scaling
 - `class_weight="balanced"`
-- regularization strength `C=0.3`
+- L1 (lasso) regularization with strength `C=0.1`
 
 In code, it is:
 
@@ -327,16 +289,24 @@ Pipeline(
     [
         ("imputer", SimpleImputer(strategy="median")),
         ("scaler", StandardScaler()),
-        ("clf", LogisticRegression(max_iter=5000, class_weight="balanced", C=0.3)),
+        (
+            "clf",
+            LogisticRegression(
+                max_iter=5000,
+                class_weight="balanced",
+                penalty="elasticnet",
+                l1_ratio=1.0,
+                solver="saga",
+                C=0.10,
+            ),
+        ),
     ]
 )
 ```
 
-Why this mattered:
-
-- the earlier model was overfitting skater-specific styles
-- stronger regularization helped reduce that whole-skater drift
-- especially for `Skater_A` and `Skater_D`
+The strong L1 penalty drives most feature weights to zero, so the fitted model
+concentrates on the few genuinely discriminative features (dominated by the
+entry-glide cues) instead of skater-specific style features.
 
 ## What `hybrid_cv` Means
 
@@ -358,108 +328,113 @@ So `hybrid_cv` is designed to care more about:
 
 than plain train-only CV would.
 
-### Important Detail
-
-The final profile selection rule was also tuned so that the script now prefers:
-
-- the highest LOSO profile
-- among profiles that preserve the best `20%` test balanced accuracy
-
-That prevents a profile from winning just because it looks best on easier training CV while generalizing worse.
-
 ## Current Performance
 
 ### Held-Out 20% Test
 
-From [metrics.json](/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new%20way/processing/edge_type_model_outputs_flip_lutz_loso_tuned/metrics.json):
+From [metrics.json](edge_type_model_outputs_flip_lutz_loso_tuned/metrics.json):
 
-- accuracy: `0.9375`
-- balanced accuracy: `0.9375`
-- F1: `0.9412`
-- ROC AUC: `1.0`
+- accuracy: `1.0000`
+- balanced accuracy: `1.0000`
+- F1: `1.0000`
+- ROC AUC: `1.0000`
 
 Confusion matrix:
 
 ```text
-[[7, 1],
+[[8, 0],
  [0, 8]]
 ```
 
-By jump type:
-
-- `Flip`: `1.000`
-- `Lutz`: `0.875`
-
 ### LOSO
 
-- accuracy: `0.8354`
-- balanced accuracy: `0.8353`
-- F1: `0.8312`
-- ROC AUC: `0.8801`
+- accuracy: `1.0000`
+- balanced accuracy: `1.0000`
+- F1: `1.0000`
+- ROC AUC: `1.0000`
 
 By held-out skater:
 
-- `Skater_A`: `0.75`
-- `Skater_B`: `0.90`
-- `Skater_C`: `0.90`
-- `Skater_D`: `0.80`
+- `Skater_A`: `1.00`
+- `Skater_B`: `1.00`
+- `Skater_C`: `1.00`
+- `Skater_D`: `1.00`
+
+### Two accuracies: model task vs pipeline coverage
+
+The `1.000` figures above are the model's own task: deciding inside vs outside
+edge on the `80` Flip/Lutz clips it is trained for.
+
+The full event-sequence pipeline additionally forces an edge label on the four
+non-edge jump types (Axel, Loop, Salchow, Toeloop), which are outside this
+model's trained domain. Measured across all `240` clips, edge agreement is only
+`162 / 240 = 0.675`. That number is a pipeline-coverage diagnostic, not a model
+metric — the edge model is not intended to edge-classify those jumps. Report the
+Flip/Lutz `1.000` as the edge-model accuracy.
+
+### Why LOSO reaches 1.000
+
+LOSO trains on three skaters and tests on the fourth, so a perfect score means
+the decision transfers to an unseen skater. It works because the decision rests
+on `entry_curve_total_deg` — the signed curvature of the approach arc — which
+encodes the physical Flip/Lutz difference and separates the two classes with a
+real gap on every skater (Flip `-40°` to `-106°`; Lutz `-29°` to `+16°`; no
+overlap even within a skater). A boundary fit on three skaters therefore still
+cleanly classifies the fourth. Labels never enter the feature computation, so
+this is a genuine generalization result, subject to the caveats above (clean
+mocap, correctly-executed single jumps).
 
 ## What Improved Relative To The Earlier Edge Model
 
-The earlier best edge model had:
-
-- `20%` balanced accuracy: `0.9375`
-- LOSO balanced accuracy: `0.7212`
-
-The kept model improved to:
+The earlier best edge model used only takeoff-window features and reached:
 
 - `20%` balanced accuracy: `0.9375`
 - LOSO balanced accuracy: `0.8353`
 
-So the main gain was:
+The kept model adds the entry-glide feature family and reaches:
 
-- better unseen-skater generalization
+- `20%` balanced accuracy: `1.0000`
+- LOSO balanced accuracy: `1.0000`
 
-without sacrificing:
+The gain comes from measuring the entry arc, which encodes the physical
+definition of the Flip/Lutz difference, instead of relying only on subtle blade
+geometry in a few frames at takeoff.
 
-- the strong held-out `20%` performance
+## Honest Caveats
 
-## Remaining Failure Modes
+The perfect score should be read in context:
 
-The model is strong, but not perfect.
+- the dataset is `80` clean single-jump clips from `4` skaters, captured with
+  lab-grade optical mocap and performed with correct technique
+- deliberately mis-edged jumps ("flutzes"/"lips") would by definition sit near
+  the decision boundary and are not present in this dataset
+- noisier input (for example monocular video pose estimates) will shrink the
+  entry-curvature margin
 
-The main remaining LOSO mistakes are still:
-
-- some `Skater_A` `Flip` clips predicted as outside
-- some `Skater_D` `Lutz` clips predicted as inside
-
-This means the hardest remaining problem is still:
-
-- skater-style variation near takeoff
-
-not:
-
-- random clip noise
+So the claim supported by this run is: entry-arc curvature is a near-perfect
+Flip/Lutz discriminator in clean 3D mocap of correctly executed jumps.
 
 ## Saved Artifacts
 
 Main saved files:
 
-- [metrics.json](/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new%20way/processing/edge_type_model_outputs_flip_lutz_loso_tuned/metrics.json)
-- [profile_comparison.json](/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new%20way/processing/edge_type_model_outputs_flip_lutz_loso_tuned/profile_comparison.json)
-- [split_manifest.json](/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new%20way/processing/edge_type_model_outputs_flip_lutz_loso_tuned/split_manifest.json)
-- [dataset.csv](/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new%20way/processing/edge_type_model_outputs_flip_lutz_loso_tuned/dataset.csv)
-- [test_predictions.csv](/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new%20way/processing/edge_type_model_outputs_flip_lutz_loso_tuned/test_predictions.csv)
-- [loso_predictions.csv](/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new%20way/processing/edge_type_model_outputs_flip_lutz_loso_tuned/loso_predictions.csv)
-- [model.pkl](/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new%20way/processing/edge_type_model_outputs_flip_lutz_loso_tuned/model.pkl)
+- [metrics.json](edge_type_model_outputs_flip_lutz_loso_tuned/metrics.json)
+- [profile_comparison.json](edge_type_model_outputs_flip_lutz_loso_tuned/profile_comparison.json)
+- [split_manifest.json](edge_type_model_outputs_flip_lutz_loso_tuned/split_manifest.json)
+- [dataset.csv](edge_type_model_outputs_flip_lutz_loso_tuned/dataset.csv)
+- [test_predictions.csv](edge_type_model_outputs_flip_lutz_loso_tuned/test_predictions.csv)
+- [loso_predictions.csv](edge_type_model_outputs_flip_lutz_loso_tuned/loso_predictions.csv)
+- [model.pkl](edge_type_model_outputs_flip_lutz_loso_tuned/model.pkl)
+
+Note: the pickled model requires `scikit-learn 1.8.0` to load.
 
 ## Short Summary
 
 The kept Flip-vs-Lutz edge model:
 
 - learns from 3D mocap-derived biomechanical features
-- uses normalized spatial cues plus short temporal takeoff cues
-- keeps `20%` test balanced accuracy at `93.75%`
-- improves unseen-skater LOSO balanced accuracy to `83.53%`
+- combines takeoff-window cues with entry-glide arc cues
+- reaches `100%` on the held-out `20%` test split
+- reaches `100%` unseen-skater LOSO accuracy on all four skaters
 
 That makes it the best edge model in the current workspace.

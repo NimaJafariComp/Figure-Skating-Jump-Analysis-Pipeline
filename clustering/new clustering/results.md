@@ -32,9 +32,9 @@ stages. Exact residual ties retain stable input order.
 | Cluster | n  | % total | DAG edges        | Jump type                         |
 |---------|----|---------|------------------|-----------------------------------|
 | C1      | 40 | 16.7%   | e1->e6, e6->e8   | Axel                              |
-| C2      | 44 | 18.3%   | e2->e5, e5->e7   | Toeloop                           |
+| C2      | 41 | 17.2%   | e2->e5, e5->e7   | Toeloop                           |
 | C3      | 76 | 31.7%   | e2->e5, e5->e8   | Flip + Lutz mixed (see Run 2)     |
-| C4      | 37 | 15.4%   | e2->e6, e6->e7   | Loop                              |
+| C4      | 40 | 16.7%   | e2->e6, e6->e7   | Loop                              |
 | C5      | 42 | 17.5%   | e2->e6, e6->e8   | Salchow                           |
 
 ---
@@ -43,19 +43,19 @@ stages. Exact residual ties retain stable input order.
 
 **Input:** C3 members (76 rows)
 **Parameters:** r=2, t=100%
-**Features used:** e2, e3, e4, e5, e8 (effective events in the Flip/Lutz pool)
+**Features used:** e1, e2, e3, e4, e5, e6
 **Why include e3/e4 here:** C3 is the flip/lutz suspect pool. e3 and e4 are the discriminating signal between these two jump types — exactly the right context to activate them.
 
 **Result:** 2 sub-clusters
 
 | Cluster | n  | % of C3 | DAG edges              | Jump type |
 |---------|----|---------|------------------------|-----------|
-| C3.1    | 37 | 48.7%   | e2->e5, e3->e5, e5->e8 | Lutz      |
-| C3.2    | 39 | 51.3%   | e2->e5, e4->e5, e5->e8 | Flip      |
+| C3.1    | 38 | 50.0%   | e2->e5, e3->e5 | Lutz      |
+| C3.2    | 38 | 50.0%   | e2->e5, e4->e5 | Flip      |
 
 Key: e3 = outside edge -> Lutz (C3.1), e4 = inside edge -> Flip (C3.2).
 The final graphs are non-linear: direction and edge are separate parents of
-the toe-pick event, which then leads to the landing outcome. Individual rows
+the toe-pick event. Landing is intentionally absent from this refinement. Individual rows
 may contain either local order between direction and edge, but the cluster
 graph retains their shared causal/ordering relation into `e5` rather than
 forcing a direction-to-edge chain.
@@ -67,12 +67,17 @@ forcing a direction-to-edge chain.
 | Cluster   | n       | Jump type |
 |-----------|---------|-----------|
 | C1        | 40      | Axel      |
-| C2        | 44      | Toeloop   |
-| C3.1      | 37      | Lutz      |
-| C3.2      | 39      | Flip      |
-| C4        | 37      | Loop      |
+| C2        | 41      | Toeloop   |
+| C3.1      | 38      | Lutz      |
+| C3.2      | 38      | Flip      |
+| C4        | 40      | Loop      |
 | C5        | 42      | Salchow   |
-| **Total** | **239** | —         |
+| **Assigned total** | **239** | —         |
+
+The run loaded 240 rows. One row was not assigned to a selected source DAG.
+Family-pure members total 234: Axel 40/40, Toeloop 39/41, Lutz 38/38,
+Flip 38/38, Loop 39/40, and Salchow 40/42. This is 234/239 = 97.9% purity
+among assigned rows, or 234/240 = 97.5% input-level correct coverage.
 
 ---
 

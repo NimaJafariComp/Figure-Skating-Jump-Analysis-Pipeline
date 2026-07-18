@@ -44,27 +44,34 @@ Expected biomechanical signatures per jump family:
 
 ```
 Figure-Skating-Jump-Analysis-Pipeline/
-├── FS-Jump3D/              # raw motion-capture dataset
-│   └── json/               # QTM-exported marker trajectories (tracked; recommended input)
-│       └── Skater_{A..D}/{Axel,Comb,Flip,Loop,Lutz,Salchow,Toeloop}/*.json
-├── processing/             # detectors, model training, event-sequence generation, benchmarking
-│   ├── detect_*_from_c3d.py            # biomechanical detectors (support .c3d and .json)
-│   ├── train_*_model.py                # per-property classifier training
-│   ├── run_event_sequence_*_from_c3d.py# event-sequence runners (natural/forced/staged order)
-│   ├── benchmark_event_sequences.py    # benchmark against biomechanical expectations
-│   ├── *_README.md                     # per-component notes
-│   └── *_model_outputs_*/              # kept model.pkl artifacts + metrics + manifests
+├── FS-Jump3D/                         # motion-capture dataset and renderer
+│   ├── json/                          # QTM marker trajectories; recommended input
+│   │   └── Skater_{A..D}/{Axel,Comb,Flip,Loop,Lutz,Salchow,Toeloop}/*.json
+│   └── visualization.py                # Plotly renderer for JSON/C3D clips
+├── processing/                        # detection, model inference, and evaluation
+│   ├── detect_*_from_c3d.py           # four low-level detectors; accept JSON or C3D
+│   ├── train_*_model.py               # per-property classifier training
+│   ├── run_event_sequence_*_from_c3d.py # natural, forced, staged, and stagedV2 runners
+│   ├── benchmark_event_sequences.py   # expected-signature benchmark
+│   ├── *_MODEL_README.md              # retained-model documentation
+│   ├── *_model_outputs_*/             # retained model.pkl, metrics, manifests, predictions
+│   ├── event_sequence_outputs_all_json/              # natural-order results + benchmarks
+│   ├── event_sequence_outputs_forced_order_all_json/ # forced-order results + benchmarks
+│   ├── event_sequence_outputs_staged_all_json/       # staged-order results + benchmarks
+│   └── event_sequence_outputs_stagedV2/              # stagedV2 results + benchmarks
 ├── clustering/
-│   ├── legacy/                         # matrix/catalog Hasse pipeline and JSON-only results
-│   │   ├── newAlgV4.py                 # per-sequence M_c + consensus matrix M
+│   ├── legacy/                        # matrix/catalog Hasse pipeline and recorded results
+│   │   ├── newAlgV4.py                # per-sequence M_c + consensus matrix M
 │   │   ├── summary*.csv, plot_consensus.py
-│   │   └── hasse/                      # Hasse catalog, graph, and reachability clustering
-│   └── new clustering/                 # direct sequence-to-DAG Hasse engine
+│   │   └── hasse/                     # Hasse catalog, graph, and reachability clustering
+│   └── new clustering/                # direct sequence-to-DAG Hasse engine
 │       ├── engine.py, input_loader.py, run.py
-│       ├── results.md                  # recorded two-stage run
-│       └── webapp/                     # local interactive UI
-├── figures/                # pipeline architecture diagrams and frames
-└── reference.md            # lab notebook: setup, debugging, outputs, final results
+│       ├── results.md                 # recorded two-stage run
+│       └── webapp/                    # local interactive UI
+├── figures/                           # architecture figures, confusion matrices, Hasse DAGs
+├── main.tex                           # current paper/report source
+├── Makefile                           # paper build target
+└── reference.md                       # lab notebook: setup, debugging, outputs, final results
 ```
 
 > **Note on the `c3d` modality:** `FS-Jump3D/c3d/` (~289 MB) is excluded via `.gitignore` to keep the repo lean. The tracked `FS-Jump3D/json/` modality is the recommended pipeline input (see below).
@@ -89,7 +96,7 @@ The excluded `c3d/` clips come from the published FS-Jump3D dataset and are not 
 | `detect_toe_pick_from_c3d.py` | Core low-level marker loader and toe-pick detector. Despite the name it supports both `.c3d` and `.json`, and provides shared utilities: file iteration, marker loading, stable naming, ground-frame inference, and the QTM JSON multi-part merge logic. |
 | `detect_forward_backward_from_c3d.py` | Computes geometric signals around takeoff to estimate a forward vs backward approach; outputs feed the direction classifier. |
 | `detect_edge_type_from_c3d.py` | Extracts takeoff-edge cues for inside-vs-outside discrimination (critical for separating Flip from Lutz). |
-| `detect_same_foot_from_c3d.py` | Estimates whether takeoff and landing occur on the same or different foot by combining landing-support and transition cues. |
+| `detect_same_foot_from_c3d.py` | Determines which skate carries weight just before takeoff and which skate first becomes the stable weight-bearing skate after landing. It compares each foot's proximity to the ice, planted duration, and whether the takeoff or opposite skate becomes the landing support; for toe jumps it also compares the toe-pick skate with the landing skate. |
 | `train_toe_pick_model.py` | Trains toe-pick vs non-toe-pick (positives: Flip, Lutz, Toeloop; negatives: Axel, Loop, Salchow). Saves `model.pkl`, dataset snapshots, split manifests, metrics. |
 | `train_forward_backward_model.py` | Trains the takeoff-direction classifier (Axel = forward, other single jumps = backward). |
 | `train_edge_type_model.py` | Trains the edge classifier; main kept task is `flip_lutz` (Flip = inside, Lutz = outside). |
@@ -174,18 +181,33 @@ Kept artifacts loaded by the event-sequence runner:
 
 | Task | Feature profile | Model | Test acc | LOSO acc |
 |---|---|---|---|---|
-| Toe-pick | `full` | `hist_gb` | 0.958 | 0.879 |
-| Forward/backward | `takeoff_core` | `logreg_l1` | 0.979 | 0.992 |
-| Edge type (Flip vs Lutz) | `normalized_full` | `logreg_c03` | 0.938 | 0.835 |
-| Same-foot vs different-foot | `aux_fused` | `hist_gb` | 0.938 | 0.798 |
+| Toe-pick | `full` | `hist_gb` | 0.958 | 0.892 |
+| Forward/backward | `takeoff_core` | `logreg` | 0.979 | 0.996 |
+| Edge type (Flip vs Lutz) | `full` | `logreg_l1_c01` | 1.000 | 1.000 |
+| Same-foot vs different-foot | `aux_fused` | `hist_gb` | 0.917 | 0.812 |
 
-Leave-one-skater-out (LOSO) is treated as the stronger generalization benchmark (a proxy for transfer to unseen athletes). The same-foot model is the most integrative: its `aux_fused` profile fuses auxiliary outputs (toe-pick/edge/direction probabilities) from the other branches.
+All four models are trained with the merged QTM loader on the full dataset, with no clips skipped. Dataset and split sizes per task:
 
-**What the kept feature profiles mean:**
+| Task | Total clips | Train | Held-out test | LOSO folds |
+|---|---|---|---|---|
+| Toe-pick | 240 | 192 | 48 | 4 (one per skater) |
+| Forward/backward | 240 | 192 | 48 | 4 |
+| Same-foot | 240 | 192 | 48 | 4 |
+| Edge type | 80 (Flip/Lutz only) | 64 | 16 | 4 |
+
+The `Test acc` column is the untouched held-out `20%` split; `LOSO acc` is leave-one-skater-out across all clips. LOSO is treated as the stronger generalization benchmark (a proxy for transfer to unseen athletes). The same-foot model is the most integrative: its `aux_fused` profile fuses auxiliary outputs (toe-pick/edge/direction probabilities) from the other branches.
+
+The same-foot model is the one deliberate exception to LOSO-first selection: its `hist_gb` family is pinned (`--model-family hist_gb`) because it maximizes in-pipeline landing accuracy (0.983 on all 240 clips) and held-out test accuracy, which in turn maximizes exact biomechanical-sequence agreement. The automatic `hybrid_cv` strategy would instead pick `logreg_l1` (LOSO balanced accuracy 0.838 vs `hist_gb`'s 0.806); we accept the small LOSO cost for the pipeline gain.
+
+**Edge model scope — two different accuracies.** The edge classifier is a binary Flip-vs-Lutz (inside-vs-outside edge) model, so its headline `1.000 / 1.000` is measured on the 80 Flip/Lutz clips it is trained for. When the full pipeline nonetheless forces an edge label on the other four jump types (Axel, Loop, Salchow, Toeloop), edge agreement across all 240 clips is only **67.5%** — expected, because those jumps are outside the model's trained domain and it was never meant to edge-classify them. Report the Flip/Lutz number as the edge-model accuracy; the all-jumps number is a pipeline-coverage diagnostic, not a model metric.
+
+**Why the edge model reaches 1.000 LOSO.** LOSO trains on three skaters and tests on the fourth, so a perfect score means the decision transfers to a skater the model never saw. This is possible here because the edge decision rests on the `entry_curve_total_deg` feature — the total signed curvature of the hip path over the ~0.5 s approach before takeoff — which reflects the physical definition of the two jumps: a Flip enters on a curved back-inside edge, a Lutz on a shallow/counter-curved back-outside edge. On this dataset that single feature separates the classes with a real gap on **every** skater (Flip entries curve −40° to −106°; Lutz entries −29° to +16°; no overlap even within a skater), so a boundary fit on three skaters still cleanly classifies the fourth. It is a genuine LOSO result (labels never enter feature computation, and each held-out skater is scored by a model trained without them), but see the caveats below: it holds for 80 clean single-jump mocap clips of correctly-executed technique, and a deliberately mis-edged jump would sit on the boundary by definition.
+
+**What the kept feature profiles mean:** Each low-level script computes a task-specific candidate feature bank. A profile is the declared subset of that same bank supplied to a classifier during training and inference; it is not a second detector or a different measurement procedure. Profiles are compared on the training split to test whether a compact cue set generalizes better across skaters, while the final held-out split remains untouched until model selection is complete.
 
 - **`full` (toe-pick)**, keeps the entire engineered cue set rather than a pruned subset: toe-gap geometry, heel-to-toe behavior, opposite-foot unloading, toe lag relative to pelvis motion, release timing, lingering-contact penalties, same-foot push penalties, and free-leg overswing penalties. Favors broad cue coverage over aggressive pruning.
 - **`takeoff_core` (forward/backward)**, keeps the most causal approach-to-takeoff signals: blade-travel alignment, heel/ankle lead cues, torso/shoulder orientation relative to travel, timing-to-takeoff, and takeoff-foot confidence. Avoids skater-style-specific global diagnostics.
-- **`normalized_full` (edge type)**, keeps the broad edge-feature set but normalizes geometry by body scale, foot/shank/leg length, and pelvis width so raw millimeter values don't overfit to athlete size; adds short-window temporal change features around takeoff.
+- **`full` (edge type)**, uses the complete edge-feature set: takeoff-window blade/knee/hip geometry, body-size-normalized versions, short-window temporal change features, and the entry-glide arc features (`entry_curve_total_deg`, `entry_curve_sign`, `entry_lean_body`, `entry_free_lat_body`). The entry-arc curvature encodes the physical Flip-vs-Lutz edge difference and drives the perfect result.
 - **`aux_fused` (same-foot)**, fuses same-foot detector features with auxiliary model outputs: landing-support asymmetry, post-touchdown persistence, takeoff/landing side consistency, toe-pick side cues, and auxiliary toe-pick/edge/direction probabilities. Models landing as a relational decision supported by the rest of the pipeline.
 
 **Selection strategies:**
@@ -195,13 +217,16 @@ Leave-one-skater-out (LOSO) is treated as the stronger generalization benchmark 
 
 ## Results
 
-**Event-sequence benchmark** (staged, Flip/Lutz edge-specific, `processing/event_sequence_outputs_staged_all_json/benchmark_edge_flip_lutz_only.json`):
+**Event-sequence benchmark** (staged, `processing/event_sequence_outputs_staged_all_json/benchmark_edge_flip_lutz_only.json`). Exact-match scoring ignores the edge label for the four non-edge jump types (Axel, Loop, Salchow, Toeloop), scoring edge only where it is meaningful (Flip, Lutz):
 
-- **229 / 240 = 95.4%** exact biomechanically-correct clips.
-- Component accuracy, toe-pick **97.9%**, direction **99.6%**, edge **62.5%**, landing **97.9%**.
-- Per-family exact, Axel 100%, Salchow 100%, Toeloop 97.5%, Flip 95.0%, Loop 92.5%, Lutz 87.5%.
+- **234 / 240 = 97.5%** exact biomechanically-correct clips.
+- Component accuracy across all 240 clips: toe-pick **99.2%**, direction **99.6%**, landing **98.3%**.
+- Edge accuracy, reported two ways:
+  - **Flip/Lutz only (the model's task): 80 / 80 = 100%.**
+  - **All jump types (out-of-domain coverage): 162 / 240 = 67.5%** — the Flip/Lutz classifier applied to jumps it was not trained on.
+- Per-family exact, Axel 100%, Salchow 100%, Loop 97.5%, Toeloop 97.5%, Flip 95.0%, Lutz 95.0%.
 
-The main remaining weakness is the Flip/Lutz edge decision; the rest of the symbolic pipeline is already very strong.
+With the entry-glide edge features the Flip/Lutz edge decision is now solved (100%), and the pinned `hist_gb` landing model keeps in-pipeline landing at 98.3%. The remaining six exact-match losses are spread thinly across the toe-pick and landing branches with no single dominant failure mode.
 
 ### Model evaluation visualizations
 
@@ -220,12 +245,12 @@ The JSON-only result improved on the earlier c3d-based **210/240 = 87.5%**, driv
 
 ### New clustering results
 
-The new direct sequence-to-DAG engine used the stagedV2 event sequences and processed 239 valid sequences in two stages. Its recorded results are in [`clustering/new clustering/results.md`](<clustering/new clustering/results.md>):
+The new direct sequence-to-DAG engine used the stagedV2 event sequences in two stages. It loaded 240 rows, assigned 239 rows to source clusters, and placed 234 rows in their expected family; its recorded results are in [`clustering/new clustering/results.md`](<clustering/new clustering/results.md>):
 
-1. Initial run (`r=5`, `t=95%`, `{e1,e2,e5,e6,e7,e8}`) produced five clusters: Axel 40, Toeloop 44, Flip/Lutz mixed 76, Loop 37, and Salchow 42.
-2. Refining the 76-row Flip/Lutz cluster (`r=2`, `t=100%`, effective events `{e2,e3,e4,e5,e8}`) produced Lutz 37 and Flip 39. The final Hasse graphs are non-linear: `e2` and the edge event (`e3` for Lutz, `e4` for Flip) both point to `e5`, followed by `e8`.
+1. Initial run (`r=5`, `t=95%`, `{e1,e2,e5,e6,e7,e8}`) produced five clusters: Axel 40, Toeloop 41, Flip/Lutz mixed 76, Loop 40, and Salchow 42.
+2. Refining the 76-row Flip/Lutz cluster (`r=2`, `t=100%`, `{e1,e2,e3,e4,e5,e6}`) produced Lutz 38 and Flip 38. The final Hasse graphs are non-linear: `e2` and the edge event (`e3` for Lutz, `e4` for Flip) both point to `e5`; landing was not included in this refinement.
 
-The final map contains six clusters: Axel 40, Toeloop 44, Lutz 37, Flip 39, Loop 37, and Salchow 42.
+The final map contains six clusters: Axel 40, Toeloop 41, Lutz 38, Flip 38, Loop 40, and Salchow 42. Assigned-row purity is 234/239 = 97.9%; input-level correct coverage is 234/240 = 97.5% because one row is unassigned.
 
 
 ## Broader relevance

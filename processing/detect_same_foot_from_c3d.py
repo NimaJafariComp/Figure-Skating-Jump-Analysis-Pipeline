@@ -604,7 +604,7 @@ def _classify(
 
 
 def _run_one(path: Path, args: argparse.Namespace) -> Dict[str, Any]:
-    loaded = _load_markers(path)
+    loaded = _load_markers(path, qtm_parts_mode=getattr(args, "qtm_parts_mode", "merge"))
     markers = loaded["markers"]
     plane = _infer_ground_frame(markers)
     phase = _phase_from_geometry(markers, plane)

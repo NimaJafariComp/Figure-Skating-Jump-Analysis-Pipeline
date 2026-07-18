@@ -1,11 +1,11 @@
 {
   "full": {
     "feature_count": 47,
-    "selected_model": "logreg_c03",
+    "selected_model": "logreg",
     "selection_score": {
-      "balanced_accuracy_mean": 0.9674479166666667,
-      "roc_auc_mean": 0.9899277553763441,
-      "f1_mean": 0.9355734951323186
+      "balanced_accuracy_mean": 0.99796875,
+      "roc_auc_mean": 1.0,
+      "f1_mean": 0.9904411764705883
     },
     "test_metrics": {
       "accuracy": 0.9791666666666666,
@@ -14,19 +14,19 @@
       "roc_auc": 0.975
     },
     "leave_one_skater_out_metrics": {
-      "accuracy": 0.9831932773109243,
-      "balanced_accuracy": 0.9796417987372761,
-      "f1": 0.95,
-      "roc_auc": 0.9905939956191213
+      "accuracy": 0.9916666666666667,
+      "balanced_accuracy": 0.995,
+      "f1": 0.975609756097561,
+      "roc_auc": 0.995
     }
   },
   "takeoff_core": {
     "feature_count": 20,
-    "selected_model": "logreg_l1",
+    "selected_model": "logreg",
     "selection_score": {
-      "balanced_accuracy_mean": 0.9766666666666667,
-      "roc_auc_mean": 0.9933652553763441,
-      "f1_mean": 0.9425254810548929
+      "balanced_accuracy_mean": 1.0,
+      "roc_auc_mean": 1.0,
+      "f1_mean": 1.0
     },
     "test_metrics": {
       "accuracy": 0.9791666666666666,
@@ -35,19 +35,19 @@
       "roc_auc": 0.978125
     },
     "leave_one_skater_out_metrics": {
-      "accuracy": 0.9915966386554622,
-      "balanced_accuracy": 0.9949748743718593,
-      "f1": 0.975,
-      "roc_auc": 0.992011338745007
+      "accuracy": 0.9958333333333333,
+      "balanced_accuracy": 0.9975,
+      "f1": 0.9876543209876543,
+      "roc_auc": 0.99525
     }
   },
   "no_global_diagnostics": {
     "feature_count": 33,
-    "selected_model": "logreg_c01",
+    "selected_model": "logreg",
     "selection_score": {
-      "balanced_accuracy_mean": 0.9716666666666667,
-      "roc_auc_mean": 0.9953183803763441,
-      "f1_mean": 0.9551323186617304
+      "balanced_accuracy_mean": 1.0,
+      "roc_auc_mean": 1.0,
+      "f1_mean": 1.0
     },
     "test_metrics": {
       "accuracy": 0.9791666666666666,
@@ -56,10 +56,10 @@
       "roc_auc": 0.975
     },
     "leave_one_skater_out_metrics": {
-      "accuracy": 0.9873949579831933,
-      "balanced_accuracy": 0.9821543615513464,
-      "f1": 0.9620253164556962,
-      "roc_auc": 0.9904651462440407
+      "accuracy": 0.9958333333333333,
+      "balanced_accuracy": 0.9975,
+      "f1": 0.9876543209876543,
+      "roc_auc": 0.995
     }
   }
 }

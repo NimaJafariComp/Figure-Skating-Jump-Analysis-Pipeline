@@ -1,5 +1,5 @@
 {
-  "input_path": "/Users/nimajafari/Programming/research/vision-Ai/figure_skating/new way/FS-Jump3D/json/Skater_D/Lutz/Lutz_6.json",
+  "input_path": "/Users/nimajafari/Programming/research/vision-Ai/figure_skating/Figure-Skating-Jump-Analysis-Pipeline/FS-Jump3D/json/Skater_D/Lutz/Lutz_6.json",
   "source_type": "qtm_json",
   "fps": 60.0,
   "shared_phase": {
@@ -75,13 +75,13 @@
       "anchor_frame": 170,
       "window_start": 170,
       "window_end": 170,
-      "confidence": 0.5020776557366463,
+      "confidence": 0.3022190129566976,
       "value_known": true,
       "raw_decision": {
         "value": "outside",
-        "confidence": 0.5020776557366463,
-        "inside_probability": 0.24896117213167684,
-        "outside_probability": 0.7510388278683231,
+        "confidence": 0.3022190129566976,
+        "inside_probability": 0.3488904935216512,
+        "outside_probability": 0.6511095064783488,
         "takeoff_foot": "R",
         "takeoff_foot_confidence": 1.0,
         "edge_frame": 170,
@@ -122,8 +122,8 @@
           "toe_pick_anchor_score": 0.6051300119631218,
           "edge_score_logit": 3.4099421407239228
         },
-        "model_name": "logreg_c03",
-        "feature_profile": "normalized_full"
+        "model_name": "logreg_l1_c01",
+        "feature_profile": "full"
       }
     },
     {
@@ -134,11 +134,11 @@
       "anchor_frame": 170,
       "window_start": 170,
       "window_end": 170,
-      "confidence": 0.9997534467689988,
+      "confidence": 0.9988772205269001,
       "value_known": true,
       "raw_decision": {
         "value": true,
-        "confidence": 0.9997534467689988,
+        "confidence": 0.9988772205269001,
         "toe_pick_foot": "L",
         "toe_pick_frame": 170,
         "takeoff_frame": 175,
@@ -181,7 +181,7 @@
           "lingering_contact_penalty": 0.0,
           "no_release_penalty": 0.0
         },
-        "model_probability": 0.9998767233844994,
+        "model_probability": 0.99943861026345,
         "model_name": "hist_gb",
         "feature_profile": "full"
       }
@@ -194,13 +194,13 @@
       "anchor_frame": 175,
       "window_start": 163,
       "window_end": 175,
-      "confidence": 0.9655373969871036,
+      "confidence": 0.9982348715193358,
       "value_known": true,
       "raw_decision": {
         "value": "backward",
-        "confidence": 0.9655373969871036,
-        "forward_probability": 0.017231301506448186,
-        "backward_probability": 0.9827686984935519,
+        "confidence": 0.9982348715193358,
+        "forward_probability": 0.0008825642403321315,
+        "backward_probability": 0.9991174357596678,
         "takeoff_foot": "R",
         "takeoff_foot_confidence": 1.0,
         "direction_frame": 175,
@@ -239,7 +239,7 @@
           "takeoff_foot_source": "phase_support",
           "takeoff_foot_confidence_used": 1.0
         },
-        "model_name": "logreg_l1",
+        "model_name": "logreg",
         "feature_profile": "takeoff_core"
       }
     },
@@ -251,13 +251,13 @@
       "anchor_frame": 209,
       "window_start": 209,
       "window_end": 209,
-      "confidence": 0.996793329798451,
+      "confidence": 0.9986215221790277,
       "value_known": true,
       "raw_decision": {
         "value": "different_foot",
-        "confidence": 0.996793329798451,
-        "same_foot_probability": 0.0016033351007745033,
-        "different_foot_probability": 0.9983966648992255,
+        "confidence": 0.9986215221790277,
+        "same_foot_probability": 0.0006892389104861828,
+        "different_foot_probability": 0.9993107610895138,
         "jump_takeoff_foot": "R",
         "jump_takeoff_foot_confidence": 1.0,
         "jump_takeoff_foot_source": "phase_support",
@@ -353,6 +353,6 @@
     "Forward/backward is represented as a range over the approach-to-takeoff window.",
     "The same-foot event is treated as a landing outcome, so its time is the landing frame.",
     "Ordering uses anchor time for all four event types; start/end are kept as supporting model-window metadata.",
-    "If two events share the same anchor frame, ties are broken by window start, duration, and model name."
+    "If two events share the same anchor frame, ties are broken by window start and duration; exact residual ties retain stable input order."
   ]
 }

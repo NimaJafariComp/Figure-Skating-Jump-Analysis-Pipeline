@@ -3,21 +3,21 @@
     "feature_count": 41,
     "selected_model": "hist_gb",
     "selection_score": {
-      "balanced_accuracy_mean": 0.9268421052631579,
-      "roc_auc_mean": 0.9781994459833794,
-      "f1_mean": 0.9253678313430633
+      "balanced_accuracy_mean": 0.943157894736842,
+      "roc_auc_mean": 0.9814127423822715,
+      "f1_mean": 0.9397634357386678
     },
     "test_metrics": {
       "accuracy": 0.9583333333333334,
-      "balanced_accuracy": 0.9583333333333334,
-      "f1": 0.9583333333333334,
-      "roc_auc": 0.986111111111111
+      "balanced_accuracy": 0.9583333333333333,
+      "f1": 0.9565217391304348,
+      "roc_auc": 1.0
     },
     "leave_one_skater_out_metrics": {
-      "accuracy": 0.8791666666666667,
-      "balanced_accuracy": 0.8791666666666667,
-      "f1": 0.8776371308016878,
-      "roc_auc": 0.9484027777777778
+      "accuracy": 0.8916666666666667,
+      "balanced_accuracy": 0.8916666666666666,
+      "f1": 0.8888888888888888,
+      "roc_auc": 0.9479861111111112
     }
   }
 }

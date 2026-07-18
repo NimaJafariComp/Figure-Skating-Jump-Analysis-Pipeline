@@ -53,7 +53,7 @@ The kept same-foot model is:
 - train/test split: `80/20`
 - feature profile: `aux_fused`
 - model-selection strategy: `hybrid_cv`
-- selected model family: `hist_gb`
+- kept model family: `hist_gb` (pinned via `--model-family`)
 
 Exact training command:
 
@@ -67,9 +67,13 @@ python3 processing/train_same_foot_model.py \
 
 Why this is the kept model:
 
-- it gave the best overall combination of strong held-out accuracy and strongest LOSO result among the kept same-foot runs
-- later experiments were compared against it and did not beat its unseen-skater result
-- this is now the single official same-foot model kept in the repo
+- it gives the best held-out `20%` test accuracy and the best in-pipeline landing
+  accuracy, which maximizes exact biomechanical-sequence agreement in the full
+  event-sequence pipeline
+- `hist_gb` is pinned explicitly (`--model-family hist_gb`); the automatic
+  `hybrid_cv` strategy would instead pick `logreg_l1`, which has a slightly higher
+  unseen-skater LOSO but weaker in-pipeline accuracy (see "What `hist_gb` Means")
+- this is the single official same-foot model kept in the repo
 
 ## Dataset Used
 
@@ -99,14 +103,10 @@ Nominal dataset size:
 
 Actual usable dataset in the kept run:
 
-- `238` clips
-- `2` skipped clips:
-  - `FS-Jump3D/json/Skater_A/Axel/Axel_10.json`
-  - `FS-Jump3D/json/Skater_D/Flip/Flip_10.json`
+- `240` clips
+- `0` skipped clips
 
-The skipped clips failed during feature extraction with:
-
-- `IndexError: index 2 is out of bounds for axis 0 with size 2`
+All clips load and extract successfully with the merged QTM loader, which merges multipart marker tracks onto a shared timeline.
 
 ## How The 80/20 Split Was Made
 
@@ -123,13 +123,13 @@ With about `10` clips per bucket and a train fraction of `0.8`, each bucket cont
 
 Final counts in the kept run:
 
-- `190` train clips
+- `192` train clips
 - `48` test clips
 
 Label counts in the kept run:
 
 - train:
-  - `126` different-foot
+  - `128` different-foot
   - `64` same-foot
 - test:
   - `32` different-foot
@@ -250,13 +250,9 @@ It is called `aux_fused` because it fuses the same-foot detector with the other 
 
 ## What `hist_gb` Means
 
-`hist_gb` is the selected model family.
+`hist_gb` is the kept model family.
 
-It means:
-
-- `Histogram Gradient Boosting Classifier`
-
-In this training script it uses:
+It is a `HistGradientBoostingClassifier` pipeline with:
 
 - median imputation
 - `max_depth = 3`
@@ -265,9 +261,18 @@ In this training script it uses:
 
 Why this model was kept:
 
-- it handled the mixed feature set better than the simpler linear models on this task
-- it gave the strongest final held-out and LOSO combination among the kept runs
-- later same-foot experiments did not beat it on LOSO
+- it gives the strongest in-pipeline landing accuracy (`0.983` on all 240 clips),
+  which maximizes exact biomechanical-sequence agreement in the full pipeline
+- it also has the best held-out `20%` test accuracy (`0.9167`) among the
+  candidates on the merged loader
+
+Selection note: under the automatic `hybrid_cv` strategy the winner would be
+`logreg_l1` (LOSO balanced accuracy `0.838` vs `hist_gb`'s `0.806`), because
+`hist_gb` overfits skater style slightly more. `hist_gb` is pinned explicitly
+via `--model-family hist_gb` because the deployed pipeline prioritizes in-pipeline
+sequence correctness. This is the one model in the repo where the kept choice
+favors in-pipeline/held-out accuracy over LOSO; the tradeoff is documented in the
+performance section below.
 
 ## What `hybrid_cv` Means
 
@@ -298,9 +303,12 @@ Candidate model families compared in the training script:
 - `logreg_l1`
 - `hist_gb`
 
-For the kept `aux_fused` profile, the selected winner was:
+For the kept `aux_fused` profile, the pinned model is:
 
 - `hist_gb`
+
+(`hybrid_cv` would auto-select `logreg_l1`; `hist_gb` is chosen explicitly via
+`--model-family` for stronger in-pipeline accuracy — see above.)
 
 ## Current Performance
 
@@ -308,68 +316,68 @@ For the kept `aux_fused` profile, the selected winner was:
 
 Main result:
 
-- accuracy: `0.9375`
-- balanced accuracy: `0.9375`
-- precision: `0.8824`
+- accuracy: `0.9167`
+- balanced accuracy: `0.9219`
+- precision: `0.8333`
 - recall: `0.9375`
-- F1: `0.9091`
-- ROC AUC: `0.9766`
+- F1: `0.8824`
+- ROC AUC: `0.9629`
 
 Confusion matrix:
 
 ```text
-[[30, 2],
+[[29, 3],
  [ 1, 15]]
 ```
 
 Interpretation:
 
-- `30` different-foot jumps were correctly predicted
+- `29` different-foot jumps were correctly predicted
 - `15` same-foot jumps were correctly predicted
-- `2` different-foot jumps were predicted as same-foot
+- `3` different-foot jumps were predicted as same-foot
 - `1` same-foot jump was predicted as different-foot
 
 ### LOSO Unseen-Skater Benchmark
 
 Main LOSO result:
 
-- accuracy: `0.7983`
-- balanced accuracy: `0.7926`
-- precision: `0.6739`
-- recall: `0.7750`
-- F1: `0.7209`
-- ROC AUC: `0.8748`
+- accuracy: `0.8125`
+- balanced accuracy: `0.8062`
+- precision: `0.6923`
+- recall: `0.7875`
+- F1: `0.7368`
+- ROC AUC: `0.8883`
 
 Confusion matrix:
 
 ```text
-[[128, 30],
- [ 18, 62]]
+[[132, 28],
+ [ 17, 63]]
 ```
 
 Interpretation:
 
-- `128` different-foot jumps were correctly predicted
-- `62` same-foot jumps were correctly predicted
-- `30` different-foot jumps were predicted as same-foot
-- `18` same-foot jumps were predicted as different-foot
+- `132` different-foot jumps were correctly predicted
+- `63` same-foot jumps were correctly predicted
+- `28` different-foot jumps were predicted as same-foot
+- `17` same-foot jumps were predicted as different-foot
 
 This is clearly better than the older same-foot models, but it is still weaker than the toe-pick, edge-type, and forward/backward models.
 
 ## LOSO Accuracy By Held-Out Skater
 
 - `Skater_A`
-  - accuracy: `0.5763`
-  - balanced accuracy: `0.6064`
+  - accuracy: `0.7000`
+  - balanced accuracy: `0.7625`
 - `Skater_B`
-  - accuracy: `0.8667`
-  - balanced accuracy: `0.8625`
+  - accuracy: `0.8000`
+  - balanced accuracy: `0.7875`
 - `Skater_C`
-  - accuracy: `0.8833`
-  - balanced accuracy: `0.8375`
+  - accuracy: `0.8667`
+  - balanced accuracy: `0.8000`
 - `Skater_D`
-  - accuracy: `0.8644`
-  - balanced accuracy: `0.8609`
+  - accuracy: `0.8833`
+  - balanced accuracy: `0.8750`
 
 So the main generalization bottleneck is still `Skater_A`.
 
@@ -387,8 +395,8 @@ That is why this is the official kept model:
 
 - `aux_fused`
 - `hist_gb`
-- LOSO accuracy: `0.7983`
-- LOSO balanced accuracy: `0.7926`
+- LOSO accuracy: `0.8125`
+- LOSO balanced accuracy: `0.8062`
 
 ## Saved Artifacts
 

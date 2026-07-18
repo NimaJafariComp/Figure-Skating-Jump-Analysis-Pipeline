@@ -9,7 +9,7 @@ It covers:
 - what the model predicts
 - how the dataset and `80/20` split were built
 - how the 3D mocap features are extracted
-- what `takeoff_core`, `logreg_l1`, and `hybrid_cv` mean
+- what `takeoff_core`, `logreg`, and `hybrid_cv` mean
 - how well the model works on unseen clips and unseen skaters
 
 The kept model artifacts live in:
@@ -53,7 +53,7 @@ The current best forward/backward model is:
 - train/test split: `80/20`
 - feature profile: `takeoff_core`
 - model-selection strategy: `hybrid_cv`
-- selected model family: `logreg_l1`
+- selected model family: `logreg`
 
 Exact training command:
 
@@ -92,12 +92,10 @@ Nominal dataset size:
 
 Actual usable dataset in the final run:
 
-- `238` clips
-- `2` skipped clips:
-  - `FS-Jump3D/json/Skater_A/Axel/Axel_10.json`
-  - `FS-Jump3D/json/Skater_D/Flip/Flip_10.json`
+- `240` clips
+- `0` skipped clips
 
-The skipped clips failed during feature extraction because there were not enough projected frames around takeoff to estimate direction robustly.
+All clips load and extract successfully with the merged QTM loader, which merges multipart marker tracks onto a shared timeline.
 
 ## How The 80/20 Split Was Made
 
@@ -114,14 +112,14 @@ With about `10` clips per bucket and a train fraction of `0.8`, each bucket cont
 
 Final counts in the kept run:
 
-- `190` train clips
+- `192` train clips
 - `48` test clips
 
 Label counts in the kept run:
 
 - train:
-  - `31` forward
-  - `159` backward
+  - `32` forward
+  - `160` backward
 - test:
   - `8` forward
   - `40` backward
@@ -263,23 +261,23 @@ Other tested feature profiles:
 - `no_global_diagnostics`
   removes the more global-motion and yaw-style diagnostic signals
 
-## What `logreg_l1` Means
+## What `logreg` Means
 
-`logreg_l1` is the selected model family.
+`logreg` is the selected model family.
 
-It is logistic regression with strong sparsity pressure, implemented here through an elastic-net configuration with:
+It is a plain logistic regression pipeline with:
 
-- `l1_ratio = 1.0`
-- `solver = saga`
-- `C = 0.25`
+- median imputation
+- standard scaling
 - `class_weight = balanced`
 - `max_iter = 5000`
+- default L2 regularization (`C = 1.0`)
 
 Why this is useful:
 
 - logistic regression is simple and stable
-- the L1 penalty encourages the model to rely on a smaller subset of features
-- that often helps generalization when the real signal is concentrated in a few causal cues
+- the direction signal in the takeoff-core features is strong enough that no
+  extra sparsity pressure is needed
 
 ## What `hybrid_cv` Means
 
@@ -312,7 +310,7 @@ Candidate model families compared in this run:
 
 The selected winner for `takeoff_core` was:
 
-- `logreg_l1`
+- `logreg`
 
 ## Current Performance
 
@@ -345,25 +343,25 @@ Interpretation:
 
 Main LOSO result:
 
-- accuracy: `0.9916`
-- balanced accuracy: `0.9950`
-- precision: `0.9512`
+- accuracy: `0.9958`
+- balanced accuracy: `0.9975`
+- precision: `0.9756`
 - recall: `1.0000`
-- F1: `0.9750`
-- ROC AUC: `0.9920`
+- F1: `0.9877`
+- ROC AUC: `0.9952`
 
 Confusion matrix:
 
 ```text
-[[197, 2],
- [  0, 39]]
+[[199, 1],
+ [  0, 40]]
 ```
 
 Interpretation:
 
-- `197` backward jumps were correctly predicted
-- `39` forward jumps were correctly predicted
-- `2` backward jumps were mistaken as forward
+- `199` backward jumps were correctly predicted
+- `40` forward jumps were correctly predicted
+- `1` backward jump was mistaken as forward
 - `0` forward jumps were mistaken as backward
 
 ## LOSO Accuracy By Held-Out Skater
@@ -378,8 +376,8 @@ Interpretation:
   - accuracy: `1.0000`
   - balanced accuracy: `1.0000`
 - `Skater_D`
-  - accuracy: `0.9831`
-  - balanced accuracy: `0.9898`
+  - accuracy: `1.0000`
+  - balanced accuracy: `1.0000`
 
 This is a strong result for unseen-skater generalization.
 
@@ -389,16 +387,16 @@ All three tested profiles reached the same held-out `20%` test accuracy:
 
 - `full`
   - test accuracy: `0.9792`
-  - LOSO accuracy: `0.9832`
-  - LOSO balanced accuracy: `0.9796`
+  - LOSO accuracy: `0.9917`
+  - LOSO balanced accuracy: `0.9950`
 - `takeoff_core`
   - test accuracy: `0.9792`
-  - LOSO accuracy: `0.9916`
-  - LOSO balanced accuracy: `0.9950`
+  - LOSO accuracy: `0.9958`
+  - LOSO balanced accuracy: `0.9975`
 - `no_global_diagnostics`
   - test accuracy: `0.9792`
-  - LOSO accuracy: `0.9874`
-  - LOSO balanced accuracy: `0.9822`
+  - LOSO accuracy: `0.9958`
+  - LOSO balanced accuracy: `0.9975`
 
 So the model kept in the end was `takeoff_core`, because it tied for the best `20%` result and had the strongest unseen-skater result.
 
@@ -414,7 +412,6 @@ Specific misses:
   - `FS-Jump3D/json/Skater_B/Lutz/Lutz_6.json`
 - LOSO:
   - `FS-Jump3D/json/Skater_B/Lutz/Lutz_6.json`
-  - `FS-Jump3D/json/Skater_D/Lutz/Lutz_5.json`
 
 So the remaining failure mode is narrow:
 

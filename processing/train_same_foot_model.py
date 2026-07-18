@@ -10,7 +10,7 @@ import warnings
 from collections import Counter, defaultdict
 from pathlib import Path
 from types import SimpleNamespace
-from typing import Any, Dict, Iterable, List, Sequence, Tuple
+from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
 
 import numpy as np
 from sklearn.base import clone
@@ -271,6 +271,15 @@ def parse_args() -> argparse.Namespace:
         choices=["train_cv", "group_cv", "hybrid_cv"],
         default="hybrid_cv",
         help="How to choose the final model family without touching the held-out test set.",
+    )
+    ap.add_argument(
+        "--model-family",
+        default=None,
+        help=(
+            "Force a specific model family (e.g. hist_gb, logreg_l1) instead of "
+            "letting the selection strategy pick. Cross-validation is still recorded "
+            "for reference. Default: auto-select via --selection-strategy."
+        ),
     )
     ap.add_argument(
         "--feature-profiles",
@@ -984,6 +993,7 @@ def run_profile(
     test_rows: Sequence[Dict[str, Any]],
     seed: int,
     selection_strategy: str,
+    force_model_family: Optional[str] = None,
 ) -> Tuple[Dict[str, Any], Dict[str, Any]]:
     x_train = build_feature_matrix(train_rows, feature_names)
     y_train = np.asarray([row["label"] for row in train_rows], dtype=np.int64)
@@ -1005,7 +1015,14 @@ def run_profile(
             )
 
     selection_source = selection_summary_for_strategy(cv_summaries, group_cv_summaries, selection_strategy)
-    best_model_name = select_best_model(selection_source)
+    if force_model_family is not None:
+        if force_model_family not in models:
+            raise SystemExit(
+                f"Unknown --model-family '{force_model_family}'. Available: {', '.join(sorted(models))}"
+            )
+        best_model_name = force_model_family
+    else:
+        best_model_name = select_best_model(selection_source)
     best_model = models[best_model_name]
     with warnings.catch_warnings():
         warnings.filterwarnings("ignore", category=FutureWarning)
@@ -1096,6 +1113,7 @@ def main() -> None:
             test_rows=test_rows,
             seed=args.seed,
             selection_strategy=args.selection_strategy,
+            force_model_family=args.model_family,
         )
         profile_summaries[profile_name] = summary
         profile_artifacts[profile_name] = artifacts

@@ -61,6 +61,15 @@ def parse_args() -> argparse.Namespace:
         default=REPO_ROOT / "processing" / "event_sequence_outputs_stagedV2",
         help="Directory for stagedV2 event sequence JSON reports.",
     )
+    ap.add_argument(
+        "--qtm-parts-mode",
+        choices=["merge", "legacy_first_fallback"],
+        default="merge",
+        help=(
+            "How to load multipart QTM marker tracks. Must match the mode the models "
+            "were trained with."
+        ),
+    )
     return ap.parse_args()
 
 
@@ -113,7 +122,7 @@ def main() -> None:
     summary: List[Dict[str, Any]] = []
     for path in files:
         try:
-            payload = _reorder_payload(_run_clip(path))
+            payload = _reorder_payload(_run_clip(path, qtm_parts_mode=args.qtm_parts_mode))
         except Exception as exc:
             summary.append(
                 {

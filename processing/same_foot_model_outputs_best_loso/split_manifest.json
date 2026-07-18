@@ -18,20 +18,21 @@
     {
       "skater": "Skater_A",
       "jump_type": "Axel",
-      "train_count": 7,
+      "train_count": 8,
       "test_count": 2,
       "train_clips": [
         "FS-Jump3D/json/Skater_A/Axel/Axel_1.json",
+        "FS-Jump3D/json/Skater_A/Axel/Axel_10.json",
         "FS-Jump3D/json/Skater_A/Axel/Axel_2.json",
         "FS-Jump3D/json/Skater_A/Axel/Axel_3.json",
         "FS-Jump3D/json/Skater_A/Axel/Axel_4.json",
         "FS-Jump3D/json/Skater_A/Axel/Axel_5.json",
-        "FS-Jump3D/json/Skater_A/Axel/Axel_6.json",
+        "FS-Jump3D/json/Skater_A/Axel/Axel_8.json",
         "FS-Jump3D/json/Skater_A/Axel/Axel_9.json"
       ],
       "test_clips": [
-        "FS-Jump3D/json/Skater_A/Axel/Axel_7.json",
-        "FS-Jump3D/json/Skater_A/Axel/Axel_8.json"
+        "FS-Jump3D/json/Skater_A/Axel/Axel_6.json",
+        "FS-Jump3D/json/Skater_A/Axel/Axel_7.json"
       ]
     },
     {
@@ -397,20 +398,21 @@
     {
       "skater": "Skater_D",
       "jump_type": "Flip",
-      "train_count": 7,
+      "train_count": 8,
       "test_count": 2,
       "train_clips": [
         "FS-Jump3D/json/Skater_D/Flip/Flip_1.json",
+        "FS-Jump3D/json/Skater_D/Flip/Flip_10.json",
         "FS-Jump3D/json/Skater_D/Flip/Flip_2.json",
         "FS-Jump3D/json/Skater_D/Flip/Flip_3.json",
-        "FS-Jump3D/json/Skater_D/Flip/Flip_4.json",
+        "FS-Jump3D/json/Skater_D/Flip/Flip_5.json",
         "FS-Jump3D/json/Skater_D/Flip/Flip_6.json",
         "FS-Jump3D/json/Skater_D/Flip/Flip_7.json",
-        "FS-Jump3D/json/Skater_D/Flip/Flip_8.json"
+        "FS-Jump3D/json/Skater_D/Flip/Flip_9.json"
       ],
       "test_clips": [
-        "FS-Jump3D/json/Skater_D/Flip/Flip_5.json",
-        "FS-Jump3D/json/Skater_D/Flip/Flip_9.json"
+        "FS-Jump3D/json/Skater_D/Flip/Flip_4.json",
+        "FS-Jump3D/json/Skater_D/Flip/Flip_8.json"
       ]
     },
     {
@@ -495,22 +497,9 @@
     }
   ],
   "dataset_counts": {
-    "total": 238,
-    "train": 190,
+    "total": 240,
+    "train": 192,
     "test": 48
   },
-  "skipped_clips": [
-    {
-      "clip_path": "FS-Jump3D/json/Skater_A/Axel/Axel_10.json",
-      "jump_type": "Axel",
-      "skater": "Skater_A",
-      "error": "IndexError: index 2 is out of bounds for axis 0 with size 2"
-    },
-    {
-      "clip_path": "FS-Jump3D/json/Skater_D/Flip/Flip_10.json",
-      "jump_type": "Flip",
-      "skater": "Skater_D",
-      "error": "IndexError: index 2 is out of bounds for axis 0 with size 2"
-    }
-  ]
+  "skipped_clips": []
 }

@@ -151,7 +151,9 @@ def _get_marker(markers: Dict[str, np.ndarray], aliases: Sequence[str]) -> Optio
     return None
 
 
-def _load_qtm_json(path: Path) -> Dict[str, Any]:
+def _load_qtm_json(path: Path, *, parts_mode: str = "merge") -> Dict[str, Any]:
+    if parts_mode not in {"merge", "legacy_first_fallback"}:
+        raise ValueError(f"Unsupported QTM parts mode: {parts_mode}")
     obj = json.loads(path.read_text())
     timebase = obj.get("Timebase") or {}
     range_info = timebase.get("Range") or {}
@@ -159,10 +161,15 @@ def _load_qtm_json(path: Path) -> Dict[str, Any]:
     seq_end = int(range_info.get("End") or 0)
     total_frames = max(0, seq_end - seq_start + 1)
     markers: Dict[str, np.ndarray] = {}
+    first_part_markers: Dict[str, np.ndarray] = {}
     for marker in obj.get("Markers", []):
         parts = marker.get("Parts") or []
         if not parts:
             continue
+        marker_name = str(marker.get("Name"))
+        first_values = np.asarray(parts[0].get("Values", []), dtype=np.float32)
+        if first_values.ndim == 2 and first_values.shape[1] >= 3:
+            first_part_markers[marker_name] = first_values[:, :3]
         if total_frames <= 0:
             total_frames = max(int((part.get("Range") or {}).get("End") or 0) for part in parts)
             seq_start = 1
@@ -182,10 +189,19 @@ def _load_qtm_json(path: Path) -> Dict[str, Any]:
             has_values = True
         if not has_values:
             continue
-        markers[str(marker.get("Name"))] = merged
+        markers[marker_name] = merged
     markers = _trim_zero_padded_markers(markers)
+    source_type = "qtm_json"
+    if parts_mode == "legacy_first_fallback":
+        first_part_markers = _trim_zero_padded_markers(first_part_markers)
+        non_lab_lengths = [len(values) for name, values in first_part_markers.items() if not name.startswith("LAB_")]
+        if non_lab_lengths and min(non_lab_lengths) >= 5:
+            markers = first_part_markers
+            source_type = "qtm_json_legacy_first_part"
+        else:
+            source_type = "qtm_json_legacy_first_fallback_merge"
     fps = float(timebase.get("Frequency") or 0.0) or 60.0
-    return {"markers": markers, "fps": fps, "source_type": "qtm_json"}
+    return {"markers": markers, "fps": fps, "source_type": source_type}
 
 
 def _trim_zero_padded_markers(markers: Dict[str, np.ndarray]) -> Dict[str, np.ndarray]:
@@ -240,9 +256,9 @@ def _load_c3d(path: Path) -> Dict[str, Any]:
     return {"markers": markers, "fps": fps, "source_type": "c3d_python"}
 
 
-def _load_markers(path: Path) -> Dict[str, Any]:
+def _load_markers(path: Path, *, qtm_parts_mode: str = "merge") -> Dict[str, Any]:
     if path.suffix.lower() == ".json":
-        return _load_qtm_json(path)
+        return _load_qtm_json(path, parts_mode=qtm_parts_mode)
     if path.suffix.lower() == ".c3d":
         return _load_c3d(path)
     raise ValueError(f"Unsupported file type: {path}")
@@ -713,7 +729,7 @@ def _save_visualization(
 
 
 def _run_one(path: Path, args: argparse.Namespace) -> Dict[str, Any]:
-    loaded = _load_markers(path)
+    loaded = _load_markers(path, qtm_parts_mode=getattr(args, "qtm_parts_mode", "merge"))
     markers = loaded["markers"]
     plane = _infer_ground_frame(markers)
     phase = _phase_from_geometry(markers, plane)
